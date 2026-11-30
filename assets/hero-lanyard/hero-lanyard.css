@@ -18,7 +18,21 @@
     inset: 0;
 }
 
-.hero-lanyard-stage { overflow: hidden; }
+.hero-lanyard-stage { overflow: hidden; inset-inline: -1.5rem; }
+
+@media (min-width: 900px) {
+    .hero-grid > .boot {
+        position: relative;
+        z-index: 1;
+    }
+
+    .hero-lanyard-stage {
+        top: -60px;
+        bottom: -36px;
+        left: calc(-1 * min(50vw, 45rem));
+        right: -2rem;
+    }
+}
 .hero-lanyard-stage canvas { display: block; width: 100%; height: 100%; }
 .hero-lanyard:not([data-animated]) .hero-lanyard-stage { visibility: hidden; }
 .hero-lanyard[data-animated] .hero-lanyard-static { opacity: 0; pointer-events: none; }
@@ -61,19 +75,20 @@
     transform: translateX(-50%);
     padding: 9% 4.5% 3%;
     overflow: hidden;
-    border: 1px solid #ded4c2;
+    border: 1px solid #776346;
     border-radius: 5%;
-    background: #f7f3e9;
-    box-shadow: 0 16px 34px #0007;
-    color: #1b1b20;
+    background: linear-gradient(145deg, #24211f, #101010 53%, #080808);
+    box-shadow: inset 0 0 0 4px #0a0a0a, 0 16px 34px #0009;
+    color: #faf3e7;
     text-align: center;
     container-type: inline-size;
 }
 
 .hero-lanyard-portrait {
-    width: 100%;
-    height: 67%;
+    width: 92%;
+    height: 64%;
     flex: none;
+    border: 1px solid #a5895c;
     border-radius: 4%;
     object-fit: cover;
     object-position: 50% 44%;
@@ -87,7 +102,7 @@
 
 .hero-lanyard-card small {
     margin-top: .55em;
-    color: #4e4538;
+    color: #e7c994;
     font-size: clamp(7px, 5.4cqi, 12px);
     line-height: 1.35;
 }

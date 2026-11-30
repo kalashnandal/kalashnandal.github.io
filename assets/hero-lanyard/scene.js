@@ -16,14 +16,13 @@ const JOINTS = 4;
 const NODE_WEIGHT = 1 / 0.05;
 const MAX_STEP = 1 / 960;
 const ITERATIONS = 2;
-const SAMPLES = 72;
+const SAMPLES = 40;
 const FOV = 24;
 const STRAP_WIDTH = 0.36;
 const RING_RADIUS = 0.095;
 const RING_TUBE = 0.0135;
 const EYELET_RADIUS = 0.036;
 const CLAMP_BODY = 0.15;
-const FACE_WIDTH = 1024;
 
 const FINISHES = {
   glossy: { roughness: 0.42, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.06, foil: 0, anisotropy: 0 },
@@ -196,22 +195,6 @@ const traceRoundedRect = (path, x, y, width, height, radius) => {
   path.bezierCurveTo(x + k, y + height, x, y + height - k, x, y + height - r);
   path.lineTo(x, y + r);
   path.bezierCurveTo(x, y + k, x + k, y, x + r, y);
-};
-
-const loadImage = (cache, url) => {
-  if (!url) return Promise.resolve(null);
-  const cached = cache.get(url);
-  if (cached) return cached;
-  const promise = new Promise(resolve => {
-    const image = new Image();
-    image.crossOrigin = 'anonymous';
-    image.decoding = 'async';
-    image.onload = () => resolve(image);
-    image.onerror = () => resolve(null);
-    image.src = url;
-  });
-  cache.set(url, promise);
-  return promise;
 };
 
 const cardLayout = (orientation, cornerRadius) => {
@@ -416,21 +399,6 @@ const buildWeaveTexture = () => {
   return texture;
 };
 
-const drawFitted = (ctx, image, width, height, fit) => {
-  const scale = (fit === 'contain' ? Math.min : Math.max)(width / image.width, height / image.height);
-  const w = image.width * scale;
-  const h = image.height * scale;
-  ctx.drawImage(image, (width - w) / 2, (height - h) / 2, w, h);
-};
-
-const paintFace = (canvas, image, color, fit) => {
-  const ctx = canvas.getContext('2d');
-  if (!ctx) return;
-  ctx.fillStyle = toCss(color);
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
-  if (image) drawFitted(ctx, image, canvas.width, canvas.height, fit);
-};
-
 const paintStrap = (canvas, image, color) => {
   const across = 192;
   const along = image ? Math.max(64, Math.round((image.width / image.height) * across)) : across * 2;
@@ -568,16 +536,17 @@ const solvePin = (body, grab, target) => {
   pushBody(body, r, normal.multiplyScalar(lambda));
 };
 
-const placeHanging = (sim, layout, intro) => {
+const placeHanging = (sim, layout, angle = 0) => {
   const { nodes, previous, velocities, body, anchor } = sim;
+  const stepX = Math.sin(angle) * sim.rest;
+  const stepY = Math.cos(angle) * sim.rest;
   nodes[0].copy(anchor);
   for (let i = 1; i <= JOINTS; i++) {
     nodes[i].copy(nodes[i - 1]);
-    if (intro) nodes[i].x += sim.rest;
-    else nodes[i].y -= sim.rest;
+    nodes[i].x += stepX;
+    nodes[i].y -= stepY;
   }
-  body.quaternion.identity();
-  if (intro) body.quaternion.setFromAxisAngle(new THREE.Vector3(0, 0, 1), Math.PI / 2);
+  body.quaternion.setFromAxisAngle(scratch.a.set(0, 0, 1), angle);
   body.hang.set(0, layout.hangY, 0);
   const offset = scratch.a.copy(body.hang).applyQuaternion(body.quaternion);
   body.position.copy(nodes[JOINTS]).sub(offset);
@@ -703,9 +672,7 @@ const stepSimulation = (sim, dt, physics, time) => {
 
 export function mountHeroLanyard(container, artwork, { onReady, onFlip, onContextLost: onUnavailable }) {
   const settings = {
-    ...artwork,
-    imageFit: 'cover',
-    cardColor: '#ffffff',
+    cardColor: '#111110',
     orientation: 'portrait',
     finish: 'glossy',
     cornerRadius: 0.3,
@@ -718,7 +685,7 @@ export function mountHeroLanyard(container, artwork, { onReady, onFlip, onContex
     gravity: 1,
     damping: 0.5,
     elasticity: 0.5,
-    breeze: 0.5,
+    breeze: 0,
     interactive: true,
     intro: true
   };
@@ -742,18 +709,16 @@ export function mountHeroLanyard(container, artwork, { onReady, onFlip, onContex
   fillLight.position.set(3, -1, 4);
   scene.add(keyLight, fillLight);
 
-  const imageCache = new Map();
-  const images = { front: null, back: null, strap: null };
-  const frontCanvas = document.createElement('canvas');
-  const backCanvas = document.createElement('canvas');
   const strapCanvas = document.createElement('canvas');
-  const frontTexture = makeCanvasTexture(frontCanvas, anisotropy);
-  const backTexture = makeCanvasTexture(backCanvas, anisotropy);
+  const tileRatio = paintStrap(strapCanvas, artwork.strapImage, parseColor(settings.strapColor, [0.07, 0.07, 0.07]));
+  const frontTexture = makeCanvasTexture(artwork.frontImage, anisotropy);
+  const backTexture = makeCanvasTexture(artwork.backImage, anisotropy);
   const strapTexture = makeCanvasTexture(strapCanvas, anisotropy);
   strapTexture.wrapS = THREE.ClampToEdgeWrapping;
   strapTexture.wrapT = THREE.RepeatWrapping;
   const grain = buildGrainTexture();
   const weave = buildWeaveTexture();
+  weave.repeat.set(2, 2 * tileRatio);
   const foilUniforms = {
     foilStrength: { value: 0 },
     foilAspect: { value: 1.4 },
@@ -822,11 +787,12 @@ export function mountHeroLanyard(container, artwork, { onReady, onFlip, onContex
   const mouth = new THREE.Vector3();
   const tuck = new THREE.Vector3();
   const curve = new THREE.CatmullRomCurve3(controls, false, 'centripetal');
-  const view = { width: 1, height: 1 };
+  curve.arcLengthDivisions = 64;
+  const host = container.parentElement;
+  const view = { width: 0, height: 0, hostWidth: 0, hostHeight: 0, left: 0, top: 0, ratio: 0 };
   let layout = cardLayout('portrait', 0.3);
   let applied = {};
   let strapScale = STRAP_WIDTH;
-  let tileRatio = 2;
   let raf = 0;
   let last = performance.now();
   let time = 0;
@@ -837,44 +803,16 @@ export function mountHeroLanyard(container, artwork, { onReady, onFlip, onContex
   let hovering = false;
   let press = null;
   let activePointer = null;
-  let imageToken = 0;
-
-  const paintFaces = () => {
-    const s = settings;
-    const color = parseColor(s.cardColor, [1, 1, 1]);
-    const width = FACE_WIDTH;
-    const height = Math.round((FACE_WIDTH * layout.height) / layout.width);
-    if (frontCanvas.width !== width || frontCanvas.height !== height) {
-      frontCanvas.width = width;
-      frontCanvas.height = height;
-      backCanvas.width = width;
-      backCanvas.height = height;
-      frontTexture.dispose();
-      backTexture.dispose();
-    }
-    paintFace(frontCanvas, images.front, color, s.imageFit);
-    paintFace(backCanvas, images.back || images.front, color, s.imageFit);
-    frontTexture.needsUpdate = true;
-    backTexture.needsUpdate = true;
-    start();
-  };
-
-  const repaintStrap = () => {
-    const s = settings;
-    tileRatio = paintStrap(strapCanvas, images.strap, parseColor(s.strapColor, [0.07, 0.07, 0.07]));
-    weave.repeat.set(2, 2 * tileRatio);
-    strapTexture.dispose();
-    strapTexture.needsUpdate = true;
-    start();
-  };
 
   const frameView = () => {
     const s = settings;
     const aspect = view.width / view.height;
-    let viewHeight = layout.height / clamp(s.size, 0.15, 0.9);
-    const minimumWidth = layout.width / 0.72;
-    if (viewHeight * aspect < minimumWidth) viewHeight = minimumWidth / aspect;
-    const viewWidth = viewHeight * aspect;
+    // Frame the card against the original column even though the canvas extends across the copy.
+    const hostAspect = view.hostWidth / view.hostHeight;
+    const referenceHeight = Math.max(layout.height / clamp(s.size, 0.15, 0.9), layout.width / (0.72 * hostAspect));
+    const worldPerPixel = referenceHeight / view.hostHeight;
+    const viewHeight = view.height * worldPerPixel;
+    const viewWidth = view.width * worldPerPixel;
     camera.aspect = aspect;
     camera.position.set(0, 0, viewHeight / 2 / Math.tan((FOV * Math.PI) / 360));
     camera.lookAt(0, 0, 0);
@@ -883,9 +821,11 @@ export function mountHeroLanyard(container, artwork, { onReady, onFlip, onContex
     foilUniforms.foilKey.value.set(-2.5, 4, 6).normalize().transformDirection(camera.matrixWorldInverse);
     foilUniforms.foilFill.value.set(3, -1, 4).normalize().transformDirection(camera.matrixWorldInverse);
     foilUniforms.foilTop.value.set(0.5, 4.5, 8).normalize().transformDirection(camera.matrixWorldInverse);
-    const anchorX = ((ANCHORS[s.anchor] ?? 0.5) - 0.5) * viewWidth;
+    const center = view.hostWidth * (ANCHORS[s.anchor] ?? 0.5) - view.left;
+    const anchorX = (center - view.width / 2) * worldPerPixel;
     const anchorY = viewHeight / 2 + 0.2;
-    const cardTop = viewHeight / 2 - viewHeight * mix(0.12, 0.42, clamp(s.strapLength, 0, 1));
+    const cardInset = view.hostHeight * mix(0.12, 0.42, clamp(s.strapLength, 0, 1)) - view.top;
+    const cardTop = viewHeight / 2 - cardInset * worldPerPixel;
     const hangTop = cardTop + (layout.hangY - layout.height / 2);
     sim.anchor.set(anchorX, anchorY, 0);
     configureSimulation(sim, layout, anchorY - hangTop);
@@ -911,44 +851,16 @@ export function mountHeroLanyard(container, artwork, { onReady, onFlip, onContex
       ring.position.set(0, layout.ringY, 0);
       applied.framingKey = '';
     }
-    const framingKey = `${layoutKey}|${s.size}|${s.anchor}|${s.strapLength}|${view.width}|${view.height}`;
+    const framingKey = `${layoutKey}|${s.size}|${s.anchor}|${s.strapLength}|${view.width}|${view.height}|${view.hostWidth}|${view.hostHeight}|${view.left}|${view.top}`;
     if (framingKey !== applied.framingKey) {
       frameView();
       if (!placed) {
-        placeHanging(sim, layout, false);
+        placeHanging(sim, layout);
         placed = true;
       } else if (layoutKey !== applied.layoutKey) {
-        placeHanging(sim, layout, false);
+        placeHanging(sim, layout);
       }
     }
-
-    const imageKey = `${s.frontImage}|${s.backImage}|${s.strapImage}`;
-    if (imageKey !== applied.imageKey) {
-      const token = ++imageToken;
-      Promise.all([
-        loadImage(imageCache, s.frontImage),
-        loadImage(imageCache, s.backImage),
-        loadImage(imageCache, s.strapImage)
-      ]).then(([front, back, strap]) => {
-        if (!alive || token !== imageToken) return;
-        if (!front || !back || !strap) {
-          onUnavailable();
-          return;
-        }
-        images.front = front;
-        images.back = back;
-        images.strap = strap;
-        paintFaces();
-        repaintStrap();
-        placeHanging(sim, layout, settings.intro);
-        ready = true;
-        render();
-        onReady();
-      });
-    }
-    const faceKey = `${layoutKey}|${s.cardColor}|${s.imageFit}`;
-    if (faceKey !== applied.faceKey) paintFaces();
-    if (s.strapColor !== applied.strapColor) repaintStrap();
 
     const finish = FINISHES[s.finish] || FINISHES.glossy;
     const card = parseColor(s.cardColor, [1, 1, 1]);
@@ -976,7 +888,7 @@ export function mountHeroLanyard(container, artwork, { onReady, onFlip, onContex
     }
     canvas.style.touchAction = s.interactive ? 'pan-y' : 'auto';
 
-    applied = { layoutKey, framingKey, imageKey, faceKey, strapColor: s.strapColor, strapScale };
+    applied = { layoutKey, framingKey, strapScale };
     start();
   };
 
@@ -1104,7 +1016,7 @@ export function mountHeroLanyard(container, artwork, { onReady, onFlip, onContex
     const body = sim.body;
     if (!Number.isFinite(body.position.x + body.position.y + body.position.z + body.quaternion.w)) {
       sim.grab = null;
-      placeHanging(sim, layout, false);
+      placeHanging(sim, layout);
     }
     render();
     const resting = sim.calm > 1.2 && !sim.grab && current.breeze === 0;
@@ -1112,7 +1024,7 @@ export function mountHeroLanyard(container, artwork, { onReady, onFlip, onContex
   };
 
   const start = () => {
-    if (raf || !visible || !alive || document.hidden) return;
+    if (raf || !ready || !visible || !alive || document.hidden) return;
     sim.calm = 0;
     last = performance.now();
     raf = requestAnimationFrame(tick);
@@ -1213,12 +1125,21 @@ export function mountHeroLanyard(container, artwork, { onReady, onFlip, onContex
   canvas.addEventListener('touchstart', onTouchStart, { passive: false });
 
   const resize = () => {
-    view.width = Math.max(1, container.clientWidth);
-    view.height = Math.max(1, container.clientHeight);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
-    renderer.setSize(view.width, view.height, false);
+    const width = Math.max(1, container.clientWidth);
+    const height = Math.max(1, container.clientHeight);
+    const hostWidth = Math.max(1, host.clientWidth);
+    const hostHeight = Math.max(1, host.clientHeight);
+    const left = container.offsetLeft;
+    const top = container.offsetTop;
+    const ratio = Math.min(window.devicePixelRatio || 1, 1.25, Math.sqrt(650000 / (width * height)));
+    if (width === view.width && height === view.height && hostWidth === view.hostWidth &&
+        hostHeight === view.hostHeight && left === view.left && top === view.top && ratio === view.ratio) return;
+
+    renderer.setPixelRatio(ratio);
+    renderer.setSize(width, height, false);
+    Object.assign(view, { width, height, hostWidth, hostHeight, left, top, ratio });
     apply();
-    render();
+    if (ready) render();
   };
 
   const resizeObserver = new ResizeObserver(resize);
@@ -1233,7 +1154,6 @@ export function mountHeroLanyard(container, artwork, { onReady, onFlip, onContex
   };
   document.addEventListener('visibilitychange', onVisibility);
 
-  resize();
   const onContextLost = event => {
     event.preventDefault();
     onUnavailable();
@@ -1262,6 +1182,19 @@ export function mountHeroLanyard(container, artwork, { onReady, onFlip, onContex
     renderer.forceContextLoss();
     canvas.remove();
   };
+
+  resize();
+  renderer.compileAsync(scene, camera).then(() => {
+    if (!alive) return;
+    const angle = view.left < -80 ? -Math.PI / 2 : -0.42;
+    placeHanging(sim, layout, settings.intro ? angle : 0);
+    ready = true;
+    render();
+    onReady();
+    start();
+  }).catch(() => {
+    if (alive) onUnavailable();
+  });
 
   return {
     dispose,

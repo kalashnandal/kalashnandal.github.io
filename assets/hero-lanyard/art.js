@@ -2,6 +2,7 @@ const CARD_WIDTH = 768;
 const CARD_HEIGHT = 1080;
 const CENTER = CARD_WIDTH / 2;
 const GOLD = '#aa8a52';
+const IVORY = '#faf3e7';
 
 function makeCanvas(width, height) {
   const canvas = document.createElement('canvas');
@@ -29,23 +30,23 @@ function centeredText(context, text, baseline, font, color) {
 
 function makeFront(portrait) {
   const { canvas, context } = makeCanvas(CARD_WIDTH, CARD_HEIGHT);
-  const paper = context.createLinearGradient(0, 0, CARD_WIDTH, CARD_HEIGHT);
-  paper.addColorStop(0, '#fffef9');
-  paper.addColorStop(1, '#eee6d7');
-  context.fillStyle = paper;
+  const shell = context.createLinearGradient(0, 0, CARD_WIDTH, CARD_HEIGHT);
+  shell.addColorStop(0, '#22201e');
+  shell.addColorStop(0.5, '#111110');
+  shell.addColorStop(1, '#080808');
+  context.fillStyle = shell;
   context.fillRect(0, 0, CARD_WIDTH, CARD_HEIGHT);
-  cardFrame(context, '#cabea6');
+  cardFrame(context, '#7c6745');
 
-  const panel = { x: 63, y: 132, width: 642, height: 653 };
+  const panel = { x: 103, y: 140, width: 562, height: 610 };
+  const frame = new Path2D();
+  frame.roundRect(panel.x, panel.y, panel.width, panel.height, 22);
   context.save();
-  context.beginPath();
-  context.roundRect(panel.x, panel.y, panel.width, panel.height, 20);
-  context.clip();
+  context.clip(frame);
 
-  const backdrop = context.createRadialGradient(CENTER, 345, 48, CENTER, 392, 455);
-  backdrop.addColorStop(0, '#f2eee6');
-  backdrop.addColorStop(0.64, '#d8cabb');
-  backdrop.addColorStop(1, '#b9aa96');
+  const backdrop = context.createLinearGradient(panel.x, panel.y, panel.x, panel.y + panel.height);
+  backdrop.addColorStop(0, '#e6e0d7');
+  backdrop.addColorStop(1, '#80766c');
   context.fillStyle = backdrop;
   context.fillRect(panel.x, panel.y, panel.width, panel.height);
 
@@ -53,21 +54,24 @@ function makeFront(portrait) {
   const photoWidth = portrait.naturalWidth * scale;
   const photoHeight = portrait.naturalHeight * scale;
   context.drawImage(portrait, CENTER - photoWidth / 2, panel.y + panel.height - photoHeight, photoWidth, photoHeight);
+  const photoShade = context.createLinearGradient(0, 582, 0, panel.y + panel.height);
+  photoShade.addColorStop(0, 'rgba(9, 9, 11, 0)');
+  photoShade.addColorStop(1, 'rgba(9, 9, 11, 0.5)');
+  context.fillStyle = photoShade;
+  context.fillRect(panel.x, 582, panel.width, panel.y + panel.height - 582);
   context.restore();
 
-  context.beginPath();
-  context.roundRect(panel.x, panel.y, panel.width, panel.height, 20);
-  context.strokeStyle = '#b49a70';
-  context.lineWidth = 2;
-  context.stroke();
+  context.strokeStyle = '#a5895c';
+  context.lineWidth = 3;
+  context.stroke(frame);
 
   context.fillStyle = GOLD;
-  context.fillRect(CENTER - 39, 820, 78, 3);
-  centeredText(context, 'Kalash Nandal', 894, 'bold 70px Georgia, serif', '#211d18');
-  centeredText(context, 'Chief Operating Officer', 950, '600 36px system-ui, sans-serif', '#24211d');
-  centeredText(context, 'iMark Digital Solutions', 996, '500 26px system-ui, sans-serif', '#564634');
+  context.fillRect(CENTER - 42, 798, 84, 3);
+  centeredText(context, 'Kalash Nandal', 882, 'bold 72px Georgia, serif', IVORY);
+  centeredText(context, 'Chief Operating Officer', 942, '600 36px system-ui, sans-serif', '#e7c994');
+  centeredText(context, 'iMark Digital Solutions', 989, '500 27px system-ui, sans-serif', '#c9beaf');
 
-  return canvas.toDataURL('image/png');
+  return canvas;
 }
 
 function makeBack() {
@@ -85,7 +89,7 @@ function makeBack() {
   context.arc(CENTER, 354, 104, 0, Math.PI * 2);
   context.stroke();
   centeredText(context, 'KN', 386, '80px Georgia, serif', '#dbbe86');
-  centeredText(context, 'Kalash Nandal', 561, 'bold 69px Georgia, serif', '#faf3e7');
+  centeredText(context, 'Kalash Nandal', 561, 'bold 69px Georgia, serif', IVORY);
   centeredText(context, 'Growth • Marketing • Operations', 621, '500 31px system-ui, sans-serif', '#d6c7b1');
 
   context.fillStyle = GOLD;
@@ -93,7 +97,7 @@ function makeBack() {
   centeredText(context, 'kalashnandal.co.in', 795, '600 35px system-ui, sans-serif', '#e2c68e');
   centeredText(context, 'Mohali, India', 845, '500 28px system-ui, sans-serif', '#c7bca9');
 
-  return canvas.toDataURL('image/png');
+  return canvas;
 }
 
 function makeStrap() {
@@ -110,7 +114,7 @@ function makeStrap() {
   for (let x = 0; x < canvas.width; x += 8) {
     context.fillRect(x, 8, 2, 144);
   }
-  return canvas.toDataURL('image/png');
+  return canvas;
 }
 
 export function makeBadgeArtwork(portrait) {

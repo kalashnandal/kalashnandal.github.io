@@ -32,11 +32,17 @@
     <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
     <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollToPlugin.min.js"></script>
     <script>
-    /* The entry is visual only; deep links and reduced-motion users go straight to content. */
-    if (!location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches)
-        document.documentElement.classList.add('entry-js','entry-reveal');
-    if (matchMedia('(max-width:900px),(pointer:coarse)').matches)
-        document.documentElement.classList.add('fx-lite');
+    (function(){
+        var root = document.documentElement;
+        var compact = matchMedia('(max-width:900px),(pointer:coarse)').matches;
+        if (compact) root.classList.add('fx-lite');
+        if (compact || location.hash || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        try {
+            if (sessionStorage.getItem('kn-intro-seen')) return;
+            sessionStorage.setItem('kn-intro-seen', '1');
+        } catch (error) { /* The greeting also works with storage disabled. */ }
+        root.classList.add('entry-js', 'entry-reveal');
+    })();
     </script>
     <style>
         /* ================= TOKENS / RESET ================= */
@@ -79,7 +85,8 @@
         .hud b:nth-child(2){top:-1px;right:-1px;border-left:0;border-bottom:0}
         .hud b:nth-child(3){bottom:-1px;left:-1px;border-right:0;border-top:0}
         .hud b:nth-child(4){bottom:-1px;right:-1px;border-left:0;border-top:0}
-        #progress{position:fixed;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,var(--gold),var(--gold2));z-index:220}
+        #progress{position:fixed;top:0;left:0;height:2px;width:100%;transform:scaleX(0);transform-origin:left center;
+            background:linear-gradient(90deg,var(--gold),var(--gold2));z-index:220}
         /* ================= LAYOUT SCAFFOLD ================= */
         section,.foot-shell{position:relative;z-index:1}
         .wrap{max-width:80rem;margin:0 auto;padding:0 1.5rem}
@@ -679,81 +686,30 @@
             .pro-motes i{animation:none;opacity:var(--o,.7)}
         }
 
-        /* ================= ENTRY: LOADER -> HAND-DRAWN HELLO -> HERO =================
-           The reference's monoline greeting is drawn as SVG strokes, not a
-           system cursive font. All entry colors come from the site's palette.
-           The fixed overlay fades off the already-rendered hero with no scroll gap. */
-        html.entry-js,html.entry-js body{overflow:hidden}
+        /* ================= SHORT FIRST-VISIT GREETING ================= */
+        html.entry-js:not(.entry-reveal-active),html.entry-js:not(.entry-reveal-active) body{overflow:hidden}
         #entry{display:none;position:fixed;inset:0;z-index:500;overflow:hidden;
             isolation:isolate;background:var(--void);color:var(--txt);
-            transition:opacity .8s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1)}
+            transition:opacity .3s ease,transform .3s ease}
         html.entry-js #entry{display:block}
         html.entry-js:not(.entry-reveal-active) #hdr,
         html.entry-js:not(.entry-reveal-active) .telemetry,
         html.entry-js:not(.entry-reveal-active) .gbtn,
         html.entry-js:not(.entry-reveal-active) #toTop,
         html.entry-js:not(.entry-reveal-active) #progress{opacity:0!important;pointer-events:none!important}
-        /* The hero is already laid out beneath the fixed entry. Reveal it in
-           editorial beats as the entry fades instead of exposing it at once. */
-        html.entry-reveal #hdr{opacity:0;transition:transform .45s cubic-bezier(.16,1,.3,1),opacity 1.15s ease .25s}
-        html.entry-reveal #hdr nav{opacity:0;transform:translate3d(0,-17px,0);
-            transition:opacity 1.1s ease .35s,transform 1.2s cubic-bezier(.16,1,.3,1) .35s}
-        html.entry-reveal.entry-reveal-active #hdr,html.entry-reveal.entry-reveal-active #hdr nav{opacity:1}
-        html.entry-reveal.entry-reveal-active #hdr nav{transform:translate3d(0,0,0)}
-        html.entry-reveal #home .boot > *{animation:none!important;opacity:0;
-            transform:translate3d(0,34px,0);
-            transition:opacity 1.05s ease,transform 1.3s cubic-bezier(.16,1,.3,1)}
-        html.entry-reveal.entry-reveal-active #home .boot > *{opacity:1;transform:translate3d(0,0,0)}
-        html.entry-reveal #home .boot > :nth-child(1){transition-delay:.35s}
-        html.entry-reveal #home .boot > :nth-child(2){transition-delay:.53s}
-        html.entry-reveal #home .boot > :nth-child(3){transition-delay:.7s}
-        html.entry-reveal #home .boot > :nth-child(4){transition-delay:.87s}
-        html.entry-reveal #home .boot > :nth-child(5){transition-delay:1.03s}
-        html.entry-reveal #home .holo{opacity:0;transform:translate3d(0,30px,0) scale(.94);
-            transition:opacity 1.35s ease .5s,transform 1.6s cubic-bezier(.16,1,.3,1) .5s}
-        html.entry-reveal.entry-reveal-active #home .holo{opacity:1;transform:translate3d(0,0,0) scale(1)}
+        html.entry-reveal #home .boot > *{animation:none!important;opacity:0;transform:translate3d(0,12px,0);
+            transition:opacity .35s ease,transform .45s cubic-bezier(.16,1,.3,1)}
+        html.entry-reveal.entry-reveal-active #home .boot > *{opacity:1;transform:none}
         html.entry-reveal-complete #home .boot > *{animation:none!important}
-        .entry-loading,.entry-greeting{position:absolute;inset:0;display:flex;align-items:center;
-            justify-content:center;flex-direction:column;pointer-events:none;
-            transition:opacity .45s ease,transform .65s cubic-bezier(.22,1,.36,1)}
-        .entry-loading{gap:1.35rem}
-        .entry-number{font-family:'SF Pro Display',-apple-system,BlinkMacSystemFont,'Helvetica Neue','Segoe UI',sans-serif;
-            font-size:clamp(4rem,10vw,7rem);font-weight:300;line-height:1;
-            letter-spacing:-.065em;color:var(--gold);font-variant-numeric:tabular-nums;
-            font-feature-settings:'tnum';-webkit-font-smoothing:antialiased;
-            background:linear-gradient(110deg,#947225 4%,var(--gold) 31%,var(--gold2) 50%,var(--gold) 69%,#947225 96%);
-            -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
-            animation:entryGoldShine 2.2s ease-in-out infinite}
-        .entry-number small{font-size:.38em;font-weight:300;letter-spacing:-.02em;vertical-align:.3em;margin-left:.08em}
-        @keyframes entryGoldShine{
-            0%,100%{filter:brightness(1) drop-shadow(0 0 4px rgba(212,175,55,.18))}
-            50%{filter:brightness(1.28) drop-shadow(0 0 13px rgba(212,175,55,.38))}
-        }
-        .entry-ring{width:clamp(49px,5vw,70px);height:clamp(49px,5vw,70px);
-            color:var(--gold);animation:entrySpin 2.8s linear infinite;will-change:transform}
-        .entry-ring path{fill:none;stroke:currentColor;stroke-width:5;stroke-linecap:round}
-        @keyframes entrySpin{to{transform:rotate(360deg)}}
-        .entry-greeting{opacity:0;transform:translate3d(0,12px,0)}
+        .entry-greeting{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
         .entry-script{width:clamp(230px,27vw,350px);height:auto;overflow:visible;
-            position:relative;fill:none;stroke:var(--gold);stroke-width:8.5;stroke-linecap:round;
-            stroke-linejoin:round;transform:translate3d(0,0,0)}
-        .entry-script > path{stroke-dasharray:100;stroke-dashoffset:100}
-        .entry-terminal{opacity:0;pointer-events:none}
+            fill:none;stroke:var(--gold);stroke-width:8.5;stroke-linecap:round;stroke-linejoin:round}
+        .entry-script > path{stroke-dasharray:100;stroke-dashoffset:100;animation:entryDraw .62s ease-out forwards}
+        .entry-terminal{opacity:0;pointer-events:none;animation:entryTipFade .35s ease-out .53s both}
+        .entry-line{transform-box:fill-box;transform-origin:left center;transform:scaleX(.65)}
         .entry-terminal circle,.entry-terminal rect{stroke:none}
-        .entry-terminal .entry-line{transform-box:fill-box;transform-origin:left center;
-            transform:scaleX(0)}
-        .entry-terminal .entry-flare{transform-box:fill-box;transform-origin:center;
-            transform:scale(.4)}
-        #entry.is-hello .entry-loading{opacity:0;transform:translate3d(0,-18px,0)}
-        #entry.is-hello .entry-greeting{opacity:1;transform:translate3d(0,0,0)}
-        #entry.is-hello .entry-script > path{animation:entryDraw 1.85s cubic-bezier(.22,.1,.2,1) forwards}
-        #entry.is-hello .entry-terminal{animation:entryTipFade .82s ease-out 1.85s both}
-        #entry.is-hello .entry-terminal .entry-line{animation:entryTipExtend .82s cubic-bezier(.22,1,.36,1) 1.85s both}
-        #entry.is-hello .entry-terminal .entry-flare{animation:entryTipBloom .82s ease-out 1.85s both}
         @keyframes entryDraw{to{stroke-dashoffset:0}}
-        @keyframes entryTipFade{0%{opacity:0}25%{opacity:1}65%{opacity:.65}100%{opacity:0}}
-        @keyframes entryTipExtend{0%{transform:scaleX(0)}55%,100%{transform:scaleX(1)}}
-        @keyframes entryTipBloom{0%{transform:scale(.4)}45%{transform:scale(1.15)}100%{transform:scale(.75)}}
+        @keyframes entryTipFade{0%,100%{opacity:0}35%{opacity:.8}}
         #entry.is-open{opacity:0;transform:translate3d(0,-2vh,0);pointer-events:none}
         @media(max-width:600px){.entry-script{width:min(72vw,300px)}}
         @media(prefers-reduced-motion:reduce){#entry{display:none!important}}
@@ -800,8 +756,8 @@
       }
     }
     </script>
-    <link rel="stylesheet" href="/assets/hero-lanyard/hero-lanyard.css">
-    <script type="module" src="/assets/hero-lanyard/hero-lanyard.js"></script>
+    <link rel="stylesheet" href="/assets/hero-lanyard/hero-lanyard.css?v=2">
+    <script type="module" src="/assets/hero-lanyard/hero-lanyard.js?v=2"></script>
 </head>
 <body>
     <!-- Inline SVG sprite (replaces Lucide runtime — zero JS, zero request) -->
@@ -840,12 +796,6 @@
 
     <!-- iPhone-style, hand-drawn hello. Decorative and absent from the SEO heading hierarchy. -->
     <div id="entry" aria-hidden="true">
-        <div class="entry-loading">
-            <div class="entry-number"><span id="entry-count">0</span><small>%</small></div>
-            <svg class="entry-ring" viewBox="0 0 100 100" aria-hidden="true">
-                <path d="M73 14 A40 40 0 1 0 72 86"/>
-            </svg>
-        </div>
         <div class="entry-greeting">
                 <!-- Apple-style Hello path adapted from Michal Tynior's MIT-licensed AppleHello SwiftUI recreation.
          MIT License
@@ -1490,7 +1440,8 @@
         function onScroll(){
             var y=window.scrollY;
             var h=docH;
-            if(bar) bar.style.width = (h>0 ? (y/h*100) : 0) + '%';
+            var progress = h > 0 ? Math.max(0, Math.min(1, y/h)) : 0;
+            if(bar) bar.style.transform = 'scaleX(' + progress + ')';
             if(topBtn) topBtn.classList.toggle('vis', y>300);
             if(hdr){
                 if(y<100) hdr.classList.remove('hide');
@@ -1500,8 +1451,11 @@
             lastY=y;
             var mp = segProgress(y);
             window.__morph = mp;
-            if(tmScr) tmScr.textContent = ('00'+Math.round(h>0?y/h*100:0)).slice(-3)+'%';
-            if(tmSec) tmSec.textContent = secNames[Math.min(4,Math.floor(mp+0.0001))];
+            if (window.__drawConstellation) window.__drawConstellation();
+            var percent = String(Math.round(progress * 100)).padStart(3, '0') + '%';
+            var section = secNames[Math.min(4,Math.floor(mp+0.0001))];
+            if (tmScr && tmScr.textContent !== percent) tmScr.textContent = percent;
+            if (tmSec && tmSec.textContent !== section) tmSec.textContent = section;
             queued=false;
         }
         calcA();
@@ -1512,14 +1466,15 @@
         if(topBtn) topBtn.addEventListener('click', function(){ window.scrollTo({top:0, behavior: RM?'auto':'smooth'}); });
         /* ---- Reveal on view + skill bars ---- */
         var io = new IntersectionObserver(function(es){
+            var revealed = false;
             es.forEach(function(e){
-                if(e.isIntersecting){
-                    e.target.classList.add('in');
-                    e.target.querySelectorAll('.bar i').forEach(function(b){ b.style.width = b.getAttribute('data-w'); });
-                    io.unobserve(e.target);
-                    calcA(); /* content-visibility sections settle their heights as they render */
-                }
+                if (!e.isIntersecting) return;
+                e.target.classList.add('in');
+                e.target.querySelectorAll('.bar i').forEach(function(b){ b.style.width = b.getAttribute('data-w'); });
+                io.unobserve(e.target);
+                revealed = true;
             });
+            if (revealed) calcA();
         }, {threshold:.1, rootMargin:'0px 0px -4%'});
         $$('.rv').forEach(function(el){ io.observe(el); });
         /* ---- Trajectory focus ---- */
@@ -1561,24 +1516,21 @@
                 slot.innerHTML='<div class="commonninja_component pid-8db56e3c-a168-41ee-8f17-0c9c2b80e54f"></div>';
                 ldScript('https://cdn.commoninja.com/sdk/latest/commonninja.js');
             }else if(t==='li'){
-                slot.innerHTML='<iframe src="https://widgets.sociablekit.com/linkedin-profile-posts/iframe/25638319" title="LinkedIn posts by Kalash Nandal"></iframe>';
+                slot.innerHTML='<iframe src="https://widgets.sociablekit.com/linkedin-profile-posts/iframe/25638319" title="LinkedIn posts by Kalash Nandal" loading="lazy"></iframe>';
             }
             calcA();
         }
-        /* Soul feed + LinkedIn stream auto-load once the page is interactive */
-        var embedsQueuedAfterEntry=false;
-        function autoEmbeds(){
-            if(document.documentElement.classList.contains('entry-js')){
-                if(!embedsQueuedAfterEntry){
-                    embedsQueuedAfterEntry=true;
-                    window.addEventListener('entry:done',autoEmbeds,{once:true});
-                }
-                return;
-            }
-            loadEmbed('soul'); loadEmbed('li');
-        }
-        window.addEventListener('load', function(){ setTimeout(autoEmbeds, 1200); });
-        ['pointerdown','touchstart','keydown'].forEach(function(ev){ window.addEventListener(ev, autoEmbeds, {once:true, passive:true}); });
+        var embedObserver = new IntersectionObserver(function(entries){
+            entries.forEach(function(entry){
+                if (!entry.isIntersecting) return;
+                embedObserver.unobserve(entry.target);
+                loadEmbed(entry.target.id.slice('slot-'.length));
+            });
+        }, {rootMargin:'240px'});
+        ['soul','li'].forEach(function(key){
+            var slot = $('#slot-' + key);
+            if (slot) embedObserver.observe(slot);
+        });
         /* ---- Testimonial modal (event delegation) ---- */
         var modal=$('#modal'), mimg=modal ? modal.querySelector('.box img') : null;
         function closeModal(){
@@ -1618,26 +1570,24 @@
         }
         setTimeout(loadClarity, 3500);
         ['pointerdown','keydown'].forEach(function(ev){ window.addEventListener(ev, loadClarity, {once:true, passive:true}); });
-        /* ---- Three.js: deferred load (idle or first interaction), never render-blocking ---- */
-        var glStarted=false;
-        window.__RM = RM;
-        var glQueuedAfterEntry=false;
-        function startGL(){
-            if(document.documentElement.classList.contains('entry-js')){
-                if(!glQueuedAfterEntry){
-                    glQueuedAfterEntry=true;
-                    window.addEventListener('entry:done',startGL,{once:true});
-                }
-                return;
-            }
-            if(glStarted) return; glStarted=true;
-            ldScript('https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js').then(function(){
-                try{ window.__initGL && window.__initGL(); }catch(err){ /* CSS backdrop remains the fallback */ }
-            });
+        /* The decorative backdrop starts after the hero and shares its Three.js module. */
+        function scheduleConstellation(){
+            if (RM) return;
+            setTimeout(function(){
+                var start = function(){
+                    import('/assets/hero-lanyard/three.module.min.js').then(function(three){
+                        if (window.__initGL) window.__initGL(three);
+                    }).catch(function(){ /* The CSS backdrop covers unavailable WebGL. */ });
+                };
+                if (window.requestIdleCallback) requestIdleCallback(start, {timeout:1200});
+                else start();
+            }, 1400);
         }
-        if('requestIdleCallback' in window) requestIdleCallback(startGL, {timeout:3200});
-        else setTimeout(startGL, 2000);
-        ['pointermove','touchstart','scroll','keydown'].forEach(function(ev){ window.addEventListener(ev, startGL, {once:true, passive:true}); });
+        if (document.documentElement.classList.contains('entry-js')) {
+            window.addEventListener('entry:done', scheduleConstellation, {once:true});
+        } else {
+            scheduleConstellation();
+        }
     })();
     </script>
     <script>
@@ -1847,73 +1797,40 @@
     })();
     </script>
     <script>
-    /* ================= NON-GSAP ENTRY =================
-       A short, image-gated visual progress count. The timeout is a safety net,
-       not a reason to keep visitors waiting. The site hero is already in the
-       document; removing this fixed layer cannot leave a blank scroll gap. */
+    /* The greeting has a fixed, short duration and can be dismissed immediately. */
     (function(){
-        'use strict';
         var root = document.documentElement;
         var entry = document.getElementById('entry');
         if (!entry || !root.classList.contains('entry-js')) return;
-        var count = document.getElementById('entry-count');
-        var portrait = document.querySelector('#home .holo img');
-        var started = performance.now(), ready = !portrait || portrait.complete;
-        var complete = false, frameId = 0;
-        var MIN_MS = 1600, MAX_MS = 3200;
 
-        if (portrait && !portrait.complete) {
-            portrait.addEventListener('load', function(){ ready = true; }, {once:true});
-            portrait.addEventListener('error', function(){ ready = true; }, {once:true});
-        }
+        var revealTimer = setTimeout(reveal, 650);
+        var cleanupTimer;
         function cleanup(){
-            if (!root.classList.contains('entry-js')) return;
-            cancelAnimationFrame(frameId);
-            /* A pagehide or timeout before the reveal starts must never leave
-               the site hidden behind an entry that has been removed. */
-            if (!root.classList.contains('entry-reveal-active')) root.classList.remove('entry-reveal');
-            root.classList.remove('entry-js');
-            if (entry.parentNode) entry.parentNode.removeChild(entry);
+            if (!entry.isConnected) return;
+            clearTimeout(revealTimer);
+            clearTimeout(cleanupTimer);
+            window.removeEventListener('keydown', reveal);
+            root.classList.add('entry-reveal-complete');
+            root.classList.remove('entry-js', 'entry-reveal', 'entry-reveal-active');
+            entry.remove();
             window.dispatchEvent(new Event('entry:done'));
         }
-        function finish(){
-            if (complete) return;
-            complete = true;
-            count.textContent = '100';
-            entry.classList.add('is-hello');
-            setTimeout(function(){
-                if (!entry.isConnected) return;
-                root.classList.add('entry-reveal-active');
-                entry.classList.add('is-open');
-                setTimeout(function(){
-                    var holo = document.querySelector('#home .holo');
-                    if (holo) holo.classList.add('in');
-                    root.classList.add('entry-reveal-complete');
-                    root.classList.remove('entry-reveal','entry-reveal-active');
-                }, 2600);
-            }, 2970);
-            setTimeout(cleanup, 3820);
+        function reveal(){
+            if (!entry.isConnected || entry.classList.contains('is-open')) return;
+            clearTimeout(revealTimer);
+            root.classList.add('entry-reveal-active');
+            entry.classList.add('is-open');
+            cleanupTimer = setTimeout(cleanup, 350);
         }
-        function tick(now){
-            var elapsed = now - started;
-            var fraction = Math.min(1, elapsed / MIN_MS);
-            var progress = Math.floor(Math.min(ready ? 100 : 94, 100 * (1 - Math.pow(1 - fraction, 2))));
-            count.textContent = String(progress);
-            if ((ready && elapsed >= MIN_MS) || elapsed >= MAX_MS) finish();
-            else frameId = requestAnimationFrame(tick);
-        }
-        frameId = requestAnimationFrame(tick);
-        /* A suspended tab or broken image must never leave the overlay stuck. */
-        setTimeout(function(){ if (!complete) finish(); }, MAX_MS + 120);
-        setTimeout(cleanup, 7000);
+
+        entry.addEventListener('pointerdown', reveal, {once:true});
+        window.addEventListener('keydown', reveal, {once:true});
         window.addEventListener('pagehide', cleanup, {once:true});
     })();
     </script>
     <script>
     /* ================= EXISTING SITE MOTION =================
-       The old prologue-owned code below survives as a standalone module:
-       gentle section snap on desktop, ScrollTo anchors, magnetic buttons and
-       headline parallax. It does not animate or pin the entrance. */
+       Anchor navigation, magnetic buttons and headline parallax. */
     (function(){
         'use strict';
         if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -1928,32 +1845,6 @@
             var fine = matchMedia('(pointer:fine)').matches;
             var mobile = matchMedia('(max-width:768px)').matches;
 
-            if (fine && innerWidth > 900) {
-                var sections = ['#home','#mandates','#history','#accolades','#testimonials',
-                                '#creative','#insights','#discipline','#outro'];
-                ScrollTrigger.create({
-                    id:'soft-snap', start:0, end:'max',
-                    snap:{
-                        snapTo:function(p,self){
-                            if (document.body.style.overflow === 'hidden' ||
-                                document.documentElement.classList.contains('entry-js')) return p;
-                            var span = self.end - self.start;
-                            if (span <= 0) return p;
-                            var y = self.start + p*span, closest = null, distance = Infinity;
-                            sections.forEach(function(sel){
-                                var el = document.querySelector(sel);
-                                if (!el) return;
-                                var top = el.getBoundingClientRect().top + scrollY - (sel === '#home' ? 0 : 84);
-                                var d = Math.abs(top - y);
-                                if (d < distance) { distance = d; closest = top; }
-                            });
-                            if (closest === null || distance > innerHeight*.14) return p;
-                            return gsap.utils.clamp(0,1,(closest-self.start)/span);
-                        },
-                        duration:{min:.25,max:.7}, delay:.45, ease:'power2.inOut', inertia:false
-                    }
-                });
-            }
             document.addEventListener('click',function(e){
                 var a = e.target && e.target.closest && e.target.closest('a[href^="#"]');
                 if (!a) return;
@@ -2018,16 +1909,6 @@
         var sec = document.getElementById('outro');
         if(!sec) return;
         if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-        /* Warm the three new plates once the page has gone quiet. Not preloaded
-           in <head>: they are the last thing anyone sees and must not compete
-           with the hero or the prologue's first frame. */
-        window.addEventListener('load', function(){
-            setTimeout(function(){
-                ['Final%20Background.webp','Animated%20Sun%20Layer.webp','Golden%20Dust%20Layer.webp']
-                .forEach(function(f){ var i = new Image(); i.src = 'https://kalashnandal.co.in/' + f; });
-            }, 1600);
-        });
 
         (function wait(t){
             if(window.gsap && window.ScrollTrigger) return init();
@@ -2179,32 +2060,13 @@
     })();
     </script>
     <script>
-    /* =====================================================================
-       DIGITAL CONSTELLATION — GPU particle morph engine
-       28k particles (14k mobile). ALL motion (morphing, noise drift, mouse
-       repulsion, twinkle) runs in the vertex shader. Per-frame CPU cost is
-       a handful of uniform writes — zero geometry uploads, zero main-thread
-       vertex loops. Formations follow the page narrative via scroll:
-       GALAXY (hero) -> DATA GRID (competencies) -> DNA HELIX (trajectory)
-       -> HALO (proof) -> VORTEX (close).
-       ===================================================================== */
-    window.__initGL = function(){
+    /* Draw the constellation on demand as visitors move down the page. */
+    window.__initGL = function(THREE){
         var cv = document.getElementById('gl');
-        if(!cv || !window.THREE) return;
-        var RM  = !!window.__RM;
-        var MOB = window.matchMedia('(max-width:768px)').matches;
-        /* The particle budget is fill-rate, not vertex count: 28k additively
-           blended sprites of up to 30px is millions of blended fragments a
-           frame, and additive blending cannot early-out. The light tier gets a
-           third of them. */
-        var LITE = document.documentElement.classList.contains('fx-lite');
-        var N   = MOB ? 9000 : (LITE ? 10000 : 22000);
-        var renderer = new THREE.WebGLRenderer({canvas:cv, alpha:true, antialias:false, powerPreference:'high-performance'});
-        /* Every step of pixel ratio squares the fragment count. A particle field
-           is diffuse by nature and gains almost nothing from 2x, so this is the
-           cheapest large saving available on any HiDPI display. */
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio||1, MOB?1.25:(LITE?1.25:1.5)));
-        renderer.setSize(window.innerWidth, window.innerHeight);
+        if (!cv) return;
+        var compact = matchMedia('(max-width:900px),(pointer:coarse)');
+        var N = compact.matches ? 3200 : 7800;
+        var renderer = new THREE.WebGLRenderer({canvas:cv, alpha:true, antialias:false, powerPreference:'low-power'});
         renderer.setClearColor(0x000000, 0);
         var scene = new THREE.Scene();
         var cam = new THREE.PerspectiveCamera(60, window.innerWidth/window.innerHeight, 0.1, 300);
@@ -2266,17 +2128,13 @@
         g.setAttribute('aMisc', new THREE.BufferAttribute(misc,2));
         var U={
             uTime:{value:0}, uProg:{value:0},
-            uPR:{value:renderer.getPixelRatio()},
-            uMouse:{value:new THREE.Vector2(0,0)},
-            uView:{value:new THREE.Vector2(1,1)},
-            uMouseF:{value:(MOB||RM)?0:4.5},
-            uOpacity:{value:0}
+            uPR:{value:1},
+            uOpacity:{value:1}
         };
         var VS = [
         'attribute vec3 aP1;','attribute vec3 aP2;','attribute vec3 aP3;','attribute vec3 aP4;',
         'attribute vec3 aColor;','attribute vec2 aMisc;',
-        'uniform float uTime;','uniform float uProg;','uniform float uPR;','uniform float uMouseF;',
-        'uniform vec2 uMouse;','uniform vec2 uView;',
+        'uniform float uTime;','uniform float uProg;','uniform float uPR;',
         'varying vec3 vC;',
         /* Ashima 3D simplex noise */
         'vec3 mod289(vec3 x){return x - floor(x * (1.0/289.0)) * 289.0;}',
@@ -2334,14 +2192,9 @@
         '  pos += normalize(pos + 0.001) * n * 1.1;',
         '  pos.y += sin(uTime*0.5 + sd) * 0.3;',
         '  vec4 mv = modelViewMatrix * vec4(pos, 1.0);',
-        '  vec2 m2 = uMouse * uView;',
-        '  vec2 dxy = mv.xy - m2;',
-        '  float dist = length(dxy);',
-        '  float f = smoothstep(8.0, 0.0, dist); f *= f;',
-        '  mv.xy += (dxy / max(dist, 0.001)) * f * uMouseF;',
         '  gl_Position = projectionMatrix * mv;',
         '  float tw = 0.8 + 0.35*sin(uTime*2.0 + sd*3.7);',
-        '  gl_PointSize = clamp(aMisc.y * uPR * tw * (118.0 / -mv.z), 1.0, 30.0);',
+        '  gl_PointSize = clamp(aMisc.y * uPR * tw * (118.0 / -mv.z), 1.0, 14.0);',
         '  vC = aColor;',
         '}'
         ].join('\n');
@@ -2365,75 +2218,56 @@
         var pts = new THREE.Points(g, mat);
         pts.frustumCulled = false;
         scene.add(pts);
-        /* ---- Interaction + loop: uniforms only ---- */
-        var mx=0,my=0,tx=0,ty=0,pr=0,t0=performance.now();
-        if(!MOB && !RM){
-            window.addEventListener('pointermove', function(e){
-                tx=(e.clientX/window.innerWidth)*2-1;
-                ty=-((e.clientY/window.innerHeight)*2-1);
-            }, {passive:true});
-        }
-        window.addEventListener('resize', function(){
-            cam.aspect=window.innerWidth/window.innerHeight;
-            cam.updateProjectionMatrix();
-            renderer.setSize(window.innerWidth, window.innerHeight);
-            if(RM) draw();
-        }, {passive:true});
-        /* Time only advances while we are actually drawing, so pausing does not
-           teleport the field forward — it resumes exactly where it stopped. */
-        var elapsed = 0, lastT = performance.now();
+        var lastDraw = 0;
+        var lastProgress = -1;
+        var pending = 0;
+        var sizeChanged = true;
+
         function draw(){
-            var now = performance.now();
-            elapsed += Math.min(0.05, (now - lastT) / 1000);   /* clamp: no jump after a pause */
-            lastT = now;
-            var tt = elapsed;
-            U.uTime.value = RM ? 3 : tt;
-            pr += ((window.__morph||0) - pr) * 0.055;
-            U.uProg.value = pr;
-            mx += (tx-mx)*0.06; my += (ty-my)*0.06;
-            U.uMouse.value.set(mx,my);
-            pts.rotation.y = RM ? 0.5 : tt*0.045;
-            pts.rotation.x = -0.12 + (pr/4)*0.2;
-            cam.position.z = 42 - (pr/4)*7;
-            var vy=Math.tan(cam.fov*Math.PI/360)*cam.position.z;
-            U.uView.value.set(vy*cam.aspect, vy);
-            U.uOpacity.value = RM ? 1 : Math.min(1, tt/1.4);
+            if (document.hidden) return;
+            var progress = compact.matches ? 0 : window.__morph || 0;
+            if (progress === lastProgress && !sizeChanged) return;
+            lastProgress = progress;
+            lastDraw = performance.now();
+            sizeChanged = false;
+            U.uTime.value = 3 + progress * 1.6;
+            U.uProg.value = progress;
+            pts.rotation.y = 0.16 + progress * 0.24;
+            pts.rotation.x = -0.12 + progress * 0.05;
+            cam.position.z = 42 - progress * 1.75;
             renderer.render(scene, cam);
         }
-        cv.classList.add('on');
-        if(RM){
-            /* Static constellation: render only when the morph state changes */
-            draw();
-            window.addEventListener('scroll', function(){ requestAnimationFrame(draw); }, {passive:true});
-        }else{
-            /* Draw only when the canvas can actually be seen.
-
-               #gl is a fixed, full-screen, additively blended WebGL layer at
-               z-index 0. The prologue sits above it at z-index 4 and is fully
-               opaque, so for the entire intro this canvas was rendering
-               millions of blended fragments a frame that were then painted
-               over — invisible, and free of charge to nobody. A browser will
-               not skip an occluded WebGL canvas; it has no way to know.
-
-               The main thread was already idle at 97% during the intro, so the
-               remaining cost was never JS — it was fill rate, and this was the
-               largest full-screen consumer left in the page. Also stops when
-               the tab is hidden, which it never did before. */
-            var glVisible = true;
-            function glCanRun(){
-                return !document.hidden && !document.body.classList.contains('pro-active');
-            }
-            (function loop(){
-                var run = glCanRun();
-                if(run){
-                    if(!glVisible){ lastT = performance.now(); glVisible = true; }
-                    draw();
-                }else{
-                    glVisible = false;
-                }
-                requestAnimationFrame(loop);
-            })();
+        function queueDraw(){
+            if (pending || document.hidden || compact.matches) return;
+            var delay = Math.max(0, 1000 / 24 - (performance.now() - lastDraw));
+            pending = setTimeout(function(){
+                pending = 0;
+                draw();
+            }, delay);
         }
+        function resize(){
+            var width = window.innerWidth;
+            var height = window.innerHeight;
+            cam.aspect = width / height;
+            cam.updateProjectionMatrix();
+            var ratio = Math.min(window.devicePixelRatio || 1, 1, Math.sqrt(900000 / (width * height)));
+            U.uPR.value = ratio;
+            renderer.setPixelRatio(ratio);
+            renderer.setSize(width, height, false);
+            sizeChanged = true;
+            draw();
+        }
+        var resizeTimer;
+        window.addEventListener('resize', function(){
+            clearTimeout(resizeTimer);
+            resizeTimer = setTimeout(resize, 120);
+        }, {passive:true});
+        document.addEventListener('visibilitychange', function(){
+            if (!document.hidden) draw();
+        });
+        window.__drawConstellation = queueDraw;
+        resize();
+        cv.classList.add('on');
     };
     </script>
 </body>
