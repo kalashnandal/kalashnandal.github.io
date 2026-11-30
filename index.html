@@ -20,7 +20,7 @@
     <meta name="twitter:image" content="https://kalashnandal.co.in/erasebg-1.webp">
     <link rel="icon" type="image/png" href="https://kalashnandal.co.in/favicon.webp">
     <!-- LCP: preload hero portrait -->
-    <link rel="preload" as="image" href="https://kalashnandal.co.in/erasebg-1.webp" fetchpriority="high">
+    <link rel="preload" as="image" href="/erasebg-1.webp" fetchpriority="high">
     <!-- Fonts: non-blocking swap pattern, trimmed weights -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -152,22 +152,6 @@
         .dot::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1px solid rgba(34,197,94,.6);animation:ping 1.8s ease-out infinite}
         @keyframes ping{0%{transform:scale(.5);opacity:1}100%{transform:scale(1.5);opacity:0}}
         .cta-row{display:flex;flex-wrap:wrap;gap:1.6rem;align-items:center}
-        @property --a{syntax:'<angle>';initial-value:0deg;inherits:false}
-        .holo{position:relative;max-width:440px;margin:0 auto;aspect-ratio:1/1;width:100%}
-        .ring{position:absolute;inset:-16px;border-radius:9px;padding:1px;pointer-events:none;
-            background:conic-gradient(from var(--a),transparent 0 40%,rgba(212,175,55,.85) 50%,rgba(111,227,255,.35) 54%,transparent 62% 100%);
-            -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
-            mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;
-            animation:orb 8s linear infinite}
-        @keyframes orb{to{--a:360deg}}
-        .holo .ph{position:relative;height:100%;overflow:hidden;border-radius:6px;border:1px solid var(--line);background:rgba(9,10,15,.5)}
-        .holo img{width:100%;height:100%;object-fit:cover;filter:grayscale(1);transition:filter .7s}
-        .holo:hover img{filter:none}
-        .scan{position:absolute;left:0;right:0;top:-28%;height:26%;pointer-events:none;
-            background:linear-gradient(180deg,transparent,rgba(212,175,55,.14),transparent);animation:scan 6s ease-in-out infinite}
-        @keyframes scan{0%{transform:translateY(0)}60%,100%{transform:translateY(480%)}}
-        .holo .tag{position:absolute;left:12px;bottom:12px;font-size:.5rem;font-weight:800;letter-spacing:.3em;text-transform:uppercase;
-            color:rgba(255,255,255,.6);background:rgba(0,0,0,.55);padding:.4rem .6rem;border:1px solid var(--line)}
         /* ================= MARQUEES ================= */
         .mq{overflow:hidden;position:relative}
         .mq-track{display:flex;width:max-content;animation:mar var(--d,46s) linear infinite;align-items:center}
@@ -816,6 +800,8 @@
       }
     }
     </script>
+    <link rel="stylesheet" href="/assets/hero-lanyard/hero-lanyard.css">
+    <script type="module" src="/assets/hero-lanyard/hero-lanyard.js"></script>
 </head>
 <body>
     <!-- Inline SVG sprite (replaces Lucide runtime — zero JS, zero request) -->
@@ -962,14 +948,18 @@
                     </a>
                 </div>
             </div>
-            <div class="holo rv">
-                <div class="ring" aria-hidden="true"></div>
-                <div class="ph">
-                    <img src="https://kalashnandal.co.in/erasebg-1.webp" alt="Kalash Nandal" width="450" height="450" fetchpriority="high" decoding="async"
-                         onerror="this.src='https://ui-avatars.com/api/?name=Kalash+Nandal&background=D4AF37&color=fff&size=512'">
-                    <div class="scan" aria-hidden="true"></div>
-                    <span class="tag">KN&#8211;01 // MOHALI, IN</span>
+            <div class="hero-lanyard holo rv" data-hero-lanyard>
+                <div class="hero-lanyard-static">
+                    <div class="hero-lanyard-strap" aria-hidden="true"></div>
+                    <div class="hero-lanyard-card">
+                        <img class="hero-lanyard-portrait" src="/erasebg-1.webp" alt="Kalash Nandal"
+                             width="450" height="450" fetchpriority="high" decoding="async">
+                        <strong>Kalash Nandal</strong>
+                        <small>Chief Operating Officer<br>iMark Digital Solutions</small>
+                    </div>
                 </div>
+                <div class="hero-lanyard-stage" aria-hidden="true"></div>
+                <button class="hero-lanyard-flip" type="button" aria-pressed="false" hidden>Flip badge</button>
             </div>
         </div>
     </section>
