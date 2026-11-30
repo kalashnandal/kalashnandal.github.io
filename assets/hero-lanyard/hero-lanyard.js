@@ -26,7 +26,7 @@ if (heroBadge) {
         starting = true;
         try {
             const [{ mountHeroLanyard }] = await Promise.all([
-                import('./scene.js?v=2'),
+                import('./scene.js?v=3'),
                 portrait.decode()
             ]);
             await new Promise(resolve => {

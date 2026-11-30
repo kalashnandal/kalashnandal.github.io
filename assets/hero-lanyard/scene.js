@@ -795,6 +795,7 @@ export function mountHeroLanyard(container, artwork, { onReady, onFlip, onContex
   let strapScale = STRAP_WIDTH;
   let raf = 0;
   let last = performance.now();
+  let motionRemaining = 0;
   let time = 0;
   let visible = true;
   let alive = true;
@@ -1005,29 +1006,41 @@ export function mountHeroLanyard(container, artwork, { onReady, onFlip, onContex
     };
   };
 
+  const forces = physics();
+
   const tick = now => {
     raf = 0;
     if (!alive || !visible || document.hidden) return;
     const dt = Math.min(1 / 30, Math.max(1 / 240, (now - last) / 1000));
     last = now;
     time += dt;
-    const current = physics();
-    stepSimulation(sim, dt, current, time);
+    motionRemaining -= dt;
+    stepSimulation(sim, dt, forces, time);
     const body = sim.body;
     if (!Number.isFinite(body.position.x + body.position.y + body.position.z + body.quaternion.w)) {
       sim.grab = null;
       placeHanging(sim, layout);
     }
     render();
-    const resting = sim.calm > 1.2 && !sim.grab && current.breeze === 0;
-    if (visible && !resting) raf = requestAnimationFrame(tick);
+    if (!sim.grab && (sim.calm > 1.2 || motionRemaining <= 0)) {
+      motionRemaining = 0;
+      return;
+    }
+    raf = requestAnimationFrame(tick);
   };
 
   const start = () => {
-    if (raf || !ready || !visible || !alive || document.hidden) return;
+    if (raf || !ready || !visible || !alive || document.hidden || (!sim.grab && motionRemaining <= 0)) return;
     sim.calm = 0;
     last = performance.now();
     raf = requestAnimationFrame(tick);
+  };
+
+  // A stretched joint can retain tiny numerical motion even at rest.
+  // Bound the simulation tail without changing the last rendered pose.
+  const wake = () => {
+    motionRemaining = 4.2;
+    start();
   };
 
   const raycaster = new THREE.Raycaster();
@@ -1063,7 +1076,7 @@ export function mountHeroLanyard(container, artwork, { onReady, onFlip, onContex
     sim.turn = sim.turn === 0 ? Math.PI * direction : 0;
     body.angular.addScaledVector(up, FLIP_SPIN * direction);
     onFlip(sim.turn !== 0);
-    start();
+    wake();
   };
 
   const onPointerDown = event => {
@@ -1083,7 +1096,7 @@ export function mountHeroLanyard(container, artwork, { onReady, onFlip, onContex
     canvas.setPointerCapture?.(event.pointerId);
     setCursor('grabbing');
     event.preventDefault();
-    start();
+    wake();
   };
 
   const onPointerMove = event => {
@@ -1092,7 +1105,7 @@ export function mountHeroLanyard(container, artwork, { onReady, onFlip, onContex
     if (sim.grab) {
       if (press && Math.hypot(event.clientX - press.x, event.clientY - press.y) > 6) press = null;
       raycaster.ray.at(sim.grab.reach, sim.grab.target);
-      start();
+      wake();
       return;
     }
     if (event.pointerType === 'touch') return;
@@ -1108,7 +1121,7 @@ export function mountHeroLanyard(container, artwork, { onReady, onFlip, onContex
     press = null;
     if (canvas.hasPointerCapture?.(event.pointerId)) canvas.releasePointerCapture(event.pointerId);
     setCursor(hovering && event.pointerType !== 'touch' ? 'grab' : '');
-    start();
+    wake();
   };
 
   const onTouchStart = event => {
@@ -1139,6 +1152,14 @@ export function mountHeroLanyard(container, artwork, { onReady, onFlip, onContex
     renderer.setSize(width, height, false);
     Object.assign(view, { width, height, hostWidth, hostHeight, left, top, ratio });
     apply();
+    if (ready && !sim.grab && motionRemaining <= 0) {
+      const turn = sim.turn;
+      placeHanging(sim, layout);
+      sim.turn = sim.twist = sim.twistRaw = turn;
+      const body = sim.body;
+      body.quaternion.setFromAxisAngle(scratch.a.set(0, 1, 0), turn);
+      body.previousQuaternion.copy(body.quaternion);
+    }
     if (ready) render();
   };
 
@@ -1191,7 +1212,7 @@ export function mountHeroLanyard(container, artwork, { onReady, onFlip, onContex
     ready = true;
     render();
     onReady();
-    start();
+    wake();
   }).catch(() => {
     if (alive) onUnavailable();
   });

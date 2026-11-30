@@ -27,7 +27,7 @@
     }
 
     .hero-lanyard-stage {
-        top: -60px;
+        top: -110px;
         bottom: -36px;
         left: calc(-1 * min(50vw, 45rem));
         right: -2rem;
