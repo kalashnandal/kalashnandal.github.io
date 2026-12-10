@@ -109,7 +109,11 @@
     window.addEventListener('load', measure, {once:true});
     if ('ResizeObserver' in window) new ResizeObserver(measure).observe(document.body);
     measure();
-    topButton.addEventListener('click', function () { location.hash = 'home'; document.getElementById('home').focus({preventScroll:true}); });
+    topButton.addEventListener('click', function () {
+        if (location.hash !== '#home') history.pushState(null, '', '#home');
+        document.getElementById('home').focus({preventScroll:true});
+        window.scrollTo({top:0, behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+    });
     var navLinks = document.querySelectorAll('.nav-d a');
     if ('IntersectionObserver' in window) {
         var sectionObserver = new IntersectionObserver(function (entries) {
