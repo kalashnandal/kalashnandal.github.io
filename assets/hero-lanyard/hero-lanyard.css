@@ -30,7 +30,7 @@
         top: -110px;
         bottom: -36px;
         left: calc(-1 * min(50vw, 45rem));
-        right: -2rem;
+        right: 0;
     }
 }
 .hero-lanyard-stage canvas { display: block; width: 100%; height: 100%; }
@@ -45,8 +45,8 @@
     height: 27%;
     transform: translateX(-50%);
     background:
-        linear-gradient(90deg, #111 6%, #514638 11%, #252321 15%, #202020 84%, #514638 89%, #111 94%);
-    box-shadow: 0 0 14px #d4af371a;
+        linear-gradient(90deg, #0d1b17 6%, #62836b 11%, #18352a 15%, #18352a 84%, #62836b 89%, #0d1b17 94%);
+    box-shadow: 0 0 14px #a8d5b51a;
 }
 
 .hero-lanyard-strap::after {
@@ -75,11 +75,11 @@
     transform: translateX(-50%);
     padding: 9% 4.5% 3%;
     overflow: hidden;
-    border: 1px solid #776346;
+    border: 1px solid #62836b;
     border-radius: 5%;
-    background: linear-gradient(145deg, #24211f, #101010 53%, #080808);
-    box-shadow: inset 0 0 0 4px #0a0a0a, 0 16px 34px #0009;
-    color: #faf3e7;
+    background: linear-gradient(145deg, #214234, #13261f 53%, #0d1b17);
+    box-shadow: inset 0 0 0 4px #0d1b17, 0 16px 34px #0009;
+    color: #f2f1e5;
     text-align: center;
     container-type: inline-size;
 }
@@ -88,11 +88,11 @@
     width: 92%;
     height: 64%;
     flex: none;
-    border: 1px solid #a5895c;
+    border: 1px solid #9ab99f;
     border-radius: 4%;
     object-fit: cover;
     object-position: 50% 44%;
-    background: #e7decb;
+    background: #dce5d8;
 }
 
 .hero-lanyard-card strong {
@@ -102,7 +102,7 @@
 
 .hero-lanyard-card small {
     margin-top: .55em;
-    color: #e7c994;
+    color: #c5debf;
     font-size: clamp(7px, 5.4cqi, 12px);
     line-height: 1.35;
 }
@@ -115,10 +115,10 @@
     min-height: 36px;
     transform: translateX(-50%);
     padding: 5px 11px;
-    border: 1px solid #d4af3748;
+    border: 1px solid #a8d5b548;
     border-radius: 5px;
-    background: #111114;
-    color: #f2e6ce;
+    background: #13261f;
+    color: #f2f1e5;
     font: 700 .68rem / 1.15 var(--sans);
     white-space: nowrap;
     cursor: pointer;

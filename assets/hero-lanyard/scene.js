@@ -672,14 +672,14 @@ const stepSimulation = (sim, dt, physics, time) => {
 
 export function mountHeroLanyard(container, artwork, { onReady, onFlip, onContextLost: onUnavailable }) {
   const settings = {
-    cardColor: '#111110',
+    cardColor: '#13261f',
     orientation: 'portrait',
     finish: 'glossy',
     cornerRadius: 0.3,
     size: 0.6,
     anchor: 'center',
     strapLength: 0.5,
-    strapColor: '#111111',
+    strapColor: '#0d1b17',
     strapWidth: 0.65,
     metal: 'silver',
     gravity: 1,
@@ -1124,18 +1124,11 @@ export function mountHeroLanyard(container, artwork, { onReady, onFlip, onContex
     wake();
   };
 
-  const onTouchStart = event => {
-    if (!ready || !settings.interactive || event.touches.length !== 1) return;
-    toPointer(event.touches[0]);
-    if (pickCard()) event.preventDefault();
-  };
-
   canvas.addEventListener('pointerdown', onPointerDown);
   canvas.addEventListener('pointermove', onPointerMove);
   canvas.addEventListener('pointerup', onPointerUp);
   canvas.addEventListener('pointercancel', onPointerUp);
   canvas.addEventListener('lostpointercapture', onPointerUp);
-  canvas.addEventListener('touchstart', onTouchStart, { passive: false });
 
   const resize = () => {
     const width = Math.max(1, container.clientWidth);
@@ -1193,7 +1186,6 @@ export function mountHeroLanyard(container, artwork, { onReady, onFlip, onContex
     canvas.removeEventListener('pointerup', onPointerUp);
     canvas.removeEventListener('pointercancel', onPointerUp);
     canvas.removeEventListener('lostpointercapture', onPointerUp);
-    canvas.removeEventListener('touchstart', onTouchStart);
     canvas.removeEventListener('webglcontextlost', onContextLost);
     [bodyMesh, frontMesh, backMesh, ring, clampMesh, eyelet, band].forEach(mesh => mesh.geometry?.dispose());
     [frontMaterial, backMaterial, edgeMaterial, metalMaterial, bandMaterial].forEach(material => material.dispose());
