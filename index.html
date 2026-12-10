@@ -47,7 +47,7 @@
     <style>
         /* ================= TOKENS / RESET ================= */
         :root{
-            --gold:#1f4d3a;--gold2:#2b674d;--cyan:#6FE3FF;
+            --gold:#D4AF37;--gold2:#F2D57E;--cyan:#6FE3FF;
             --void:#030304;--ink:#0a0b10;
             --line:rgba(255,255,255,.08);
             --txt:#ededf2;--mut:#9a9ea9;--li:#0077b5;
@@ -71,7 +71,7 @@
         /* ================= FIXED CHROME ================= */
         .bgfx{position:fixed;inset:0;z-index:0;pointer-events:none;
             background:
-                radial-gradient(60% 45% at 72% 10%,rgba(31,77,58,.08),transparent 62%),
+                radial-gradient(60% 45% at 72% 10%,rgba(212,175,55,.08),transparent 62%),
                 radial-gradient(46% 38% at 12% 82%,rgba(111,227,255,.05),transparent 60%),
                 radial-gradient(130% 110% at 50% 50%,transparent 38%,rgba(0,0,0,.62) 100%),
                 var(--void);}
@@ -80,7 +80,7 @@
         .grain{position:fixed;inset:0;z-index:5;pointer-events:none;opacity:.045;
             background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E")}
         .hud{position:fixed;inset:13px;z-index:6;pointer-events:none;border:1px solid rgba(255,255,255,.05)}
-        .hud b{position:absolute;width:16px;height:16px;border:1px solid rgba(31,77,58,.55)}
+        .hud b{position:absolute;width:16px;height:16px;border:1px solid rgba(212,175,55,.55)}
         .hud b:nth-child(1){top:-1px;left:-1px;border-right:0;border-bottom:0}
         .hud b:nth-child(2){top:-1px;right:-1px;border-left:0;border-bottom:0}
         .hud b:nth-child(3){bottom:-1px;left:-1px;border-right:0;border-top:0}
@@ -109,15 +109,15 @@
         .card{position:relative;background:rgba(9,10,15,.55);border:1px solid var(--line);border-radius:5px;
             backdrop-filter:blur(12px) saturate(135%);-webkit-backdrop-filter:blur(12px) saturate(135%);
             transition:transform .45s cubic-bezier(.16,1,.3,1),border-color .45s,box-shadow .45s}
-        .card::before,.card::after{content:"";position:absolute;width:13px;height:13px;border:1px solid rgba(31,77,58,.45);opacity:.75;transition:.3s;pointer-events:none}
+        .card::before,.card::after{content:"";position:absolute;width:13px;height:13px;border:1px solid rgba(212,175,55,.45);opacity:.75;transition:.3s;pointer-events:none}
         .card::before{top:-1px;left:-1px;border-right:0;border-bottom:0}
         .card::after{bottom:-1px;right:-1px;border-left:0;border-top:0}
-        .card:hover{border-color:rgba(31,77,58,.55);transform:translateY(-4px);
-            box-shadow:0 18px 40px -18px rgba(31,77,58,.22),0 0 50px -22px rgba(111,227,255,.3)}
+        .card:hover{border-color:rgba(212,175,55,.55);transform:translateY(-4px);
+            box-shadow:0 18px 40px -18px rgba(212,175,55,.22),0 0 50px -22px rgba(111,227,255,.3)}
         .card:hover::before,.card:hover::after{opacity:1;width:20px;height:20px}
         .btn{display:inline-flex;align-items:center;gap:.6rem;padding:1rem 2rem;background:var(--gold);color:#000;
             font-size:.62rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase;border-radius:3px;transition:.3s;
-            box-shadow:0 8px 30px -10px rgba(31,77,58,.35)}
+            box-shadow:0 8px 30px -10px rgba(212,175,55,.35)}
         .btn:hover{background:#fff;transform:translateY(-2px)}
         .link-ic{display:inline-flex;align-items:center;gap:.5rem;font-size:.6rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;transition:color .3s;justify-content:center}
         .link-ic:hover{color:var(--gold)}
@@ -175,7 +175,7 @@
         @media(min-width:1100px){.g4{grid-template-columns:repeat(4,1fr)}}
         /* ================= MANDATES ================= */
         .mand{padding:1.8rem 1.5rem;display:flex;flex-direction:column;text-align:center}
-        .mand.feat{border-color:rgba(31,77,58,.4);background:rgba(31,77,58,.04)}
+        .mand.feat{border-color:rgba(212,175,55,.4);background:rgba(212,175,55,.04)}
         .mand .lg{height:2.5rem;display:flex;align-items:center;justify-content:center;margin-bottom:1rem}
         .mand .lg img{max-height:2rem;width:auto;filter:brightness(0) invert(1)}
         .pill{font-size:.5rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:.25rem .6rem;border-radius:2px;width:max-content;margin:0 auto .8rem}
@@ -194,7 +194,7 @@
         .bar{height:2px;background:rgba(255,255,255,.12);overflow:hidden}
         .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--cyan));transition:width 1.4s ease-in-out}
         .val{padding:2rem}
-        .icbox{width:3rem;height:3rem;border:1px solid rgba(31,77,58,.25);background:rgba(31,77,58,.08);display:flex;align-items:center;justify-content:center;color:var(--gold);margin:0 auto 1.4rem;border-radius:4px}
+        .icbox{width:3rem;height:3rem;border:1px solid rgba(212,175,55,.25);background:rgba(212,175,55,.08);display:flex;align-items:center;justify-content:center;color:var(--gold);margin:0 auto 1.4rem;border-radius:4px}
         .val h4{font-size:1.15rem;color:#fff;margin-bottom:.8rem}
         .val p{font-size:.78rem;color:var(--mut);line-height:1.8}
         @media(min-width:768px){.val .icbox{margin-left:0}}
@@ -205,7 +205,7 @@
             transition:opacity .5s,border-color .5s,transform .5s cubic-bezier(.23,1,.32,1)}
         @media(min-width:768px){.hitem{padding-left:2.8rem}}
         .hitem:last-child{padding-bottom:0}
-        .hitem.cur{opacity:.75;border-left-color:rgba(31,77,58,.3)}
+        .hitem.cur{opacity:.75;border-left-color:rgba(212,175,55,.3)}
         .hitem:hover,.hitem.on{opacity:1!important;border-left-color:var(--gold)!important}
         .hitem.on{transform:translateX(8px)}
         .node{position:absolute;left:-5px;top:.35rem;width:9px;height:9px;background:#222;transform:rotate(45deg);transition:all .4s cubic-bezier(.23,1,.32,1)}
@@ -221,7 +221,7 @@
         .hitem .d{font-size:.72rem;color:var(--mut);margin-top:.5rem;line-height:1.75}
         .duo{display:grid;gap:.9rem;margin-top:1.1rem}
         @media(min-width:640px){.duo{grid-template-columns:1fr 1fr}}
-        .duo>div{background:rgba(255,255,255,.04);border:1px solid rgba(31,77,58,.28);padding:1rem;border-radius:4px}
+        .duo>div{background:rgba(255,255,255,.04);border:1px solid rgba(212,175,55,.28);padding:1rem;border-radius:4px}
         .duo h5{color:var(--gold);font-size:.56rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;margin-bottom:.5rem}
         .duo p{font-size:.7rem;color:#e6e6ee;line-height:1.75}
         /* ================= ACCOLADES ================= */
@@ -312,10 +312,10 @@
         .lrow{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(255,255,255,.1);padding-bottom:.7rem}
         .lrow b{font-family:var(--serif);font-style:italic;font-size:1.2rem;color:#fff;font-weight:700}
         .lrow span{color:var(--gold);font-size:.5rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase}
-        .lrow span.bx{border:1px solid rgba(31,77,58,.25);padding:.3rem .8rem;border-radius:99px}
+        .lrow span.bx{border:1px solid rgba(212,175,55,.25);padding:.3rem .8rem;border-radius:99px}
         /* ================= FOOTER ================= */
-        .foot-shell{border-top:2px solid var(--gold);box-shadow:0 -15px 60px rgba(31,77,58,.14);
-            background:linear-gradient(180deg,rgba(31,77,58,.05),transparent 30%),rgba(2,2,4,.88)}
+        .foot-shell{border-top:2px solid var(--gold);box-shadow:0 -15px 60px rgba(212,175,55,.14);
+            background:linear-gradient(180deg,rgba(212,175,55,.05),transparent 30%),rgba(2,2,4,.88)}
         .holo-txt{background:linear-gradient(100deg,var(--gold) 10%,var(--gold2) 38%,var(--cyan) 72%,var(--gold) 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
         .foot-hero{padding:6.5rem 1.5rem 4.5rem;text-align:center}
         .foot-hero h2{font-family:var(--serif);font-weight:700;font-size:clamp(2.6rem,7.5vw,6.2rem);line-height:1;color:#fff}
@@ -329,7 +329,7 @@
         .fgrid{display:grid;gap:3.5rem;margin-bottom:4.5rem}
         @media(min-width:900px){.fgrid{grid-template-columns:2fr 1fr 1fr}}
         .fbrand img{height:3.6rem;width:auto;margin:0 auto 2rem;filter:brightness(1.25)}
-        .fbrand p{font-size:.72rem;color:var(--mut);font-style:italic;line-height:2.3;max-width:24rem;border-left:2px solid rgba(31,77,58,.4);padding:.4rem 0 .4rem 1.6rem;margin:0 auto;text-align:left}
+        .fbrand p{font-size:.72rem;color:var(--mut);font-style:italic;line-height:2.3;max-width:24rem;border-left:2px solid rgba(212,175,55,.4);padding:.4rem 0 .4rem 1.6rem;margin:0 auto;text-align:left}
         @media(min-width:900px){.fbrand img{margin-left:0}.fbrand p{margin-left:0}}
         .fh5{color:var(--gold);font-size:.56rem;font-weight:800;letter-spacing:.4em;text-transform:uppercase;margin-bottom:2rem}
         .fnav{display:grid;gap:1.1rem;font-size:.56rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--mut)}
@@ -348,8 +348,8 @@
             padding:.8rem 1.4rem;border-radius:99px;font-size:.55rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;
             box-shadow:0 10px 30px rgba(0,0,0,.5);transition:background .3s,box-shadow .3s;animation:bob 2.6s ease-in-out infinite}
         @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
-        .gbtn:hover{background:var(--gold);box-shadow:0 15px 40px rgba(31,77,58,.3)}
-        #toTop{position:fixed;bottom:6.4rem;right:1.4rem;z-index:100;width:2.9rem;height:2.9rem;border:1px solid rgba(31,77,58,.5);
+        .gbtn:hover{background:var(--gold);box-shadow:0 15px 40px rgba(212,175,55,.3)}
+        #toTop{position:fixed;bottom:6.4rem;right:1.4rem;z-index:100;width:2.9rem;height:2.9rem;border:1px solid rgba(212,175,55,.5);
             background:rgba(5,6,10,.75);color:var(--gold);display:flex;align-items:center;justify-content:center;border-radius:4px;
             opacity:0;visibility:hidden;transform:scale(.6);transition:.4s}
         #toTop.vis{opacity:1;visibility:visible;transform:none}
@@ -375,11 +375,11 @@
             background:radial-gradient(115% 85% at 32% 42%,rgba(3,3,5,.7),rgba(3,3,5,.3) 52%,rgba(3,3,5,.08) 78%,transparent)}
         .streams{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden}
         .streams i{position:absolute;top:-34%;width:1px;height:34%;opacity:.26;
-            background:linear-gradient(180deg,transparent,rgba(31,77,58,.55),transparent);
+            background:linear-gradient(180deg,transparent,rgba(212,175,55,.55),transparent);
             animation:fall var(--t,7.5s) linear var(--dl,0s) infinite}
         @keyframes fall{to{transform:translateY(480vh)}}
-        .card{background-color:rgba(7,8,12,.84);border-color:rgba(255,255,255,.07);border-top:1px solid rgba(31,77,58,.26);
-            background-image:linear-gradient(105deg,transparent 42%,rgba(31,77,58,.06) 50%,transparent 58%);
+        .card{background-color:rgba(7,8,12,.84);border-color:rgba(255,255,255,.07);border-top:1px solid rgba(212,175,55,.26);
+            background-image:linear-gradient(105deg,transparent 42%,rgba(212,175,55,.06) 50%,transparent 58%);
             background-size:260% 100%;background-position:150% 0;background-repeat:no-repeat;
             transition:transform .45s cubic-bezier(.16,1,.3,1),border-color .45s,box-shadow .45s,background-position .8s ease}
         .card:hover{border-top-color:var(--gold);background-position:-60% 0}
@@ -392,11 +392,11 @@
         .serif-ac{font-family:var(--serif);font-style:italic;font-weight:700;text-transform:none;letter-spacing:0;color:var(--gold)}
         h1 .serif-ac{font-size:.9em}
         .ol{color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.3);transition:color .35s}
-        .ol:hover,.h-big:hover .ol,h1:hover .ol,.foot-hero h2:hover .ol{-webkit-text-stroke:1px var(--gold);color:rgba(31,77,58,.08)}
+        .ol:hover,.h-big:hover .ol,h1:hover .ol,.foot-hero h2:hover .ol{-webkit-text-stroke:1px var(--gold);color:rgba(212,175,55,.08)}
         .h-big{font-family:var(--sans);font-style:normal;font-weight:800;text-transform:uppercase;letter-spacing:-.02em;line-height:.98;color:#fff;font-size:clamp(1.9rem,4vw,3.1rem)}
         .h-big .serif-ac{font-size:.92em}
         .foot-hero h2{font-family:var(--sans);font-weight:800;text-transform:uppercase;letter-spacing:-.03em;line-height:.95}
-        .badge{display:inline-flex;align-items:center;gap:.7rem;border:1px solid rgba(31,77,58,.3);border-radius:99px;padding:.45rem 1rem;background:rgba(31,77,58,.05);margin-bottom:1.7rem}
+        .badge{display:inline-flex;align-items:center;gap:.7rem;border:1px solid rgba(212,175,55,.3);border-radius:99px;padding:.45rem 1rem;background:rgba(212,175,55,.05);margin-bottom:1.7rem}
         .btn-cyber{position:relative;display:inline-flex;align-items:center;justify-content:center;padding:1rem 2.1rem;color:#fff;
             font-size:.62rem;font-weight:800;letter-spacing:.28em;text-transform:uppercase;border:1px solid rgba(255,255,255,.22);
             overflow:hidden;transition:color .3s,border-color .3s;isolation:isolate}
@@ -467,9 +467,9 @@
         .pro-aerial{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;
             background:
                 radial-gradient(66% 30% at var(--lx,50%) var(--hzy,30%),
-                    var(--haze,rgba(31,77,58,.38)), transparent 74%),
+                    var(--haze,rgba(214,150,70,.38)), transparent 74%),
                 linear-gradient(180deg, transparent 0%,
-                    var(--haze2,rgba(30,67,51,.20)) var(--hzy,30%),
+                    var(--haze2,rgba(198,150,92,.20)) var(--hzy,30%),
                     transparent calc(var(--hzy,30%) + 26%))}
 
         /* Layer 3 — VOLUMETRIC LIGHT. Beams fanned out of the scene's real
@@ -482,7 +482,7 @@
             width:var(--rw,26px);height:180vh;transform-origin:50% 0;
             transform:translateX(-50%) rotate(var(--ra,0deg));
             background:linear-gradient(180deg,
-                rgba(49,94,69,.60),rgba(43,89,63,.20) 34%,rgba(31,77,58,.06) 62%,transparent 84%);
+                rgba(255,228,168,.60),rgba(255,206,126,.20) 34%,rgba(255,190,100,.06) 62%,transparent 84%);
             filter:blur(8px)}
         /* JS lays out five beams; two are dropped here. Each one is a blurred
            180vh column, so beams four and five cost a full extra layer apiece
@@ -490,7 +490,7 @@
         .pro-rays i:nth-child(n+4){display:none}
         .pro-glow{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;
             background:radial-gradient(circle at var(--lx,50%) var(--ly,20%),
-                rgba(49,94,69,.60),rgba(31,77,58,.20) 16%,transparent 42%)}
+                rgba(255,222,158,.60),rgba(255,186,96,.20) 16%,transparent 42%)}
 
         /* Layer 4 — FOG BANKS.
            One puff asset, painted twice per plane at different scales and
@@ -556,14 +556,14 @@
         .pro-rim{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;
             opacity:var(--rimo,.5);
             background:radial-gradient(30% 26% at var(--rimx,50%) var(--rimy,52%),
-                rgba(43,89,63,.34),transparent 70%)}
+                rgba(255,214,150,.34),transparent 70%)}
 
         /* Layer 7 — DUST MOTES. Built by JS into three depth bands. Each band
            gets ONE blur on its wrapper rather than a filter per mote, so a
            60-particle volume costs three composited surfaces, not sixty. */
         .pro-motes{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen}
         .pro-motes i{position:absolute;border-radius:50%;opacity:0;
-            background:radial-gradient(circle,rgba(64,111,82,.95),rgba(43,89,63,.34) 44%,transparent 70%);
+            background:radial-gradient(circle,rgba(255,240,205,.95),rgba(255,206,128,.34) 44%,transparent 70%);
             animation:moteFly var(--t,26s) linear var(--dl,0s) infinite}
         .mb-far{filter:none;opacity:.62}
         /* Band blur is a full-viewport surface per band. The mid band's 1.6px
@@ -599,8 +599,8 @@
         .outro-copy .ln{display:block;overflow:hidden;padding-bottom:.08em}
         .outro-copy .w{display:inline-block;will-change:transform,opacity}
         .mag{will-change:transform}
-        .btn-cyber:hover{box-shadow:0 0 0 1px rgba(31,77,58,.32),0 14px 46px -14px rgba(31,77,58,.6)}
-        .li-cta:hover,.li-btn:hover{box-shadow:0 16px 46px -14px rgba(31,77,58,.45)}
+        .btn-cyber:hover{box-shadow:0 0 0 1px rgba(212,175,55,.32),0 14px 46px -14px rgba(212,175,55,.6)}
+        .li-cta:hover,.li-btn:hover{box-shadow:0 16px 46px -14px rgba(212,175,55,.45)}
         /* Same performance profile the original outro uses. */
         html.fx-lite .fog-near,html.fx-lite .pro-rays,html.fx-lite .pro-tint{display:none}
         html.fx-lite .fog-far .pro-fog{filter:none;opacity:.3}
@@ -625,16 +625,16 @@
            ===================================================================== */
         .outro{position:relative;height:100vh;height:100svh;overflow:hidden;background:var(--pro-black);
             --lx:70%;--ly:44%;--hzy:45%;
-            --haze:rgba(43,89,63,.42);--haze2:rgba(31,77,58,.20);
-            --tint:linear-gradient(180deg,#1f4d3a,#1b1d28);
+            --haze:rgba(245,192,92,.42);--haze2:rgba(206,162,88,.20);
+            --tint:linear-gradient(180deg,#7d5c1e,#1b1d28);
             --cbx:50%;--cby:2%;--cbo:.7;--rimx:50%;--rimy:74%;--rimo:.6}
         .outro .pro-plate{isolation:isolate}
         /* 1 — Final Background */
         .out-bg{position:absolute;inset:-8%;background-position:center;background-size:cover;
             background-repeat:no-repeat;will-change:transform;
-            background-image:url("/assets/footer-scene-dark-green.webp")}
+            background-image:url("https://kalashnandal.co.in/Final%20Background.webp")}
         /* 2 — Animated Sun */
-        .out-sun{filter:hue-rotate(85deg);position:absolute;inset:-12%;background-position:center;background-size:cover;
+        .out-sun{position:absolute;inset:-12%;background-position:center;background-size:cover;
             background-repeat:no-repeat;opacity:.55;will-change:transform,opacity;
             background-image:url("https://kalashnandal.co.in/Animated%20Sun%20Layer.webp")}
         .pl-sun{mix-blend-mode:screen}
@@ -644,8 +644,8 @@
         .out-dust{position:absolute;left:-10%;right:-10%;top:0;height:200%;
             background-image:url("https://kalashnandal.co.in/Golden%20Dust%20Layer.webp");
             background-size:100% 50%;background-repeat:repeat;background-position:center top;
-            opacity:.3;will-change:transform;filter:hue-rotate(85deg)}
-        .out-dust.b{opacity:.16;filter:blur(3px) hue-rotate(85deg)}
+            opacity:.3;will-change:transform}
+        .out-dust.b{opacity:.16;filter:blur(3px)}
         .pl-dust{mix-blend-mode:screen}
         /* 5 — Lone Traveler. Composited normally against the plate, like every
                other subject in this build: the file has a real alpha channel. */
@@ -756,8 +756,8 @@
       }
     }
     </script>
-    <link rel="stylesheet" href="/assets/hero-lanyard/hero-lanyard.css?v=6">
-    <script type="module" src="/assets/hero-lanyard/hero-lanyard.js?v=6"></script>
+    <link rel="stylesheet" href="/assets/hero-lanyard/hero-lanyard.css?v=3">
+    <script type="module" src="/assets/hero-lanyard/hero-lanyard.js?v=3"></script>
 </head>
 <body>
     <!-- Inline SVG sprite (replaces Lucide runtime — zero JS, zero request) -->
@@ -823,21 +823,21 @@
             <svg class="entry-script" viewBox="175 80 650 210" role="presentation" aria-hidden="true">
                 <defs>
                     <linearGradient id="entry-tip-ray" x1="0" y1="0" x2="1" y2="0">
-                        <stop offset="0" stop-color="#2b674d" stop-opacity=".82"/>
-                        <stop offset=".32" stop-color="#1f4d3a" stop-opacity=".35"/>
-                        <stop offset="1" stop-color="#1f4d3a" stop-opacity="0"/>
+                        <stop offset="0" stop-color="#F2D57E" stop-opacity=".82"/>
+                        <stop offset=".32" stop-color="#D4AF37" stop-opacity=".35"/>
+                        <stop offset="1" stop-color="#D4AF37" stop-opacity="0"/>
                     </linearGradient>
                     <radialGradient id="entry-tip-halo">
-                        <stop offset="0" stop-color="#2b674d" stop-opacity=".7"/>
-                        <stop offset=".45" stop-color="#1f4d3a" stop-opacity=".22"/>
-                        <stop offset="1" stop-color="#1f4d3a" stop-opacity="0"/>
+                        <stop offset="0" stop-color="#F2D57E" stop-opacity=".7"/>
+                        <stop offset=".45" stop-color="#D4AF37" stop-opacity=".22"/>
+                        <stop offset="1" stop-color="#D4AF37" stop-opacity="0"/>
                     </radialGradient>
                 </defs>
                 <path pathLength="100" d="M189.42 259.66 C274.18 206.68 238.09 237.58 274.18 206.68 C301.96 182.89 316.51 150.9 305.36 137.12 C264.79 87.01 240.62 269.63 246.51 269.66 C252.4 269.68 252.06 216.5 281.92 204.44 C311.78 192.38 322.3 208.44 323.67 215.94 C325.89 228.04 316.87 247.22 318.39 254.2 C324.73 283.42 427.87 254.73 435.99 221.59 C444.71 185.97 368.3 187.67 383.4 244.59 C388.95 265.51 423.46 270.9 441.8 267.77 C508.13 256.46 553.63 198.68 552 154.3 C549.88 96.81 478.56 154.92 495.71 243.46 C502.32 277.57 558.41 266.48 574.99 257.4 C605.64 240.63 659.66 192.24 649.78 145.26 C639.47 96.25 561.81 177 597.45 250.43 C609.34 274.93 645.02 266.64 654.8 262.87 C678.02 253.92 685.5 221.44 704.74 207.27 C729.06 189.36 767.38 202.74 768.96 224.04 C772.46 270.97 721.59 271 702.63 260.42 C686.27 251.29 682.44 224.09 704.48 207.27 C719.54 195.77 743.63 195.48 775.3 208.4 C788.25 213.68 799.35 212.73 808.07 204.25"/>
                 <!-- The glint is anchored at the final Bézier endpoint and follows its tangent. -->
                 <g class="entry-terminal" transform="translate(808.07 204.25) rotate(-44)">
                     <circle class="entry-flare" r="14" fill="url(#entry-tip-halo)"/>
-                    <circle r="2.2" fill="#2b674d"/>
+                    <circle r="2.2" fill="#F2D57E"/>
                     <rect class="entry-line" x="0" y="-1" width="120" height="2" fill="url(#entry-tip-ray)"/>
                 </g>
             </svg>
@@ -1331,7 +1331,7 @@
                 <div class="fgrid tc-m">
                     <div class="fbrand">
                         <img src="https://kalashnandal.co.in/favicon.webp" alt="K N" width="64" height="64" loading="lazy" decoding="async"
-                             onerror="this.src='https://ui-avatars.com/api/?name=K+N&background=1f4d3a&color=fff'">
+                             onerror="this.src='https://ui-avatars.com/api/?name=K+N&background=D4AF37&color=fff'">
                         <p>Chief Operating Officer at iMark Digital Solutions (IDS). Bridging ambitious growth objectives with disciplined operations, effective teams and consistent client delivery.</p>
                     </div>
                     <div>
@@ -2109,7 +2109,7 @@
             p4[j+2]=-30+t*54;
             /* color: 68% gold, 22% warm white, 10% cyan */
             cr=Math.random();
-            if(cr<.68){ col[j]=.122; col[j+1]=.302; col[j+2]=.227; }
+            if(cr<.68){ col[j]=.83; col[j+1]=.69; col[j+2]=.24; }
             else if(cr<.9){ col[j]=1; col[j+1]=.95; col[j+2]=.85; }
             else{ col[j]=.45; col[j+1]=.85; col[j+2]=1; }
             br=0.8+Math.random()*.5; col[j]*=br; col[j+1]*=br; col[j+2]*=br;

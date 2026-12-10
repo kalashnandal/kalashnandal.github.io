@@ -1,7 +1,7 @@
 const CARD_WIDTH = 768;
 const CARD_HEIGHT = 1080;
 const CENTER = CARD_WIDTH / 2;
-const GOLD = '#1f4d3a';
+const GOLD = '#aa8a52';
 const IVORY = '#faf3e7';
 
 function makeCanvas(width, height) {
@@ -36,7 +36,7 @@ function makeFront(portrait) {
   shell.addColorStop(1, '#080808');
   context.fillStyle = shell;
   context.fillRect(0, 0, CARD_WIDTH, CARD_HEIGHT);
-  cardFrame(context, '#1f4d3a');
+  cardFrame(context, '#7c6745');
 
   const panel = { x: 103, y: 140, width: 562, height: 610 };
   const frame = new Path2D();
@@ -61,14 +61,14 @@ function makeFront(portrait) {
   context.fillRect(panel.x, 582, panel.width, panel.y + panel.height - 582);
   context.restore();
 
-  context.strokeStyle = '#1f4d3a';
+  context.strokeStyle = '#a5895c';
   context.lineWidth = 3;
   context.stroke(frame);
 
   context.fillStyle = GOLD;
   context.fillRect(CENTER - 42, 798, 84, 3);
   centeredText(context, 'Kalash Nandal', 882, 'bold 72px Georgia, serif', IVORY);
-  centeredText(context, 'Chief Operating Officer', 942, '600 36px system-ui, sans-serif', '#2b674d');
+  centeredText(context, 'Chief Operating Officer', 942, '600 36px system-ui, sans-serif', '#e7c994');
   centeredText(context, 'iMark Digital Solutions', 989, '500 27px system-ui, sans-serif', '#c9beaf');
 
   return canvas;
@@ -81,20 +81,20 @@ function makeBack() {
   ink.addColorStop(1, '#111111');
   context.fillStyle = ink;
   context.fillRect(0, 0, CARD_WIDTH, CARD_HEIGHT);
-  cardFrame(context, '#1f4d3a');
+  cardFrame(context, '#826d4c');
 
-  context.strokeStyle = '#2b674d';
+  context.strokeStyle = '#b19a6d';
   context.lineWidth = 3;
   context.beginPath();
   context.arc(CENTER, 354, 104, 0, Math.PI * 2);
   context.stroke();
-  centeredText(context, 'KN', 386, '80px Georgia, serif', '#2b674d');
+  centeredText(context, 'KN', 386, '80px Georgia, serif', '#dbbe86');
   centeredText(context, 'Kalash Nandal', 561, 'bold 69px Georgia, serif', IVORY);
   centeredText(context, 'Growth • Marketing • Operations', 621, '500 31px system-ui, sans-serif', '#d6c7b1');
 
   context.fillStyle = GOLD;
   context.fillRect(CENTER - 48, 712, 96, 3);
-  centeredText(context, 'kalashnandal.co.in', 795, '600 35px system-ui, sans-serif', '#2b674d');
+  centeredText(context, 'kalashnandal.co.in', 795, '600 35px system-ui, sans-serif', '#e2c68e');
   centeredText(context, 'Mohali, India', 845, '500 28px system-ui, sans-serif', '#c7bca9');
 
   return canvas;
@@ -107,7 +107,7 @@ function makeStrap() {
   context.fillRect(0, 0, canvas.width, canvas.height);
   context.fillStyle = '#20201f';
   context.fillRect(0, 24, canvas.width, 112);
-  context.fillStyle = '#1f4d3a';
+  context.fillStyle = '#796648';
   context.fillRect(0, 15, canvas.width, 2);
   context.fillRect(0, 143, canvas.width, 2);
   context.fillStyle = 'rgba(255, 246, 227, 0.09)';
