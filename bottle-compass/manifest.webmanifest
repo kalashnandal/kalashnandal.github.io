@@ -2,7 +2,7 @@
   "id": "/bottle-compass/",
   "name": "Bottle Compass",
   "short_name": "Bottle Compass",
-  "description": "Find nearby liquor stores and point the way with your phone compass.",
+  "description": "A 3D bottle compass, live map and optional camera view for nearby thekas.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

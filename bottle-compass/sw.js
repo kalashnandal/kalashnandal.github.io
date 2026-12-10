@@ -1,15 +1,17 @@
-/* Bottle Compass: cache only this app's static shell, never location or Maps data. */
+/* Cache the self-contained app shell; never cache live map or location data. */
 'use strict';
 
 const CACHE_PREFIX = 'bottle-compass-';
-const CACHE_NAME = `${CACHE_PREFIX}shell-v1`;
+const CACHE_NAME = `${CACHE_PREFIX}shell-v2-3d`;
 const APP_ROOT = new URL('./', self.location.href);
 const CORE_ASSETS = [
-  './', './index.html', './style.css', './app.mjs', './compass.mjs',
-  './maps.mjs', './config.mjs', './pwa.mjs', './manifest.webmanifest',
+  './', './index.html', './style.css', './free-map.css', './app.mjs', './compass.mjs',
+  './orientation.mjs', './camera.mjs', './free-map.mjs', './stores.mjs',
+  './bottle-scene.mjs', './pwa.mjs', './manifest.webmanifest',
   './icon.svg', './privacy.html', './terms.html',
   './icons/icon-192.png', './icons/icon-512.png',
   './icons/icon-maskable-512.png', './icons/apple-touch-icon.png',
+  './vendor/three.module.min.js', './vendor/three.core.min.js', './vendor/LICENSE-three.txt',
 ].map((path) => new URL(path, APP_ROOT).href);
 const OPTIONAL_ASSETS = [
   './images/theka-evening.webp', './images/theka-detail.webp',
@@ -83,9 +85,9 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return;
   const url = new URL(request.url);
   if (url.origin !== APP_ROOT.origin || !url.pathname.startsWith(APP_ROOT.pathname)) return;
-  const navigation = request.mode === 'navigate';
   const key = `${url.origin}${url.pathname}`;
-  // API responses, Google requests, and other website routes bypass this worker.
+  const navigation = request.mode === 'navigate';
+  // Other apps, live search responses and external map tiles bypass the worker.
   if (!navigation && !STATIC_ASSETS.has(key)) return;
   event.respondWith(shellResponse(request, url, navigation));
 });
