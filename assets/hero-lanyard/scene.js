@@ -672,24 +672,23 @@ const stepSimulation = (sim, dt, physics, time) => {
 
 export function mountHeroLanyard(container, artwork, { onReady, onFlip, onContextLost: onUnavailable }) {
   const settings = {
-    cardColor: '#111110',
+    cardColor: '#13261f',
     orientation: 'portrait',
     finish: 'glossy',
     cornerRadius: 0.3,
     size: 0.6,
     anchor: 'center',
     strapLength: 0.5,
-    strapColor: '#111111',
+    strapColor: '#0d1b17',
     strapWidth: 0.65,
     metal: 'silver',
     gravity: 1,
     damping: 0.5,
     elasticity: 0.5,
     breeze: 0,
-    interactive: true,
-    intro: true
+    interactive: true
   };
-  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'default' });
   renderer.setClearColor(0x000000, 0);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.NeutralToneMapping;
@@ -808,7 +807,7 @@ export function mountHeroLanyard(container, artwork, { onReady, onFlip, onContex
   const frameView = () => {
     const s = settings;
     const aspect = view.width / view.height;
-    // Frame the card against the original column even though the canvas extends across the copy.
+    // Keep the badge centered within its own hero column.
     const hostAspect = view.hostWidth / view.hostHeight;
     const referenceHeight = Math.max(layout.height / clamp(s.size, 0.15, 0.9), layout.width / (0.72 * hostAspect));
     const worldPerPixel = referenceHeight / view.hostHeight;
@@ -1124,18 +1123,11 @@ export function mountHeroLanyard(container, artwork, { onReady, onFlip, onContex
     wake();
   };
 
-  const onTouchStart = event => {
-    if (!ready || !settings.interactive || event.touches.length !== 1) return;
-    toPointer(event.touches[0]);
-    if (pickCard()) event.preventDefault();
-  };
-
   canvas.addEventListener('pointerdown', onPointerDown);
   canvas.addEventListener('pointermove', onPointerMove);
   canvas.addEventListener('pointerup', onPointerUp);
   canvas.addEventListener('pointercancel', onPointerUp);
   canvas.addEventListener('lostpointercapture', onPointerUp);
-  canvas.addEventListener('touchstart', onTouchStart, { passive: false });
 
   const resize = () => {
     const width = Math.max(1, container.clientWidth);
@@ -1168,10 +1160,25 @@ export function mountHeroLanyard(container, artwork, { onReady, onFlip, onContex
   const intersectionObserver = new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
     if (visible) start();
+    else {
+      cancelAnimationFrame(raf);
+      raf = 0;
+      sim.grab = null;
+      activePointer = null;
+      press = null;
+      setCursor('');
+    }
   });
   intersectionObserver.observe(container);
   const onVisibility = () => {
-    if (!document.hidden) start();
+    if (document.hidden) {
+      cancelAnimationFrame(raf);
+      raf = 0;
+      sim.grab = null;
+      activePointer = null;
+      press = null;
+      setCursor('');
+    } else start();
   };
   document.addEventListener('visibilitychange', onVisibility);
 
@@ -1183,6 +1190,7 @@ export function mountHeroLanyard(container, artwork, { onReady, onFlip, onContex
   container.appendChild(canvas);
 
   const dispose = () => {
+    if (!alive) return;
     alive = false;
     cancelAnimationFrame(raf);
     resizeObserver.disconnect();
@@ -1193,7 +1201,6 @@ export function mountHeroLanyard(container, artwork, { onReady, onFlip, onContex
     canvas.removeEventListener('pointerup', onPointerUp);
     canvas.removeEventListener('pointercancel', onPointerUp);
     canvas.removeEventListener('lostpointercapture', onPointerUp);
-    canvas.removeEventListener('touchstart', onTouchStart);
     canvas.removeEventListener('webglcontextlost', onContextLost);
     [bodyMesh, frontMesh, backMesh, ring, clampMesh, eyelet, band].forEach(mesh => mesh.geometry?.dispose());
     [frontMaterial, backMaterial, edgeMaterial, metalMaterial, bandMaterial].forEach(material => material.dispose());
@@ -1207,8 +1214,7 @@ export function mountHeroLanyard(container, artwork, { onReady, onFlip, onContex
   resize();
   renderer.compileAsync(scene, camera).then(() => {
     if (!alive) return;
-    const angle = view.left < -80 ? -Math.PI / 2 : -0.42;
-    placeHanging(sim, layout, settings.intro ? angle : 0);
+    placeHanging(sim, layout);
     ready = true;
     render();
     onReady();
