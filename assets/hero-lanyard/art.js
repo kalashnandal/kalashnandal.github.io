@@ -1,8 +1,8 @@
 const CARD_WIDTH = 768;
 const CARD_HEIGHT = 1080;
 const CENTER = CARD_WIDTH / 2;
-const GOLD = '#aa8a52';
-const IVORY = '#faf3e7';
+const ACCENT = '#a8d5b5';
+const IVORY = '#f2f1e5';
 
 function makeCanvas(width, height) {
   const canvas = document.createElement('canvas');
@@ -31,12 +31,12 @@ function centeredText(context, text, baseline, font, color) {
 function makeFront(portrait) {
   const { canvas, context } = makeCanvas(CARD_WIDTH, CARD_HEIGHT);
   const shell = context.createLinearGradient(0, 0, CARD_WIDTH, CARD_HEIGHT);
-  shell.addColorStop(0, '#22201e');
-  shell.addColorStop(0.5, '#111110');
-  shell.addColorStop(1, '#080808');
+  shell.addColorStop(0, '#214234');
+  shell.addColorStop(0.5, '#13261f');
+  shell.addColorStop(1, '#0d1b17');
   context.fillStyle = shell;
   context.fillRect(0, 0, CARD_WIDTH, CARD_HEIGHT);
-  cardFrame(context, '#7c6745');
+  cardFrame(context, '#62836b');
 
   const panel = { x: 103, y: 140, width: 562, height: 610 };
   const frame = new Path2D();
@@ -45,8 +45,8 @@ function makeFront(portrait) {
   context.clip(frame);
 
   const backdrop = context.createLinearGradient(panel.x, panel.y, panel.x, panel.y + panel.height);
-  backdrop.addColorStop(0, '#e6e0d7');
-  backdrop.addColorStop(1, '#80766c');
+  backdrop.addColorStop(0, '#e4eadf');
+  backdrop.addColorStop(1, '#6d8578');
   context.fillStyle = backdrop;
   context.fillRect(panel.x, panel.y, panel.width, panel.height);
 
@@ -55,21 +55,21 @@ function makeFront(portrait) {
   const photoHeight = portrait.naturalHeight * scale;
   context.drawImage(portrait, CENTER - photoWidth / 2, panel.y + panel.height - photoHeight, photoWidth, photoHeight);
   const photoShade = context.createLinearGradient(0, 582, 0, panel.y + panel.height);
-  photoShade.addColorStop(0, 'rgba(9, 9, 11, 0)');
-  photoShade.addColorStop(1, 'rgba(9, 9, 11, 0.5)');
+  photoShade.addColorStop(0, 'rgba(13, 27, 23, 0)');
+  photoShade.addColorStop(1, 'rgba(13, 27, 23, 0.5)');
   context.fillStyle = photoShade;
   context.fillRect(panel.x, 582, panel.width, panel.y + panel.height - 582);
   context.restore();
 
-  context.strokeStyle = '#a5895c';
+  context.strokeStyle = '#9ab99f';
   context.lineWidth = 3;
   context.stroke(frame);
 
-  context.fillStyle = GOLD;
+  context.fillStyle = ACCENT;
   context.fillRect(CENTER - 42, 798, 84, 3);
   centeredText(context, 'Kalash Nandal', 882, 'bold 72px Georgia, serif', IVORY);
-  centeredText(context, 'Chief Operating Officer', 942, '600 36px system-ui, sans-serif', '#e7c994');
-  centeredText(context, 'iMark Digital Solutions', 989, '500 27px system-ui, sans-serif', '#c9beaf');
+  centeredText(context, 'Chief Operating Officer', 942, '600 36px system-ui, sans-serif', '#c5debf');
+  centeredText(context, 'iMark Digital Solutions', 989, '500 27px system-ui, sans-serif', '#b5c4b7');
 
   return canvas;
 }
@@ -77,25 +77,25 @@ function makeFront(portrait) {
 function makeBack() {
   const { canvas, context } = makeCanvas(CARD_WIDTH, CARD_HEIGHT);
   const ink = context.createRadialGradient(CENTER, 445, 28, CENTER, 570, 700);
-  ink.addColorStop(0, '#27241f');
-  ink.addColorStop(1, '#111111');
+  ink.addColorStop(0, '#234c3a');
+  ink.addColorStop(1, '#0d1b17');
   context.fillStyle = ink;
   context.fillRect(0, 0, CARD_WIDTH, CARD_HEIGHT);
-  cardFrame(context, '#826d4c');
+  cardFrame(context, '#62836b');
 
-  context.strokeStyle = '#b19a6d';
+  context.strokeStyle = '#8eb99b';
   context.lineWidth = 3;
   context.beginPath();
   context.arc(CENTER, 354, 104, 0, Math.PI * 2);
   context.stroke();
-  centeredText(context, 'KN', 386, '80px Georgia, serif', '#dbbe86');
+  centeredText(context, 'KN', 386, '80px Georgia, serif', '#d4e8cd');
   centeredText(context, 'Kalash Nandal', 561, 'bold 69px Georgia, serif', IVORY);
-  centeredText(context, 'Growth • Marketing • Operations', 621, '500 31px system-ui, sans-serif', '#d6c7b1');
+  centeredText(context, 'Growth • Marketing • Operations', 621, '500 31px system-ui, sans-serif', '#c5d4c3');
 
-  context.fillStyle = GOLD;
+  context.fillStyle = ACCENT;
   context.fillRect(CENTER - 48, 712, 96, 3);
-  centeredText(context, 'kalashnandal.co.in', 795, '600 35px system-ui, sans-serif', '#e2c68e');
-  centeredText(context, 'Mohali, India', 845, '500 28px system-ui, sans-serif', '#c7bca9');
+  centeredText(context, 'kalashnandal.co.in', 795, '600 35px system-ui, sans-serif', '#c5debf');
+  centeredText(context, 'Mohali, India', 845, '500 28px system-ui, sans-serif', '#b5c4b7');
 
   return canvas;
 }
@@ -103,14 +103,14 @@ function makeBack() {
 function makeStrap() {
   // The renderer rotates this horizontal tile to run along the strap.
   const { canvas, context } = makeCanvas(320, 160);
-  context.fillStyle = '#111111';
+  context.fillStyle = '#0d1b17';
   context.fillRect(0, 0, canvas.width, canvas.height);
-  context.fillStyle = '#20201f';
+  context.fillStyle = '#18352a';
   context.fillRect(0, 24, canvas.width, 112);
-  context.fillStyle = '#796648';
+  context.fillStyle = '#62836b';
   context.fillRect(0, 15, canvas.width, 2);
   context.fillRect(0, 143, canvas.width, 2);
-  context.fillStyle = 'rgba(255, 246, 227, 0.09)';
+  context.fillStyle = 'rgba(242, 241, 229, 0.09)';
   for (let x = 0; x < canvas.width; x += 8) {
     context.fillRect(x, 8, 2, 144);
   }
