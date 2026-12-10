@@ -452,3 +452,17 @@ body.has-target #demoBtn, body[data-mode=demo] #demoBtn { display: none; }
   body[data-view=camera] .target-instrument{top:150px}
   body[data-view=camera] .ar-alignment{top:calc(33% + 39px);font-size:7px}
 }
+
+/* Attribution for Places data shown independently of the interactive map. */
+#mapAttribution{font-family:Arial,sans-serif;font-size:12px;font-weight:400;line-height:1.5;letter-spacing:0;color:#fff;padding:4px 7px;background:#201c1bdd;text-decoration:none;max-width:none}
+#mapAttribution:hover{color:#fff;text-decoration:underline;text-underline-offset:2px}
+body[data-view=camera] #mapAttribution:not([hidden]){display:block}
+.provider-attributions{font:400 12px/1.6 Arial,sans-serif;letter-spacing:0;color:#5e5e5e;margin-top:13px}
+.provider-attributions:empty{display:none}
+.provider-attributions a{color:inherit;text-underline-offset:3px}
+/* Native Google branding and copyright remain clear and unfiltered. */
+body[data-map-provider=google] .map-vignette,body[data-map-provider=google] .canvas-grain{display:none}
+body[data-map-provider=google] #map,body[data-map-provider=google] #map *{filter:none!important}
+
+.google-attribution{font:400 12px/1.5 Arial,sans-serif;letter-spacing:0;color:#5e5e5e;margin:13px 0 0}
+.store-closed{display:block;font:500 11px/1.5 Arial,sans-serif;color:#955b32;margin:0 0 10px}

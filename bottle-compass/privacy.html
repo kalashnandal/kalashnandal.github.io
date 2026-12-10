@@ -2,11 +2,11 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Privacy · Bottle Compass</title><style>body{margin:0;background:#231c21;color:#f3ead7;font:16px/1.8 system-ui,sans-serif}main{max-width:720px;margin:50px auto;padding:24px}a{color:#e4bd7e}h1{font-family:Georgia,serif;font-weight:400}</style></head><body><main>
 <a href="./">← Bottle Compass</a><h1>Privacy</h1>
 <p>Bottle Compass has no accounts, analytics, location history or app database.</p>
-<p>When you choose Find nearby, your browser requests location permission. The search sends a coordinate and radius to the public Overpass API to find OpenStreetMap liquor-store listings. Live map tiles are requested from OpenStreetMap; tile coordinates indicate the map area you are viewing. These services process requests under their own policies. The app uses free map data and does not call Google Maps APIs.</p>
+<p>Google Maps loads when you open the app. When you choose Find nearby, the browser requests location permission and sends the search location to Google Maps and Places. Google processes map and place requests under its Privacy Policy. The app reuses the website’s existing restricted Google Maps configuration.</p>
 <p>Motion and orientation access is optional. Sensor readings are processed on your device to rotate the bottle compass and position an approximate directional beacon.</p>
 <p>Camera mode is optional and starts only when you choose it. Video is shown locally. The app does not record, upload, save or analyze camera frames. Camera tracks and sensor listeners stop when you leave or hide the app, or switch away from camera mode.</p>
-<p>The service worker saves only static app files, icons, 3D-library files and optional artwork for offline launch. It does not cache camera data, user coordinates, store-search responses or map tiles. Your browser may maintain its normal HTTP cache. Clear site data or uninstall the PWA to remove the app cache.</p>
-<p>Walking directions open an external Google Maps page; this is not a Maps API call. The website host and the public map services may process normal request logs.</p>
-<p>The demo uses fictional stores and an example neighborhood. It does not request your location or search real stores.</p>
-<p><a href="https://osmfoundation.org/wiki/Privacy_Policy">OpenStreetMap Foundation privacy policy</a> · <a href="https://overpass-api.de/">Overpass service information</a> · <a href="https://policies.google.com/privacy">Google privacy policy</a></p>
+<p>The service worker saves only static app files, icons, 3D-library files and optional artwork for offline launch. It does not cache camera data, user coordinates, Google Places responses or Google map tiles. Your browser may maintain its normal HTTP cache. Clear site data or uninstall the PWA to remove the app cache.</p>
+<p>Walking directions open an external Google Maps page. The website host and Google may process normal request logs.</p>
+<p>The demo uses fictional stores and an example neighborhood. It does not request your location or search real stores; an online Google map may still be displayed behind the fictional markers.</p>
+<p><a href="https://policies.google.com/privacy">Google Privacy Policy</a></p>
 <p>Updated 10 December 2026.</p></main></body></html>

@@ -83,8 +83,8 @@ test('installs the full local shell while absent optional images do not block in
   await sw.event('install');
   const cache = await sw.shellCache();
   for (const file of [
-    './', 'index.html', 'style.css', 'free-map.css', 'app.mjs', 'compass.mjs', 'pwa.mjs',
-    'orientation.mjs', 'camera.mjs', 'free-map.mjs', 'stores.mjs', 'bottle-scene.mjs',
+    './', 'index.html', 'style.css', 'app.mjs', 'compass.mjs', 'pwa.mjs',
+    'orientation.mjs', 'camera.mjs', 'google-map.mjs', 'maps.mjs', 'config.mjs', 'bottle-scene.mjs',
     'manifest.webmanifest', 'icon.svg', 'privacy.html', 'terms.html',
     'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png',
     'vendor/three.module.min.js', 'vendor/three.core.min.js', 'vendor/LICENSE-three.txt',

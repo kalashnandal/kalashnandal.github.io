@@ -2,11 +2,11 @@
 'use strict';
 
 const CACHE_PREFIX = 'bottle-compass-';
-const CACHE_NAME = `${CACHE_PREFIX}shell-v2-3d`;
+const CACHE_NAME = `${CACHE_PREFIX}shell-v3-google-bottle`;
 const APP_ROOT = new URL('./', self.location.href);
 const CORE_ASSETS = [
-  './', './index.html', './style.css', './free-map.css', './app.mjs', './compass.mjs',
-  './orientation.mjs', './camera.mjs', './free-map.mjs', './stores.mjs',
+  './', './index.html', './style.css', './app.mjs', './compass.mjs',
+  './orientation.mjs', './camera.mjs', './google-map.mjs', './maps.mjs', './config.mjs',
   './bottle-scene.mjs', './pwa.mjs', './manifest.webmanifest',
   './icon.svg', './privacy.html', './terms.html',
   './icons/icon-192.png', './icons/icon-512.png',

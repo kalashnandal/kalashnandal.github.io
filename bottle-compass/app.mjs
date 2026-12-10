@@ -1,6 +1,6 @@
 import { bearingBetween, distanceBetween, normalizeDegrees } from './compass.mjs';
-import { createStoreMap } from './free-map.mjs';
-import { searchStores } from './stores.mjs';
+import { createStoreMap } from './google-map.mjs';
+import { searchStores } from './maps.mjs';
 import { createOrientation } from './orientation.mjs';
 import { createCamera, projectBeacon } from './camera.mjs';
 import { createBottleScene } from './bottle-scene.mjs';
@@ -19,7 +19,7 @@ const state = {
   watchId: null, locationGeneration: 0, locationPaused: false, searchId: 0, searchAbort: null,
   searching: false, lastAttempt: null, refreshTimer: null, tipsy: false,
   sensorState: 'idle', sensorMessage: 'Enable sensors to turn with your phone.',
-  orientation: null, disposed: false,
+  orientation: null, disposed: false, mapState: 'loading',
 };
 const cardinal = (angle) => ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'][Math.round(normalizeDegrees(angle) / 45) % 8];
 const formatDistance = (m) => m < 1000 ? `${Math.round(m / 10) * 10} m` : `${(m / 1000).toFixed(1)} km`;
@@ -60,7 +60,7 @@ function renderNavigation() {
   $('distanceValue').textContent = valid ? formatDistance(store.distance) : '—';
   $('bearingValue').textContent = valid ? `${Math.round(store.bearing) % 360}° ${cardinal(store.bearing)}` : '—';
   $('headingValue').textContent = sensorActive ? `${Math.round(heading) % 360}° ${cardinal(heading)}` : 'NORTH UP';
-  $('modeBadge').textContent = state.mode === 'demo' ? 'DEMO · FICTIONAL STORES' : state.mode === 'live' ? 'NEAR YOU · OPENSTREETMAP' : 'YOUR LOCAL, A LITTLE CLOSER';
+  $('modeBadge').textContent = state.mode === 'demo' ? 'DEMO · FICTIONAL STORES' : state.mode === 'live' ? 'NEAR YOU · GOOGLE MAPS' : 'YOUR LOCAL, A LITTLE CLOSER';
   $('signalStatus').textContent = state.cameraState === 'requesting' ? 'OPENING CAMERA' : sensorActive ? 'SENSORS CONNECTED' : state.sensorState === 'requesting' ? 'CONNECTING SENSORS' : 'NORTH-UP COMPASS';
   let guidance;
   if (!store) guidance = 'Share your location, or explore a fictional neighborhood.';
@@ -69,6 +69,7 @@ function renderNavigation() {
   else if (state.view === 'camera' && !sensorActive) guidance = state.sensorMessage;
   else if (state.mode === 'demo') guidance = 'Fictional demo stores · direct geographic bearing.';
   else guidance = sensorActive ? state.sensorMessage : `North stays at the top. ${state.sensorMessage}`;
+  if (store?.businessStatus === 'CLOSED_TEMPORARILY') guidance = `Temporarily closed. ${guidance}`;
   $('compassStatus').textContent = guidance;
   $('sensorBtn').disabled = state.sensorState === 'requesting';
   $('sensorBtn').setAttribute('aria-pressed', String(state.sensorState === 'active'));
@@ -85,7 +86,7 @@ function renderNavigation() {
   link.tabIndex = canNavigate ? 0 : -1;
   link.target = '_blank'; link.rel = 'noopener noreferrer';
   if (canNavigate) {
-    const params = new URLSearchParams({ api: '1', destination: `${store.lat},${store.lng}`, travelmode: 'walking' });
+    const params = new URLSearchParams({ api: '1', destination: `${store.lat},${store.lng}`, destination_place_id: store.id, travelmode: 'walking' });
     link.href = `https://www.google.com/maps/dir/?${params}`;
   } else link.removeAttribute('href');
   const linkTitle = link.querySelector('strong');
@@ -132,7 +133,7 @@ function renderStores() {
   list.replaceChildren();
   if (!state.stores.length) {
     const empty = element('div', 'empty-state');
-    empty.append(element('h3', '', state.mode === 'live' ? 'No stores to show yet' : 'A good find starts here'), element('p', '', state.mode === 'live' ? 'Try a wider radius or search again. OpenStreetMap coverage varies.' : 'Find nearby with your location, or try the fictional demo.'));
+    empty.append(element('h3', '', state.mode === 'live' ? 'No stores to show yet' : 'A good find starts here'), element('p', '', state.mode === 'live' ? 'Try a wider radius or search again with Google Places.' : 'Find nearby with your location, or try the fictional demo.'));
     list.append(empty);
   }
   state.stores.forEach((store, index) => {
@@ -141,6 +142,7 @@ function renderStores() {
     button.setAttribute('aria-pressed', String(store.id === state.selectedId));
     const detail = element('span', 'store-details');
     detail.append(element('span', 'store-title', store.name), element('span', 'store-address', store.address || 'Address not listed'));
+    if (store.businessStatus === 'CLOSED_TEMPORARILY') detail.append(element('span', 'store-closed', 'Temporarily closed'));
     const meta = element('span', 'store-meta');
     meta.append(element('span', 'store-distance', formatDistance(store.distance)), element('span', 'store-direction', `${cardinal(store.bearing)} · ${Math.round(store.bearing)}°`));
     button.append(element('span', 'store-number', String(index + 1).padStart(2, '0')), detail, meta);
@@ -153,6 +155,26 @@ function renderStores() {
   if (focused) Array.from(list.querySelectorAll('[data-store-id]')).find((node) => node.dataset.storeId === focused)?.focus({ preventScroll: true });
   const label = $('storesBtn').querySelector('[data-label]');
   if (label) label.textContent = state.stores.length ? `Nearby · ${state.stores.length}` : 'Nearby stores';
+  const hasGoogleContent = state.mode === 'live' && state.stores.length > 0;
+  $('mapAttribution').hidden = !hasGoogleContent;
+  document.querySelectorAll('.google-attribution').forEach((node) => { node.hidden = !hasGoogleContent; });
+  renderProviderAttributions();
+}
+function renderProviderAttributions() {
+  const root = $('providerAttributions');
+  if (!root) return;
+  root.replaceChildren();
+  if (state.mode !== 'live') return;
+  const seen = new Set();
+  for (const store of state.stores) for (const attribution of store.attributions || []) {
+    if (!attribution.provider || seen.has(attribution.provider)) continue;
+    seen.add(attribution.provider);
+    let href;
+    try { const url = new URL(attribution.providerURI); if (url.protocol === 'https:') href = url.href; } catch { /* A name without a link is still attribution. */ }
+    const item = element(href ? 'a' : 'span', '', attribution.provider);
+    if (href) { item.href = href; item.target = '_blank'; item.rel = 'noopener noreferrer'; }
+    root.append(item, document.createTextNode(' '));
+  }
 }
 function selectStore(id) {
   state.selectedId = id; state.pinned = true;
@@ -201,7 +223,8 @@ async function runSearch() {
   state.searchAbort = new AbortController();
   state.lastAttempt = { origin, at: Date.now() }; state.searching = true;
   $('refreshBtn').disabled = true;
-  status('Finding nearby thekas with OpenStreetMap…');
+  void map.retry?.();
+  status('Finding nearby thekas with Google Places…');
   try {
     const stores = await searchStores(origin, Number($('radiusSelect').value), { signal: state.searchAbort.signal });
     if (state.mode !== 'live' || requestId !== state.searchId) return;
@@ -214,7 +237,7 @@ async function runSearch() {
     }
     state.stores = stores;
     updateDistances(); renderStores(); renderNavigation(); renderMap();
-    status(stores.length ? `${stores.length} nearby stores · OpenStreetMap listings · opening hours aren’t verified.` : 'No liquor stores mapped in this area. Try a wider radius; OpenStreetMap coverage varies.');
+    status(stores.length ? `${stores.length} nearby stores · Google Places · opening hours aren’t verified.` : 'No liquor stores found by Google Places in this area. Try a wider radius.');
   } catch (error) {
     if (state.mode !== 'live' || requestId !== state.searchId) return;
     state.stores = []; state.selectedId = null;
@@ -250,7 +273,7 @@ function startLocation() {
   $('locateBtn').disabled = true; $('refreshBtn').disabled = true;
   $('locationLabel').textContent = 'WAITING FOR LOCATION';
   renderStores(); renderNavigation(); renderMap();
-  status('Allow location to find your nearest stores. Searches use free OpenStreetMap data.');
+  status('Allow location to find your nearest stores with Google Maps and Places.');
   watchLocation();
 }
 function watchLocation() {
@@ -263,7 +286,13 @@ function watchLocation() {
   }, { enableHighAccuracy: true, maximumAge: 10000, timeout: 20000 });
 }
 
-const map = createStoreMap($('map'), { onSelect: selectStore });
+const map = createStoreMap($('map'), { onSelect: selectStore, onStatus(result) {
+  state.mapState = result.state;
+  document.body.dataset.mapProvider = result.state === 'ready' ? 'google' : 'illustration';
+  document.body.dataset.mapState = result.state;
+  if (state.view === 'map' && result.state === 'error') status(result.message, true);
+  else if (state.mode === 'idle' && state.view === 'map' && result.state === 'ready') status('Google Maps is ready. Find your nearest theka, or explore the demo.');
+} });
 const scene = createBottleScene({ canvas: $('sceneCanvas'), fallback: $('bottleFallback'), onStatus(result) {
   document.body.dataset.renderer = result?.state || 'ready';
 } });
@@ -313,6 +342,12 @@ $('zoomOutBtn').addEventListener('click', () => map.zoomOut());
 $('helpBtn').addEventListener('click', () => $('helpDialog').showModal());
 $('closeHelpBtn').addEventListener('click', () => $('helpDialog').close());
 $('directionsLink').addEventListener('click', (event) => { if ($('directionsLink').getAttribute('aria-disabled') === 'true') event.preventDefault(); });
+window.addEventListener('bottle-maps-error', (event) => {
+  invalidateSearch(); state.stores = []; state.selectedId = null;
+  renderStores(); renderNavigation();
+  $('refreshBtn').disabled = false;
+  status(event.detail?.message || 'Google Maps could not authorize this website. Reload to retry.', true);
+});
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) {
     state.locationPaused = state.watchId != null;

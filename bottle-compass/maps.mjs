@@ -117,11 +117,22 @@ function httpsURI(value) {
 }
 
 /** Up to 20 stores, ranked by geographic distance within the requested radius. */
-export async function searchStores(center, radius) {
+export async function searchStores(center, radius, { signal } = {}) {
+  const checkCancellation = () => {
+    if (!signal?.aborted) return;
+    const error = new Error('The store search was cancelled.');
+    error.name = 'AbortError';
+    throw error;
+  };
+  checkCancellation();
   const location = coordinate(center);
   if (!location) throw mapsError('A valid location is needed to find nearby stores.');
   if (!Number.isFinite(radius) || radius < 1 || radius > 50000) throw mapsError('Choose a search radius between 1 metre and 50 kilometres.');
-  const { Place, SearchNearbyRankPreference } = await loadGoogleMaps();
+  let placesLibrary;
+  try { placesLibrary = await loadGoogleMaps(); }
+  catch (error) { checkCancellation(); throw error; }
+  checkCancellation();
+  const { Place, SearchNearbyRankPreference } = placesLibrary;
   let result;
   try {
     result = await Place.searchNearby({
@@ -132,9 +143,11 @@ export async function searchStores(center, radius) {
       rankPreference: SearchNearbyRankPreference.DISTANCE,
     });
   } catch {
+    checkCancellation();
     if (authorizationFailed) throw mapsError(AUTH_MESSAGE);
     throw mapsError('Nearby stores could not be loaded. Check your connection, Maps billing, and Places API (New), then try again.');
   }
+  checkCancellation();
   if (authorizationFailed) throw mapsError(AUTH_MESSAGE);
   return (result?.places || []).flatMap((place) => {
     const point = coordinate(place.location);
@@ -160,7 +173,7 @@ function storePin(number, selected) {
   Object.assign(pin.style, {
     width: selected ? '38px' : '32px', height: selected ? '38px' : '32px',
     borderRadius: '50% 50% 50% 7px', transform: 'rotate(-45deg)',
-    background: selected ? '#ed643e' : '#271b20', color: '#faf6ed',
+    background: selected ? '#dcaa68' : '#2a2028', color: selected ? '#2a2028' : '#faf6ed',
     border: '2px solid #faf6ed', boxShadow: '0 3px 10px #0005',
     display: 'grid', placeItems: 'center', font: '700 14px system-ui, sans-serif',
     cursor: 'pointer',
@@ -178,11 +191,30 @@ export function createStoreMap(container, { onSelect = () => {} } = {}) {
   const { Map, AdvancedMarkerElement } = libraries;
   const map = new Map(container, {
     center: { lat: 28.6139, lng: 77.209 }, zoom: 14,
-    mapId: 'DEMO_MAP_ID', mapTypeControl: false, streetViewControl: false,
+    mapId: 'DEMO_MAP_ID', colorScheme: google.maps.ColorScheme?.DARK || 'DARK',
+    disableDefaultUI: true, mapTypeControl: false, streetViewControl: false,
     fullscreenControl: false, gestureHandling: 'cooperative', clickableIcons: false,
+    minZoom: 3, maxZoom: 20,
   });
   let markers = [];
   let destroyed = false;
+  let lastOrigin = null;
+
+  function zoomBy(delta) {
+    if (destroyed) return;
+    map.setZoom(Math.min(20, Math.max(3, (map.getZoom() ?? 14) + delta)));
+  }
+
+  function fitPadding() {
+    const width = container.clientWidth || 390;
+    const height = container.clientHeight || 700;
+    const mobile = width <= 700;
+    return {
+      // The wrapper reserves a separate map canvas above the destination card.
+      top: Math.min(110, Math.round(height * .3)), right: mobile ? 36 : 60,
+      bottom: Math.min(24, Math.round(height * .1)), left: mobile ? 36 : 60,
+    };
+  }
 
   function clearMarkers() {
     for (const marker of markers) {
@@ -197,6 +229,7 @@ export function createStoreMap(container, { onSelect = () => {} } = {}) {
       if (destroyed) return;
       clearMarkers();
       const location = coordinate(origin);
+      lastOrigin = location;
       const bounds = new google.maps.LatLngBounds();
       if (location) {
         const dot = document.createElement('div');
@@ -204,7 +237,7 @@ export function createStoreMap(container, { onSelect = () => {} } = {}) {
           width: '16px', height: '16px', border: '3px solid white', borderRadius: '50%',
           background: '#357cf5', boxShadow: '0 0 0 7px #357cf52b, 0 2px 8px #0004',
         });
-        markers.push(new AdvancedMarkerElement({ map, position: location, content: dot, title: 'Your location', zIndex: 1000 }));
+        markers.push(new AdvancedMarkerElement({ map, position: location, content: dot, title: origin.demo ? 'Example location' : 'Your location', zIndex: 1000 }));
         bounds.extend(location);
       }
       stores.forEach((store, index) => {
@@ -220,10 +253,19 @@ export function createStoreMap(container, { onSelect = () => {} } = {}) {
         bounds.extend(point);
       });
       if (fit && !bounds.isEmpty()) {
-        if (markers.length > 1) map.fitBounds(bounds, 48);
-        else { map.setCenter(location || coordinate(stores[0])); map.setZoom(15); }
+        if (markers.length > 1) map.fitBounds(bounds, fitPadding());
+        else {
+          const target = location || stores.map(coordinate).find(Boolean);
+          if (target) { map.setCenter(target); map.setZoom(15); }
+        }
       }
     },
+    recenter() {
+      if (!destroyed && lastOrigin) map.panTo(lastOrigin);
+    },
+    zoomIn() { zoomBy(1); },
+    zoomOut() { zoomBy(-1); },
+    resize() { if (!destroyed) google.maps.event.trigger?.(map, 'resize'); },
     destroy() {
       if (destroyed) return;
       destroyed = true;
