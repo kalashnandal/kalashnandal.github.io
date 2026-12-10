@@ -1,4 +1,4 @@
-import { makeBadgeArtwork } from './art.js?v=5';
+import { makeBadgeArtwork } from './art.js?v=6';
 
 const heroBadge = document.querySelector('[data-hero-lanyard]');
 
@@ -26,7 +26,7 @@ if (heroBadge) {
         starting = true;
         try {
             const [{ mountHeroLanyard }] = await Promise.all([
-                import('./scene.js?v=5'),
+                import('./scene.js?v=6'),
                 portrait.decode()
             ]);
             await new Promise(resolve => {
