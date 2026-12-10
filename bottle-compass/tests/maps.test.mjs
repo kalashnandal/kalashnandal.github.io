@@ -4,11 +4,31 @@ import assert from 'node:assert/strict';
 let fixtureId = 0;
 
 // Each import gets fresh module state; Google is replaced at the API boundary.
-async function fixture({ places = [], importError } = {}) {
+async function fixture({ places = [], importError, importGate } = {}) {
   const calls = [];
   const requests = [];
   let response = { places };
   let searchError;
+  const mapInstances = [];
+  const markerInstances = [];
+  const cleared = [];
+  class FakeMap {
+    constructor(container, options) { this.container = container; this.options = options; this.zoom = options.zoom; this.fits = []; this.centres = []; this.pans = []; mapInstances.push(this); }
+    fitBounds(bounds, padding) { this.fits.push({ bounds, padding }); }
+    setCenter(value) { this.centres.push(value); }
+    setZoom(value) { this.zoom = value; }
+    getZoom() { return this.zoom; }
+    panTo(value) { this.pans.push(value); }
+  }
+  class FakeMarker {
+    constructor(options) { Object.assign(this, options); this.listeners = new Map(); markerInstances.push(this); }
+    addListener(name, callback) { this.listeners.set(name, callback); }
+  }
+  class FakeBounds {
+    constructor() { this.points = []; }
+    extend(point) { this.points.push(point); }
+    isEmpty() { return !this.points.length; }
+  }
   const Place = {
     async searchNearby(request) {
       requests.push(request);
@@ -19,20 +39,34 @@ async function fixture({ places = [], importError } = {}) {
   const browser = new EventTarget();
   const google = {
     maps: {
+      ColorScheme: { DARK: 'DARK' },
+      LatLngBounds: FakeBounds,
+      event: { clearInstanceListeners(value) { cleared.push(value); } },
       async importLibrary(name) {
         calls.push(name);
+        if (importGate) await importGate;
         if (importError) throw importError;
-        return name === 'places'
-          ? { Place, SearchNearbyRankPreference: { DISTANCE: 'DISTANCE' } }
-          : {};
+        if (name === 'places') return { Place, SearchNearbyRankPreference: { DISTANCE: 'DISTANCE' } };
+        if (name === 'maps') return { Map: FakeMap };
+        if (name === 'marker') return { AdvancedMarkerElement: FakeMarker };
+        return {};
       },
     },
   };
   globalThis.window = browser;
   globalThis.google = browser.google = google;
+  globalThis.document = {
+    createElement(tag) {
+      return {
+        tagName: tag, style: {}, children: [], textContent: '',
+        append(...values) { this.children.push(...values); },
+        replaceChildren(...values) { this.children = values; },
+      };
+    },
+  };
   const adapter = await import(`../maps.mjs?fixture=${++fixtureId}`);
   return {
-    adapter, browser, calls, requests,
+    adapter, browser, calls, requests, mapInstances, markerInstances, cleared,
     respond(value) { response = value; },
     fail(error) { searchError = error; },
   };
@@ -44,6 +78,97 @@ test('concurrent consumers share one Maps, marker, and Places load', async () =>
   assert.equal(first, second);
   await adapter.loadGoogleMaps();
   assert.deepEqual(calls, ['maps', 'marker', 'places']);
+});
+
+test('already-cancelled searches do not load Google or request billable Places data', async () => {
+  const { adapter, calls, requests } = await fixture();
+  const controller = new AbortController();
+  controller.abort();
+  await assert.rejects(adapter.searchStores({ lat: 0, lng: 0 }, 1000, { signal: controller.signal }), { name: 'AbortError' });
+  assert.deepEqual(calls, []);
+  assert.deepEqual(requests, []);
+});
+
+test('cancellation during Maps loading prevents a later Places search', async () => {
+  let release;
+  const gate = new Promise((resolve) => { release = resolve; });
+  const { adapter, requests } = await fixture({ importGate: gate });
+  const controller = new AbortController();
+  const pending = adapter.searchStores({ lat: 0, lng: 0 }, 1000, { signal: controller.signal });
+  controller.abort();
+  release();
+  await assert.rejects(pending, { name: 'AbortError' });
+  assert.deepEqual(requests, []);
+});
+
+test('Places results arriving after cancellation are never published', async () => {
+  const { adapter, respond, requests } = await fixture();
+  await adapter.loadGoogleMaps();
+  let release;
+  respond(new Promise((resolve) => { release = resolve; }));
+  const controller = new AbortController();
+  const pending = adapter.searchStores({ lat: 0, lng: 0 }, 1000, { signal: controller.signal });
+  await Promise.resolve();
+  assert.equal(requests.length, 1);
+  controller.abort();
+  release({ places: [{ id: 'late', location: { lat: 0, lng: 0 } }] });
+  await assert.rejects(pending, { name: 'AbortError' });
+});
+
+test('dark map keeps native branding and fits markers above the navigation card', async () => {
+  const { adapter, mapInstances, markerInstances } = await fixture();
+  await adapter.loadGoogleMaps();
+  const selections = [];
+  const container = { clientWidth: 390, clientHeight: 844, replaceChildren() {} };
+  const controller = adapter.createStoreMap(container, { onSelect: (id) => selections.push(id) });
+  controller.render({ lat: 0, lng: 0 }, [{ id: 'shop', name: 'Local Shop', lat: .001, lng: .001 }], 'shop');
+  const map = mapInstances[0];
+  assert.equal(map.options.colorScheme, 'DARK');
+  assert.equal(map.options.mapId, 'DEMO_MAP_ID');
+  assert.equal(map.options.gestureHandling, 'cooperative');
+  assert.equal(map.options.disableDefaultUI, true);
+  assert.deepEqual(map.fits[0].padding, { top: 110, right: 36, bottom: 24, left: 36 });
+  assert.equal(map.fits[0].bounds.points.length, 2);
+  assert.equal(markerInstances[0].title, 'Your location');
+  assert.equal(markerInstances[1].title, '1. Local Shop');
+  markerInstances[1].listeners.get('click')();
+  assert.deepEqual(selections, ['shop']);
+});
+
+test('map controls use the latest user origin, bound zoom, and stop after destruction', async () => {
+  const { adapter, mapInstances, markerInstances, cleared } = await fixture();
+  await adapter.loadGoogleMaps();
+  let containerCleared = false;
+  const controller = adapter.createStoreMap({ clientWidth: 1200, clientHeight: 900, replaceChildren() { containerCleared = true; } });
+  controller.render({ lat: 1, lng: 2 }, [{ id: 'shop', name: 'Shop', lat: 1.1, lng: 2.1 }], 'shop');
+  const firstMarkers = markerInstances.slice();
+  const map = mapInstances[0];
+  controller.render({ lat: 3, lng: 4 }, [], null, false);
+  assert.ok(firstMarkers.every((marker) => marker.map === null && cleared.includes(marker)));
+  controller.recenter();
+  assert.deepEqual(map.pans, [{ lat: 3, lng: 4 }]);
+  assert.equal(map.fits.length, 1, 'a location refresh does not refit a panned map');
+  controller.zoomIn(); assert.equal(map.zoom, 15);
+  controller.zoomOut(); assert.equal(map.zoom, 14);
+  map.zoom = 20; controller.zoomIn(); assert.equal(map.zoom, 20);
+  map.zoom = 3; controller.zoomOut(); assert.equal(map.zoom, 3);
+  const markerCount = markerInstances.length;
+  controller.destroy();
+  assert.ok(containerCleared && cleared.includes(map));
+  controller.render({ lat: 4, lng: 5 }, [], null);
+  controller.recenter(); controller.zoomIn(); controller.zoomOut(); controller.destroy();
+  assert.equal(map.pans.length, 1);
+  assert.equal(markerInstances.length, markerCount);
+  assert.equal(map.zoom, 3);
+});
+
+test('fictional demo origins are labelled as examples rather than the user location', async () => {
+  const { adapter, markerInstances } = await fixture();
+  await adapter.loadGoogleMaps();
+  const controller = adapter.createStoreMap({ clientWidth: 390, clientHeight: 844, replaceChildren() {} });
+  controller.render({ lat: 28.6304, lng: 77.2177, demo: true }, [], null);
+  assert.equal(markerInstances[0].title, 'Example location');
+  controller.destroy();
 });
 
 test('requests only basic store fields and ranks liquor stores by distance', async () => {
