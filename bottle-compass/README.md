@@ -1,48 +1,42 @@
-# Bottle Compass
+# Bottle Compass — 3D navigation PWA
 
-A mobile-first nearby liquor-store finder, built alongside Never Again. Static HTML, CSS and ES modules; no build step or backend. Intended route: `https://kalashnandal.co.in/bottle-compass/`.
+A mobile-first, full-screen map with a procedural Three.js bottle compass and an optional rear-camera direction overlay. Runs as static HTML/CSS/ES modules at `https://kalashnandal.co.in/bottle-compass/`. No build step, backend, account, paid API or API key is required.
 
 ## Run
 
-From the repository root:
+From the repository root, run `python -m http.server 3000 --bind 0.0.0.0`, then open `/bottle-compass/`. HTTPS is required for phone permissions and installation; localhost counts as secure for development. The pinned Three.js modules and their MIT license are vendored inside the app, so the folder can also be hosted independently.
 
-```sh
-python -m http.server 3000 --bind 0.0.0.0
-```
+Explore demo uses three fictional stores, an illustrative map and an example Delhi coordinate. It makes no real store or map-tile requests. Actual 3D renders offline after the first complete visit. A directional SVG bottle keeps the app usable when WebGL is unsupported or lost.
 
-Open `/bottle-compass/`. **Explore the demo** works without an API key, location permission or Google requests. Its map and three stores are explicitly fictional.
+## Free maps and store data
 
-## Google Maps
+`free-map.mjs` implements Web Mercator, viewport tile loading, pointer/keyboard panning, zoom, recentering and selectable numbered markers. Live tiles come from `tile.openstreetmap.org`; attribution remains visible. Only the visible viewport is loaded. Tiles are never downloaded for offline use or put in the service-worker cache. Browser HTTP caching remains normal. Respect [OSM tile policy](https://operations.osmfoundation.org/policies/tiles/).
 
-`config.mjs` reads the key from the existing sibling `../never-again/index.html` page at runtime, without executing that page or publishing another copy of its browser-restricted key. Keep both apps on the same website; future key rotations in Never Again carry through automatically. The page lookup uses `no-store` and the service worker does not cache it. Maps JavaScript API and Places API (New), with billing enabled, are required. The existing allowed referrer `https://kalashnandal.co.in/*` covers this sibling app. The key’s restrictions have not been changed. To test live results on localhost or a Cloud preview, serve the existing Never Again page too and add the precise testing origin to the key’s website restrictions in Google Cloud. Keep the live-domain restrictions and API restrictions in place.
+`stores.mjs` sends one bounded public Overpass query for `shop=alcohol` within 1/3/5 km. It normalizes node/way/relation centres, validates coordinates, sorts direct distances, deduplicates nearby same-name geometry, and shows up to 20 stores. Cancellation, timeout and busy-server states are handled without automatic retry loops. App searches on request and after moving 300 m with at least 60 seconds since the previous attempt. Missing OSM coverage and unverified opening hours are stated honestly.
 
-Nearby Search requests at most 20 `liquor_store` results within the chosen radius, ranked by distance, and requests identity/location/business-status fields. Permanently closed or invalid-coordinate results are excluded. Temporary closures are labelled. Opening hours and ratings are not requested. No claim that a store is open is made. Calls are billable under Google’s current pricing; the app searches on request and after moving more than 300 m with at least 60 seconds since the previous search. GPS updates otherwise recalculate distance locally.
+The app makes no Google Maps API calls. Walking directions open a normal external Google Maps URL. Earlier `maps.mjs`/`config.mjs` adapters remain as legacy source only and are not imported or cached by this version.
 
-The map uses `DEMO_MAP_ID` for Advanced Markers. Replace it in `maps.mjs` with a production JavaScript Map ID when preparing a production deployment. Attribution is visible on the map and beside independent Places content.
+## 3D, sensors and camera
 
-## Compass and permissions
+`bottle-scene.mjs` creates the amber bottle, printed label, brass ring, lighting and compass ticks procedurally using MIT-licensed Three.js. It caps pixel ratio and frame rate, supports reduced motion, pauses hidden rendering, disposes GPU resources and falls back on context loss. The bottle neck points to the selected destination relative to the applicable phone heading; a paused or north-up view is labelled.
 
-Location and sensor access require HTTPS (localhost also counts). Both start from explicit buttons. On iOS, the compass button requests Device Orientation permission. On Android, only absolute orientation events identify north; relative orientation is ignored. Unsupported/denied/no-signal devices retain a clearly labelled north-up geographic bearing and Google Maps directions.
+`orientation.mjs` requests iOS permission directly from a button gesture, accepts absolute Android orientation or an Apple compass north reference, and computes earth-space rays from Rz(alpha)Rx(beta)Ry(gamma). It distinguishes the flat screen-top heading from the upright outward rear-camera heading. iOS relative-alpha startup may require holding the phone flat once to establish north before raising it. Screen rotation, invalid accuracy, permission races and lifecycle cleanup are tested. Relative readings alone never establish geographic north.
 
-Hold the phone flat. Sensor readings account for screen rotation, with smooth angle wrapping at north. Apple compass accuracy warnings are shown when available. Geographic distances are straight-line distances. The arrow points directly toward a store; Google Maps supplies the walking route. Location older than two minutes pauses compass guidance until a fresh fix arrives. Watching and listeners are removed when leaving the page.
+`camera.mjs` requests a real rear-preferred video stream without audio. Frames are displayed locally and are not analyzed, recorded, stored or uploaded. Every stream track is stopped on leaving/hiding camera mode. Only a verified rear-facing camera and a near-horizon, level pose can display the geographic beacon; front/unknown camera alignment remains a preview. Angular field-of-view projection is approximate, not visual world tracking or indoor positioning. The overlay never represents a safe walking path. GPS older than two minutes pauses target guidance.
 
-The app keeps no location history, analytics, or server database. Only live map/place requests send the current search area to Google. See `privacy.html` and `terms.html`.
+Tipsy mode adds optional ambient effects. It leaves the actual bearing and controls intact and respects reduced-motion preferences.
 
-## Install from the website
+## Install and update
 
-Serve the app over HTTPS at `/bottle-compass/`. The web manifest provides a stable app ID, standalone launch, 192/512 px icons, a maskable Android icon and an Apple touch icon. Tap **Install app**: supported Chromium browsers show the native install prompt when ready; otherwise the app explains the browser-menu steps. On iPhone, open in Safari, use **Share → Add to Home Screen**, and keep **Open as Web App** enabled when shown. No app store package is needed.
+The manifest provides a stable app ID, standalone launch, PNG icons, maskable icon and Apple touch icon. Android Chromium can show a native install prompt; the Install button also explains manual browser-menu installation. On iPhone, use Safari → Share → Add to Home Screen → Add.
 
-`sw.js` caches only this app’s static shell, icons and two optional generated WebP illustrations. After the first successful visit, the app launches and the demo works offline. Live Maps and Places traffic bypasses the cache; nearby search needs internet. Updates wait until the user taps **Update app** or closes all app windows. Bump `CACHE_NAME` in `sw.js` whenever releasing changed shell assets so each worker keeps a coherent version. Caches from Never Again and other website routes are untouched.
+`sw.js` caches versioned static shell files and the two local Three modules. Public service traffic, map tiles, camera data and location/search responses bypass the cache. Updates wait for **Update app** or for all old app windows to close. The 3D release uses `bottle-compass-shell-v2-3d`; bump the version for future changed shell assets. Other website routes and Never Again caches are untouched.
 
-The two Indian theka illustrations in `images/` were generated for the app and optimized to WebP (about 365 KB combined). They appear in the welcome map panel with an explicit AI illustration label and are replaced by the live map or demo map.
+## Validation
 
-## Verify
+- `node --test bottle-compass/tests/*.test.mjs`
+- `python bottle-compass/tests/browser_checks.py`
 
-```sh
-node --test bottle-compass/tests/*.test.mjs
-python bottle-compass/tests/browser_checks.py
-```
+Browser checks require Python Playwright and Chromium. They render actual WebGL with software GL, use Chromium’s camera test feed, simulate GPS/orientation and intercept public-service HTTP. Coverage includes selection, sanitization, map/camera switching, camera track cleanup, pose/front-camera gating, permission denial, stale fixes, request races, install controls, actual service-worker offline reload with Three files, and a WebGL fallback. Layouts are checked down to 320 px.
 
-Browser checks require the Python `playwright` package and Chromium (system `/usr/bin/chromium` is used when available). These tests simulate Google responses, location, and compass events; they do not spend Maps quota. A physical iOS and Android check on the allowed HTTPS domain is still needed to verify actual hardware and browser permission behavior.
-
-Browser coverage includes offline reload via the actual service worker, manifest/icons, native install prompting and manual iPhone/Android guidance. Physical home-screen installation and hardware sensor checks on the allowed HTTPS domain remain part of release validation.
+Physical iOS/Android sensor calibration, phone camera field of view and home-screen installation still need device checks. No automated result is presented as a physical-device test. Public OSM services have no app-specific SLA; deployment must follow their policies and request limits.

@@ -3,114 +3,91 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#271a22">
+  <meta name="theme-color" content="#231c21">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Bottle Compass">
-  <meta name="description" content="Find a nearby liquor store and let your phone's compass point the way. A little direction for your next local discovery.">
-  <title>Bottle Compass — Find your local</title>
+  <meta name="description" content="Find your nearest liquor store and follow a real 3D bottle compass. Map and camera views, made for your pocket.">
+  <title>Bottle Compass — Follow your local</title>
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="free-map.css">
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
-  <svg class="icon-definitions" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
-    <symbol id="i-location" viewBox="0 0 24 24"><path d="M12 3v3m0 12v3M3 12h3m12 0h3"/><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/></symbol>
+<body data-view="map" data-mode="idle">
+  <svg class="icon-definitions" aria-hidden="true"><defs>
+    <symbol id="i-location" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></symbol>
     <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
-    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M6 7a7 7 0 0 1 12-1l2 6M4 12l2 6a7 7 0 0 0 12-1"/></symbol>
-    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.4"/></symbol>
     <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m16 8-2 6-6 2 2-6 6-2Z"/></symbol>
-    <symbol id="i-walk" viewBox="0 0 24 24"><circle cx="14" cy="4" r="2"/><path d="m7 11 4-4 4 2 3 1m-7-3-1 7 4 3 1 5m-5-8-3 7m8-12-2 6"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.4"/></symbol>
+    <symbol id="i-route" viewBox="0 0 24 24"><path d="M6 21V10h12m-5-5 5 5-5 5"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24"><path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2V5Zm6-2v16m6-14v16"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M3 7h5l2-3h4l2 3h5v13H3V7Z"/><circle cx="12" cy="13" r="4"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M5 16v5h14v-5"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v1"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 5v6h-6M4 19v-6h6"/><path d="M6 7a7 7 0 0 1 12-1l2 5M4 13l2 5a7 7 0 0 0 12-1"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-glass" viewBox="0 0 24 24"><path d="m5 3 2 17h10l2-17M6 8h12M5 3h14m6 11-4 2-2-4 4-2 2 4Z"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12M3 6h1m-1 6h1m-1 6h1"/></symbol>
   </defs></svg>
 
-  <div class="page-shell">
-    <header class="site-header">
-      <a class="brand" href="./" aria-label="Bottle Compass home">
-        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17.5"/><path d="m26.8 11.6-3.9 11.3-9.7 5.5 3.9-11.3 9.7-5.5Z"/><path d="m20 4 0 4m0 24v4M4 20h4m24 0h4"/></svg></span>
-        <span>BOTTLE<span class="brand-second">COMPASS</span></span>
-      </a>
-      <nav class="header-actions" aria-label="App actions">
-        <button id="helpBtn" class="text-button" type="button">How it works <svg class="icon help-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></button>
-        <button id="locateBtn" class="button button-dark" type="button"><svg class="icon" aria-hidden="true"><use href="#i-location"/></svg><span>Use my location</span></button>
-      </nav>
+  <main class="navigation-canvas" aria-label="Bottle Compass navigation">
+    <div id="map" class="map-surface" role="region" aria-label="Map of your neighborhood"></div>
+    <video id="cameraVideo" class="camera-surface" autoplay muted playsinline hidden aria-label="Live rear camera view"></video>
+    <div class="map-vignette" aria-hidden="true"></div>
+    <div class="camera-shade" aria-hidden="true"></div>
+    <div class="canvas-grain" aria-hidden="true"></div>
+
+    <header class="app-header">
+      <a class="brand" href="./" aria-label="Bottle Compass home"><svg class="brand-mark" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="18"/><path d="m29 12-4.5 13.5L15 32l4.5-13.5L29 12Z"/><path d="M22 1v5m0 32v5M1 22h5m32 0h5"/></svg><span>BOTTLE<span>COMPASS</span></span></a>
+      <div class="view-switch" role="group" aria-label="Navigation view"><button id="mapViewBtn" class="view-button" type="button" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#i-map"/></svg><span>Map</span></button><button id="cameraViewBtn" class="view-button" type="button" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg><span>Camera</span></button></div>
+      <div class="header-actions"><button id="updateBtn" class="header-button update-button" type="button" hidden><svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg><span>Update</span></button><button id="installBtn" class="header-button install-button" type="button"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span>Install</span></button><button id="helpBtn" class="header-button icon-button" type="button" aria-label="How it works"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg></button></div>
     </header>
 
-    <main>
-      <section class="intro" aria-labelledby="pageTitle">
-        <div><p class="eyebrow"><svg class="tiny-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M2 12h20M5 5l14 14M5 19 19 5"/></svg> GOOD SPIRITS. CLOSE BY.</p><h1 id="pageTitle">Find your <em>local.</em></h1><p class="intro-copy">Your nearest liquor store. A compass to get you pointed in the right direction.</p></div>
-        <div class="intro-side"><div class="location-tag"><span class="status-dot" aria-hidden="true"></span><span id="locationLabel">Ready when you are</span></div><button id="installBtn" class="install-button" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M5 15v5h14v-5"/></svg><span>Install app</span></button></div>
+    <div class="location-chip"><span class="live-dot" aria-hidden="true"></span><span id="locationLabel">Your neighborhood is waiting</span></div>
+    <div id="appStatus" class="app-status" role="status" aria-live="polite">Find a store. Give your compass a destination.</div>
+
+    <section class="target-instrument" aria-label="Destination bearing"><div class="instrument-overline"><span class="instrument-cross" aria-hidden="true"></span> YOUR LOCAL. IN SIGHT.</div><h1 id="targetName">A little<br><em>direction.</em></h1><div class="heading-instrument"><span id="headingValue">—°</span><span class="instrument-label">PHONE<br>HEADING</span></div><p id="signalStatus"><span class="signal-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span> Waiting for a destination</p></section>
+
+    <div id="bottleStage" class="bottle-stage" aria-label="Three-dimensional bottle compass">
+      <div class="stage-orbit" aria-hidden="true"><svg viewBox="0 0 620 620"><circle class="orbit-outer" cx="310" cy="310" r="245"/><circle class="orbit-inner" cx="310" cy="310" r="210"/><path d="M310 48v20m0 484v20M48 310h20m484 0h20"/><g><path d="M310 52v8m0 500v8M52 310h8m500 0h8" transform="rotate(15 310 310)"/><path d="M310 52v8m0 500v8M52 310h8m500 0h8" transform="rotate(30 310 310)"/><path d="M310 52v14m0 488v14M52 310h14m488 0h14" transform="rotate(45 310 310)"/><path d="M310 52v8m0 500v8M52 310h8m500 0h8" transform="rotate(60 310 310)"/><path d="M310 52v8m0 500v8M52 310h8m500 0h8" transform="rotate(75 310 310)"/></g></svg><span class="orbit-north">N</span><span class="orbit-south">S</span><span class="orbit-east">E</span><span class="orbit-west">W</span></div>
+      <div class="bottle-aura" aria-hidden="true"></div><div class="bottle-shadow" aria-hidden="true"></div>
+      <canvas id="sceneCanvas" aria-label="3D bottle pointing toward the selected store"></canvas>
+      <div id="bottleFallback" class="bottle-fallback" hidden></div>
+      <div class="stage-caption"><span></span> FOLLOW THE BOTTLE <span></span></div>
+    </div>
+
+    <div id="arBeacon" class="ar-beacon" hidden><span class="beacon-dot" aria-hidden="true"></span><div><span class="beacon-eyebrow">YOUR DESTINATION</span><strong id="arName">Your local</strong><span id="arDistance">—</span></div></div>
+    <div id="arEdgeCue" class="ar-edge-cue" hidden><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg><span>Turn toward your store</span></div>
+    <div id="arAlignment" class="ar-alignment" hidden>Camera direction is approximate</div>
+    <p class="camera-notice">Camera compass · approximate direction, straight to your store</p>
+
+    <div class="map-controls" role="group" aria-label="Map controls"><button id="recenterBtn" class="map-control" type="button" aria-label="Center map on my location"><svg class="icon" aria-hidden="true"><use href="#i-location"/></svg></button><div class="zoom-controls"><button id="zoomInBtn" class="map-control" type="button" aria-label="Zoom in"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button><button id="zoomOutBtn" class="map-control" type="button" aria-label="Zoom out"><svg class="icon" aria-hidden="true"><use href="#i-minus"/></svg></button></div></div>
+
+    <div class="bottom-cluster">
+      <div class="quick-actions"><button id="storesBtn" class="stores-button" type="button"><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg><span data-label>Nearby stores</span><svg class="icon stores-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></button><button id="tipsyBtn" class="tipsy-button" type="button" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-glass"/></svg><span>Tipsy mode</span><span class="tipsy-switch" aria-hidden="true"></span></button></div>
+      <section class="destination-panel" aria-labelledby="selectedName">
+        <div class="panel-ambient" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div class="destination-header"><div class="destination-info"><div class="destination-overline"><span id="modeBadge" class="mode-badge">YOUR NEXT STOP</span><span class="direct-note">DIRECT DISTANCE</span></div><h2 id="selectedName">Find your local.</h2></div><div class="distance-readout"><strong id="distanceValue">—</strong><span id="bearingValue">—°</span></div><a id="directionsLink" class="route-button" aria-disabled="true" tabindex="-1" aria-label="Open walking directions"><svg class="icon" aria-hidden="true"><use href="#i-route"/></svg><span><strong>Walking route</strong><small>Open directions</small></span></a></div>
+        <p id="compassStatus" class="compass-status">Use your location to find the closest liquor stores.</p>
+        <p class="first-use-guide">Find a store. Enable your sensors. Let the bottle point the way.</p>
+        <div class="navigation-actions"><button id="locateBtn" class="primary-action" type="button"><svg class="icon" aria-hidden="true"><use href="#i-location"/></svg><span>Find nearby</span><svg class="icon action-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></button><button id="sensorBtn" class="secondary-action" type="button"><svg class="icon" aria-hidden="true"><use href="#i-compass"/></svg><span data-label>Enable sensors</span></button><button id="demoBtn" class="demo-button" type="button">Explore demo <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
       </section>
+      <span class="navigation-footnote">Direct bearing, not a walking path. Open directions for the route.</span>
+    </div>
 
-      <div id="appStatus" class="app-status" role="status" aria-live="polite">Use your location to discover stores around you, or take a look around the demo.</div>
+    <a id="mapAttribution" class="map-attribution" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a>
+    <div class="canvas-corner corner-top" aria-hidden="true"></div><div class="canvas-corner corner-bottom" aria-hidden="true"></div>
+  </main>
 
-      <div class="finder-grid">
-        <section class="compass-card" aria-labelledby="selectedName"><div class="tipsy-ambience" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
-          <div class="card-topline"><span class="eyebrow">A LITTLE DIRECTION</span><span id="modeBadge" class="mode-badge">NORTH UP</span></div>
-          <div class="compass-target"><h2 id="selectedName">Your next discovery</h2><p id="compassStatus">Choose a store to point the way.</p></div>
-          <div id="compassDial" class="compass-dial" role="img" aria-label="Compass, north facing up. Choose a store to see its bearing.">
-            <div id="compassRose" class="compass-rose">
-              <svg class="dial-art" viewBox="0 0 320 320" aria-hidden="true"><circle class="dial-outer" cx="160" cy="160" r="139"/><circle class="dial-inner" cx="160" cy="160" r="105"/><g class="dial-ticks">
-                <path d="M160 28v11m0 242v11M28 160h11m242 0h11"/>
-                <path d="M160 28v7m0 250v7M28 160h7m250 0h7" transform="rotate(15 160 160)"/>
-                <path d="M160 28v7m0 250v7M28 160h7m250 0h7" transform="rotate(30 160 160)"/>
-                <path d="M160 28v11m0 242v11M28 160h11m242 0h11" transform="rotate(45 160 160)"/>
-                <path d="M160 28v7m0 250v7M28 160h7m250 0h7" transform="rotate(60 160 160)"/>
-                <path d="M160 28v7m0 250v7M28 160h7m250 0h7" transform="rotate(75 160 160)"/>
-              </g><g class="dial-cross"><path d="M160 74v172M74 160h172"/></g></svg>
-              <span class="cardinal cardinal-n">N</span><span class="cardinal cardinal-e">E</span><span class="cardinal cardinal-s">S</span><span class="cardinal cardinal-w">W</span>
-            </div>
-            <div id="compassArrow" class="compass-arrow" aria-hidden="true"><svg viewBox="0 0 80 170"><path class="needle-top" d="M40 8 63 85 40 73 17 85Z"/><path class="needle-bottom" d="m40 162 23-77-23 12-23-12Z"/><circle cx="40" cy="85" r="5"/></svg></div>
-            <span class="dial-center" aria-hidden="true"></span>
-          </div>
-          <div class="compass-readout"><div><span id="distanceValue" class="distance-value">—</span><span class="readout-label">DIRECT DISTANCE</span></div><div class="bearing-readout"><span id="bearingValue">—°</span><span class="readout-label">BEARING</span></div></div>
-          <button id="sensorBtn" class="sensor-button" type="button"><svg class="icon" aria-hidden="true"><use href="#i-compass"/></svg> Enable compass <span class="sensor-arrow" aria-hidden="true">↗</span></button>
-          <p class="compass-footnote">Hold your phone flat. The arrow points directly to your store.</p><button id="tipsyBtn" class="tipsy-button" type="button" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 3 2 17h10l2-17M6 8h12M5 3h14M11 11l4 2-2 4-4-2Z"/></svg><span>Tipsy mode</span><span class="tipsy-switch" aria-hidden="true"><span></span></span></button><p class="google-attribution" translate="no" hidden>Google Maps</p>
-        </section>
+  <dialog id="storesDialog" class="sheet-dialog stores-dialog" aria-labelledby="resultsHeading"><div class="sheet-topline"><span class="eyebrow">THE LOCAL LINEUP</span><button id="closeStoresBtn" class="close-button" type="button" aria-label="Close nearby stores"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div><div class="drawer-heading"><h2 id="resultsHeading">Around the corner.</h2><span id="storeCount" class="store-count">0</span></div><p class="drawer-description">Choose your destination. The bottle takes it from here.</p><div class="results-controls"><label for="radiusSelect">Search within <select id="radiusSelect"><option value="1000">1 km</option><option value="3000" selected>3 km</option><option value="5000">5 km</option></select></label><button id="refreshBtn" class="refresh-button" type="button"><svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg><span>Search again</span></button></div><div id="resultsList" class="results-list"><div class="drawer-empty"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><h3>A local discovery is waiting.</h3><p>Find nearby stores with your location, or explore the demo to give the bottle a spin.</p></div></div><p class="drawer-footer">Distances follow a direct line. Store details and availability may vary.</p></dialog>
 
-        <section class="neighborhood-card" aria-label="Nearby store map">
-          <div class="map-topline"><span><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg> YOUR NEIGHBORHOOD</span><span class="map-live-label"><span class="status-dot" aria-hidden="true"></span> GET YOUR BEARINGS</span></div>
-          <div id="mapPanel" class="map-panel">
-            <div id="map" class="google-map" aria-label="Map of nearby stores"></div>
-            <div id="mapPlaceholder" class="map-placeholder">
-              <div class="map-moodboard" aria-label="Indian theka moodboard, AI illustrations"><img class="theka-evening" src="./images/theka-evening.webp" alt="AI illustration of an Indian neighborhood theka glowing with warm evening light" width="1280" height="853" fetchpriority="high"><div class="moodboard-shade"></div><img class="theka-detail" src="./images/theka-detail.webp" alt="AI illustration of an amber-lit theka counter and bottles" width="1280" height="853"><span class="moodboard-label">THEKA MOODBOARD <span>· AI illustration</span></span></div>
-              <svg class="neighborhood-art" viewBox="0 0 760 510" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-                <rect width="760" height="510" fill="#eceae0"/>
-                <g fill="#e2e6d8"><path d="M44 44h150v103H44zM554 338h154v116H554zM428-20h88v147h-88z"/><path d="M564 40h115v83H564z"/></g>
-                <g fill="#e1dfd6"><path d="M231 36h145v108H231zM44 187h138v132H44zM231 188h148v132H231zM427 183h111v138H427zM583 180h144v139H583zM51 365h144v111H51zM245 365h134v114H245zM430 365h75v114H430z"/></g>
-                <g fill="none" stroke="#f8f6ee" stroke-width="21"><path d="M209-40v590M402-40v590M558-40v590M-40 163h840M-40 341h840"/><path d="M-40 505 750-40" stroke-width="27"/></g>
-                <g fill="none" stroke="#dedccf" stroke-width="1"><path d="M199-40v590M220-40v590M391-40v590M413-40v590M547-40v590M569-40v590M-40 152h840M-40 174h840M-40 330h840M-40 352h840"/></g>
-                <g fill="none" stroke="#e7e4d9" stroke-width="7"><path d="M94-30v560M300-30v560M470-30v560M662-30v560M-40 91h840M-40 256h840M-40 421h840"/></g>
-                <g font-family="Arial,sans-serif" fill="#a9aa9c" font-size="10" letter-spacing="3"><text x="66" y="134">NORTH QUARTER</text><text x="470" y="405">THE COMMON</text></g>
-                <g class="illustration-location"><circle cx="341" cy="272" r="57" fill="#fbf7ee" opacity=".6"/><circle cx="341" cy="272" r="25" fill="#f8f3e9"/><circle cx="341" cy="272" r="9" fill="#e75d3f"/><circle cx="341" cy="272" r="4" fill="#fff8ed"/></g>
-              </svg>
-              <div class="map-welcome"><span class="map-welcome-icon"><svg class="icon" aria-hidden="true"><use href="#i-location"/></svg></span><h3 id="mapHint">Your neighborhood starts here</h3><p>Find the spots worth finding.</p><button id="demoBtn" class="demo-button" type="button">Explore the demo <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
-            </div>
-          </div>
-          <div class="map-bottomline"><span id="mapLegend"><span class="legend-dot" aria-hidden="true"></span> A local discovery is one tap away</span><span class="map-coordinates" aria-hidden="true">N  ↑</span></div>
-          <a id="directionsLink" class="directions-link" aria-disabled="true" tabindex="-1"><span class="directions-icon"><svg class="icon" aria-hidden="true"><use href="#i-walk"/></svg></span><span><strong>Take the scenic route</strong><small>Select a store for walking directions</small></span><svg class="icon directions-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        </section>
-      </div>
+  <dialog id="helpDialog" class="sheet-dialog guide-dialog" aria-labelledby="helpTitle"><div class="sheet-topline"><span class="eyebrow">A QUICK FIELD GUIDE</span><button id="closeHelpBtn" class="close-button" type="button" aria-label="Close guide"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div><h2 id="helpTitle">Follow your local.</h2><p class="dialog-intro">A little direction for your next neighborhood discovery.</p><figure class="guide-moodboard"><img src="./images/theka-evening.webp" alt="AI illustration of a neighborhood Indian theka at dusk" width="1280" height="853" loading="lazy"><figcaption>THEKA MOODBOARD <span>· AI illustration</span></figcaption></figure><ol class="guide-steps"><li><span>01</span><div><h3>Give the bottle a destination</h3><p>Find nearby stores using your location, then choose a store from the list. The bottle points toward its geographic bearing.</p></div></li><li><span>02</span><div><h3>Let your phone find its bearings</h3><p>Enable sensors and allow orientation access. Hold the phone flat for compass mode. Keep away from magnets and metal; phone compass readings can drift.</p></div></li><li><span>03</span><div><h3>Look through a different lens</h3><p>Camera view uses your rear camera, GPS and phone orientation for an approximate direction. It does not detect streets, floors or obstacles. Use walking directions for a real route.</p></div></li></ol><div class="guide-note"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p>Your location is used to search nearby places. The camera stays on your device. Live search needs an internet connection. Enjoy responsibly and follow local age laws.</p></div><p class="policy-links"><a href="./privacy.html">Privacy</a><span>·</span><a href="./terms.html">Terms</a><span>·</span><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a></p></dialog>
 
-      <section class="results-section" aria-labelledby="resultsHeading">
-        <div class="results-header"><div><p class="eyebrow">THE LOCAL LINEUP</p><div class="results-title"><h2 id="resultsHeading">Close to you</h2><span id="storeCount" class="count-badge">0</span></div></div><div class="results-controls"><label class="radius-control" for="radiusSelect">Within <select id="radiusSelect"><option value="1000">1 km</option><option value="3000" selected>3 km</option><option value="5000">5 km</option><option value="10000">10 km</option></select></label><button id="refreshBtn" class="refresh-button" type="button" disabled><svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg><span>Search again</span></button></div></div>
-        <div id="resultsList" class="results-list"><div class="empty-state"><span class="empty-icon"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg></span><div><h3>Let's find your starting point.</h3><p>Share your location to see nearby stores, ordered by distance.</p></div><span class="empty-decoration" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></span></div></div><p class="google-attribution" translate="no" hidden>Google Maps</p><div id="providerAttributions" class="provider-attributions"></div>
-      </section>
-    </main>
-
-    <footer class="site-footer"><button id="updateBtn" class="update-button" type="button" hidden>Update app <svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg></button><span><svg class="footer-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1v22M1 12h22M4 4l16 16M4 20 20 4"/></svg> Made for a little local discovery.</span><p>Your location isn't saved. Enjoy responsibly and follow local age laws.<br><a href="./privacy.html">Privacy</a><span class="footer-link-separator" aria-hidden="true"> · </span><a href="./terms.html">Terms</a></p></footer>
-  </div>
-
-  <dialog id="helpDialog" class="help-dialog" aria-labelledby="helpTitle"><div class="dialog-topline"><span class="eyebrow">A QUICK FIELD GUIDE</span><button id="closeHelpBtn" class="close-button" type="button" aria-label="Close help">×</button></div><h2 id="helpTitle">Follow your compass.</h2><ol class="help-steps"><li><span>01</span><div><h3>Find your neighborhood</h3><p>Tap “Use my location” and allow location access. Nearby liquor stores appear in order of direct distance.</p></div></li><li><span>02</span><div><h3>Pick your destination</h3><p>Choose a store to see its distance and bearing. Walking directions open in Google Maps and follow actual streets.</p></div></li><li><span>03</span><div><h3>Point yourself there</h3><p>Enable the compass and hold your phone flat. Allow motion or orientation access if asked. Away from metal and magnets, the arrow turns as you turn. Without supported sensors, it shows a north-up bearing.</p></div></li></ol><p class="help-privacy">Your location is sent to Google to find nearby places. Bottle Compass doesn't save it. The compass points directly toward a store; it isn't a walking route.</p></dialog>
-  <dialog id="installDialog" class="help-dialog install-dialog" aria-labelledby="installTitle">
-    <div class="dialog-topline"><span class="eyebrow">YOUR POCKET COMPASS</span><button id="closeInstallBtn" class="close-button" type="button" aria-label="Close installation guide">×</button></div>
-    <span class="install-dialog-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 18h4m-2-12v8m-3-3 3 3 3-3"/></svg></span>
-    <h2 id="installTitle">A local, in your pocket.</h2>
-    <p class="install-intro">Keep Bottle Compass on your home screen. No app store needed.</p>
-    <p id="installFeedback" class="install-feedback" role="status" aria-live="polite" hidden></p>
-    <div class="install-options"><section><span class="install-platform">ANDROID · CHROME</span><h3>Add it to your apps</h3><p>Open the browser menu <strong>⋮</strong>, then choose <strong>Install app</strong> or <strong>Add to Home screen</strong>. Confirm <strong>Install</strong>.</p></section><section><span class="install-platform">IPHONE · SAFARI</span><h3>Make a little space</h3><p>Tap <strong>Share</strong>, then <strong>Add to Home Screen</strong>. If shown, keep <strong>Open as Web App</strong> on, then tap <strong>Add</strong>.</p></section></div>
-    <p class="help-privacy">On a computer, look for the install icon in your address bar or browser menu. Installation options depend on your browser. Nearby store search and maps need an internet connection.</p>
-  </dialog>
+  <dialog id="installDialog" class="sheet-dialog install-dialog" aria-labelledby="installTitle"><div class="sheet-topline"><span class="eyebrow">YOUR POCKET COMPASS</span><button id="closeInstallBtn" class="close-button" type="button" aria-label="Close installation guide"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div><div class="install-emblem" aria-hidden="true"><svg class="icon"><use href="#i-download"/></svg></div><h2 id="installTitle">A local, in your pocket.</h2><p class="dialog-intro">Keep Bottle Compass on your home screen. No app store needed.</p><p id="installFeedback" class="install-feedback" role="status" aria-live="polite" hidden></p><div class="install-options"><section><span class="eyebrow">ANDROID · CHROME</span><h3>Add it to your apps</h3><p>Open the browser menu, then choose <strong>Install app</strong> or <strong>Add to Home screen</strong>. Confirm <strong>Install</strong>.</p></section><section><span class="eyebrow">IPHONE · SAFARI</span><h3>Make a little space</h3><p>Tap <strong>Share</strong>, then <strong>Add to Home Screen</strong>. If shown, keep <strong>Open as Web App</strong> on, then tap <strong>Add</strong>.</p></section></div><p class="dialog-footnote">On a computer, look for the install icon in your address bar or browser menu. Installation options depend on your browser.</p></dialog>
   <script type="module" src="app.mjs"></script>
 </body>
 </html>
