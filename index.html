@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#0d1b17">
+    <meta name="theme-color" content="#030304">
     <!-- ============ SEO / META ============ -->
     <title>Kalash Nandal | Chief Operating Officer (COO) at IDS</title>
     <meta name="description" content="Kalash Nandal is Chief Operating Officer (COO) at iMark Digital Solutions (IDS) and Director of Strategic Operations at Sales by Summit, leading growth, operations and delivery.">
@@ -18,7 +18,7 @@
     <meta name="twitter:title" content="Kalash Nandal — COO at iMark Digital Solutions">
     <meta name="twitter:description" content="Chief Operating Officer (COO) at IDS | Director of Strategic Operations at Sales by Summit.">
     <meta name="twitter:image" content="https://kalashnandal.co.in/erasebg-1.webp">
-    <link rel="icon" type="image/webp" href="/favicon.webp">
+    <link rel="icon" type="image/png" href="https://kalashnandal.co.in/favicon.webp">
     <!-- LCP: preload hero portrait -->
     <link rel="preload" as="image" href="/erasebg-1.webp" fetchpriority="high">
     <!-- Fonts: non-blocking swap pattern, trimmed weights -->
@@ -27,7 +27,693 @@
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" media="print" onload="this.media='all'">
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap"></noscript>
-    <link rel="stylesheet" href="/assets/site.css?v=4">
+    <!-- GSAP remains for the existing outro and gentle in-page motion; the new entry uses no GSAP. -->
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollToPlugin.min.js"></script>
+    <script>
+    (function(){
+        var root = document.documentElement;
+        var compact = matchMedia('(max-width:900px),(pointer:coarse)').matches;
+        if (compact) root.classList.add('fx-lite');
+        if (compact || location.hash || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        try {
+            if (sessionStorage.getItem('kn-intro-seen')) return;
+            sessionStorage.setItem('kn-intro-seen', '1');
+        } catch (error) { /* The greeting also works with storage disabled. */ }
+        root.classList.add('entry-js', 'entry-reveal');
+    })();
+    </script>
+    <style>
+        /* ================= TOKENS / RESET ================= */
+        :root{
+            --gold:#D4AF37;--gold2:#F2D57E;--cyan:#6FE3FF;
+            --void:#030304;--ink:#0a0b10;
+            --line:rgba(255,255,255,.08);
+            --txt:#ededf2;--mut:#9a9ea9;--li:#0077b5;
+            --mono:ui-monospace,'SF Mono','Cascadia Mono',Consolas,monospace;
+            --serif:'Playfair Display',Georgia,'Times New Roman',serif;
+            --sans:'Montserrat',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;
+        }
+        *{margin:0;padding:0;box-sizing:border-box}
+        html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+        body{font-family:var(--sans);background:var(--void);color:var(--txt);overflow-x:hidden;-webkit-tap-highlight-color:transparent;line-height:1.6}
+        img{max-width:100%;display:block}
+        a{color:inherit;text-decoration:none}
+        button{font:inherit;background:none;border:0;color:inherit;cursor:pointer}
+        ::selection{background:var(--gold);color:#000}
+        ::-webkit-scrollbar{width:5px}
+        ::-webkit-scrollbar-track{background:#000}
+        ::-webkit-scrollbar-thumb{background:var(--gold);border-radius:10px}
+        [hidden]{display:none!important}
+        .ic{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+        .s14{width:14px;height:14px}.s16{width:16px;height:16px}.s18{width:18px;height:18px}.s24{width:24px;height:24px}.s32{width:32px;height:32px}
+        /* ================= FIXED CHROME ================= */
+        .bgfx{position:fixed;inset:0;z-index:0;pointer-events:none;
+            background:
+                radial-gradient(60% 45% at 72% 10%,rgba(212,175,55,.08),transparent 62%),
+                radial-gradient(46% 38% at 12% 82%,rgba(111,227,255,.05),transparent 60%),
+                radial-gradient(130% 110% at 50% 50%,transparent 38%,rgba(0,0,0,.62) 100%),
+                var(--void);}
+        #gl{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:0;transition:opacity 1.4s ease}
+        #gl.on{opacity:1}
+        .grain{position:fixed;inset:0;z-index:5;pointer-events:none;opacity:.045;
+            background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E")}
+        .hud{position:fixed;inset:13px;z-index:6;pointer-events:none;border:1px solid rgba(255,255,255,.05)}
+        .hud b{position:absolute;width:16px;height:16px;border:1px solid rgba(212,175,55,.55)}
+        .hud b:nth-child(1){top:-1px;left:-1px;border-right:0;border-bottom:0}
+        .hud b:nth-child(2){top:-1px;right:-1px;border-left:0;border-bottom:0}
+        .hud b:nth-child(3){bottom:-1px;left:-1px;border-right:0;border-top:0}
+        .hud b:nth-child(4){bottom:-1px;right:-1px;border-left:0;border-top:0}
+        #progress{position:fixed;top:0;left:0;height:2px;width:100%;transform:scaleX(0);transform-origin:left center;
+            background:linear-gradient(90deg,var(--gold),var(--gold2));z-index:220}
+        /* ================= LAYOUT SCAFFOLD ================= */
+        section,.foot-shell{position:relative;z-index:1}
+        .wrap{max-width:80rem;margin:0 auto;padding:0 1.5rem}
+        .sec{padding:4.5rem 0;scroll-margin-top:6.5rem}
+        .cv{content-visibility:auto;contain-intrinsic-size:auto 900px}
+        .bt{border-top:1px solid var(--line)}
+        .ctr{text-align:center}
+        .tc-m{text-align:center}
+        .eyebrow{font-size:.6rem;font-weight:800;letter-spacing:.42em;text-transform:uppercase;color:var(--gold)}
+        .h-sec{font-family:var(--serif);font-style:italic;font-weight:700;font-size:clamp(1.7rem,3.4vw,2.6rem);color:#fff;line-height:1.15}
+        .sec-head{display:flex;align-items:flex-end;gap:1.25rem;margin-bottom:3rem}
+        .sec-head.ctr{justify-content:center;text-align:center}
+        .idx{font-size:.62rem;font-weight:800;letter-spacing:.28em;color:rgba(255,255,255,.3);border:1px solid var(--line);padding:.45rem .6rem;flex:none;background:rgba(9,10,15,.5)}
+        .mut{color:var(--mut)}
+        @media(min-width:768px){
+            .sec{padding:7rem 0}
+            .tc-m{text-align:left}
+        }
+        /* ================= CARDS / BUTTONS ================= */
+        .card{position:relative;background:rgba(9,10,15,.55);border:1px solid var(--line);border-radius:5px;
+            backdrop-filter:blur(12px) saturate(135%);-webkit-backdrop-filter:blur(12px) saturate(135%);
+            transition:transform .45s cubic-bezier(.16,1,.3,1),border-color .45s,box-shadow .45s}
+        .card::before,.card::after{content:"";position:absolute;width:13px;height:13px;border:1px solid rgba(212,175,55,.45);opacity:.75;transition:.3s;pointer-events:none}
+        .card::before{top:-1px;left:-1px;border-right:0;border-bottom:0}
+        .card::after{bottom:-1px;right:-1px;border-left:0;border-top:0}
+        .card:hover{border-color:rgba(212,175,55,.55);transform:translateY(-4px);
+            box-shadow:0 18px 40px -18px rgba(212,175,55,.22),0 0 50px -22px rgba(111,227,255,.3)}
+        .card:hover::before,.card:hover::after{opacity:1;width:20px;height:20px}
+        .btn{display:inline-flex;align-items:center;gap:.6rem;padding:1rem 2rem;background:var(--gold);color:#000;
+            font-size:.62rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase;border-radius:3px;transition:.3s;
+            box-shadow:0 8px 30px -10px rgba(212,175,55,.35)}
+        .btn:hover{background:#fff;transform:translateY(-2px)}
+        .link-ic{display:inline-flex;align-items:center;gap:.5rem;font-size:.6rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;transition:color .3s;justify-content:center}
+        .link-ic:hover{color:var(--gold)}
+        .link-gold{color:var(--gold)}
+        .link-gold:hover{color:#fff}
+        /* ================= HEADER / NAV ================= */
+        #hdr{position:fixed;top:.9rem;left:50%;transform:translateX(-50%);width:min(95%,80rem);z-index:190;
+            background:rgba(5,6,10,.6);backdrop-filter:blur(14px) saturate(150%);-webkit-backdrop-filter:blur(14px) saturate(150%);
+            border:1px solid var(--line);border-radius:5px;transition:transform .45s cubic-bezier(.16,1,.3,1)}
+        #hdr.hide{transform:translate(-50%,-160%)}
+        #hdr nav{display:flex;justify-content:space-between;align-items:center;padding:.8rem 1.25rem}
+        .logo{font-weight:800;letter-spacing:-.03em;font-size:1.15rem;color:#fff}
+        .logo span{color:var(--gold)}
+        .nav-d{display:none;gap:1.5rem;align-items:center;font-size:.56rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase}
+        .nav-d a{position:relative;padding:.2rem 0;transition:color .3s}
+        .nav-d a::after{content:"";position:absolute;left:0;bottom:-3px;height:1px;width:0;background:var(--gold);transition:width .3s}
+        .nav-d a:hover{color:var(--gold)}
+        .nav-d a:hover::after{width:100%}
+        .mbtn{padding:.4rem;color:#fff}
+        @media(min-width:900px){.nav-d{display:flex}.mbtn{display:none}}
+        #mmenu{position:fixed;inset:0;z-index:230;background:rgba(3,3,4,.97);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1.9rem;
+            transform:translateX(100%);transition:transform .5s cubic-bezier(.16,1,.3,1)}
+        #mmenu.open{transform:none}
+        #mmenu a{font-size:1.05rem;font-weight:800;letter-spacing:.3em;text-transform:uppercase}
+        #mmenu a:hover{color:var(--gold)}
+        #mclose2{position:absolute;top:1.4rem;right:1.4rem;padding:.5rem;color:#fff}
+        /* ================= HERO ================= */
+        .hero{min-height:100svh;display:flex;align-items:center;padding-top:7.5rem;padding-bottom:3rem}
+        .hero-grid{display:grid;gap:3rem;align-items:center}
+        @media(min-width:900px){.hero-grid{grid-template-columns:1.05fr .95fr}}
+        .kicker{display:flex;align-items:center;gap:.8rem;margin-bottom:1.6rem}
+        .kicker i{display:block;height:1px;width:2.6rem;background:var(--gold)}
+        h1{font-family:var(--serif);font-weight:700;color:#fff;font-size:clamp(2.55rem,7vw,6rem);line-height:1;letter-spacing:-.01em}
+        .lead{color:#c9c9d2;font-size:.95rem;max-width:28rem;margin:1.6rem 0 2.2rem;font-weight:500;line-height:1.8}
+        .status{display:inline-flex;align-items:center;gap:.8rem;padding:.55rem 1rem;margin-bottom:2.4rem;
+            font-size:.55rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+        .status em{font-style:normal;color:#fff}
+        .dot{position:relative;display:block;width:7px;height:7px;border-radius:50%;background:#22c55e;flex:none}
+        .dot::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1px solid rgba(34,197,94,.6);animation:ping 1.8s ease-out infinite}
+        @keyframes ping{0%{transform:scale(.5);opacity:1}100%{transform:scale(1.5);opacity:0}}
+        .cta-row{display:flex;flex-wrap:wrap;gap:1.6rem;align-items:center}
+        /* ================= MARQUEES ================= */
+        .mq{overflow:hidden;position:relative}
+        .mq-track{display:flex;width:max-content;animation:mar var(--d,46s) linear infinite;align-items:center}
+        .mq:hover .mq-track{animation-play-state:paused}
+        @keyframes mar{to{transform:translateX(-50%)}}
+        .strip{width:100vw;position:relative;left:50%;transform:translateX(-50%);padding:2.4rem 0;
+            border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(0,0,0,.35)}
+        .strip span{font-size:clamp(.85rem,2vw,1.15rem);font-weight:800;letter-spacing:.4em;text-transform:uppercase;white-space:nowrap;color:rgba(255,255,255,.28);padding:0 3rem}
+        /* ================= GRIDS ================= */
+        .g2{display:grid;gap:2rem}
+        .g4{display:grid;gap:1.4rem}
+        @media(min-width:700px){.g4{grid-template-columns:1fr 1fr}}
+        @media(min-width:900px){.g2{grid-template-columns:1fr 1fr}}
+        @media(min-width:1100px){.g4{grid-template-columns:repeat(4,1fr)}}
+        /* ================= MANDATES ================= */
+        .mand{padding:1.8rem 1.5rem;display:flex;flex-direction:column;text-align:center}
+        .mand.feat{border-color:rgba(212,175,55,.4);background:rgba(212,175,55,.04)}
+        .mand .lg{height:2.5rem;display:flex;align-items:center;justify-content:center;margin-bottom:1rem}
+        .mand .lg img{max-height:2rem;width:auto;filter:brightness(0) invert(1)}
+        .pill{font-size:.5rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:.25rem .6rem;border-radius:2px;width:max-content;margin:0 auto .8rem}
+        .pill.au{background:var(--gold);color:#000}
+        .pill.past{border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.6)}
+        .mand h4{font-size:1.05rem;color:#fff;margin-bottom:.2rem}
+        .mand .role{font-size:.55rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-style:italic;margin-bottom:1rem}
+        .mand .d{font-size:.72rem;line-height:1.75;color:#c2c2cc;flex:1;margin-bottom:1.4rem}
+        /* ================= SKILLS / VALUES ================= */
+        .skills{display:grid;gap:1.2rem;margin-bottom:3.5rem}
+        @media(min-width:700px){.skills{grid-template-columns:1fr 1fr}}
+        @media(min-width:1100px){.skills{grid-template-columns:repeat(4,1fr)}}
+        .skill{padding:1.2rem 1.3rem}
+        .skill .t{display:flex;justify-content:space-between;font-size:.58rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;margin-bottom:.9rem;color:#fff}
+        .skill .t b{color:var(--gold)}
+        .bar{height:2px;background:rgba(255,255,255,.12);overflow:hidden}
+        .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--cyan));transition:width 1.4s ease-in-out}
+        .val{padding:2rem}
+        .icbox{width:3rem;height:3rem;border:1px solid rgba(212,175,55,.25);background:rgba(212,175,55,.08);display:flex;align-items:center;justify-content:center;color:var(--gold);margin:0 auto 1.4rem;border-radius:4px}
+        .val h4{font-size:1.15rem;color:#fff;margin-bottom:.8rem}
+        .val p{font-size:.78rem;color:var(--mut);line-height:1.8}
+        @media(min-width:768px){.val .icbox{margin-left:0}}
+        /* ================= TRAJECTORY ================= */
+        .tl-wrap{padding:1.6rem;max-width:56rem;margin:0 auto}
+        @media(min-width:768px){.tl-wrap{padding:2.6rem}}
+        .hitem{position:relative;padding-left:1.9rem;padding-bottom:2.1rem;border-left:1px solid rgba(255,255,255,.08);opacity:.32;cursor:pointer;text-align:left;
+            transition:opacity .5s,border-color .5s,transform .5s cubic-bezier(.23,1,.32,1)}
+        @media(min-width:768px){.hitem{padding-left:2.8rem}}
+        .hitem:last-child{padding-bottom:0}
+        .hitem.cur{opacity:.75;border-left-color:rgba(212,175,55,.3)}
+        .hitem:hover,.hitem.on{opacity:1!important;border-left-color:var(--gold)!important}
+        .hitem.on{transform:translateX(8px)}
+        .node{position:absolute;left:-5px;top:.35rem;width:9px;height:9px;background:#222;transform:rotate(45deg);transition:all .4s cubic-bezier(.23,1,.32,1)}
+        .hitem:hover .node,.hitem.on .node,.hitem.cur .node{background:var(--gold);box-shadow:0 0 14px var(--gold)}
+        .hitem.on .node{transform:rotate(45deg) scale(1.7);box-shadow:0 0 26px var(--gold)}
+        .meta{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:.4rem;font-size:.55rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+        .meta .d8{color:var(--gold)}
+        .meta .dim8{color:rgba(255,255,255,.3)}
+        .meta .loc{color:rgba(255,255,255,.4);font-size:.5rem}
+        .hitem h4{font-size:1rem;color:#fff;text-transform:uppercase;line-height:1.3}
+        .hitem h4.past-t{color:rgba(255,255,255,.6)}
+        .hitem .org{color:var(--gold);font-size:.58rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;margin-top:.3rem}
+        .hitem .d{font-size:.72rem;color:var(--mut);margin-top:.5rem;line-height:1.75}
+        .duo{display:grid;gap:.9rem;margin-top:1.1rem}
+        @media(min-width:640px){.duo{grid-template-columns:1fr 1fr}}
+        .duo>div{background:rgba(255,255,255,.04);border:1px solid rgba(212,175,55,.28);padding:1rem;border-radius:4px}
+        .duo h5{color:var(--gold);font-size:.56rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;margin-bottom:.5rem}
+        .duo p{font-size:.7rem;color:#e6e6ee;line-height:1.75}
+        /* ================= ACCOLADES ================= */
+        .aw{overflow:hidden}
+        .aw .im{aspect-ratio:16/9;overflow:hidden;position:relative}
+        .aw .im img{width:100%;height:100%;object-fit:cover;filter:grayscale(1);transition:filter .7s,transform .7s}
+        .aw:hover .im img{filter:none;transform:scale(1.06)}
+        .aw .im::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.75),transparent 55%)}
+        .aw .bd{padding:1.9rem}
+        .aw .hd{display:flex;align-items:center;gap:1rem;margin-bottom:1rem}
+        .aw h4{font-size:1.35rem;font-weight:800;color:#fff;text-transform:uppercase;letter-spacing:-.01em;line-height:1.05}
+        .aw .yr{color:var(--gold);font-size:.55rem;font-weight:800;letter-spacing:.3em;text-transform:uppercase;margin-top:.4rem}
+        .aw .bd>p{font-size:.8rem;color:var(--mut);line-height:1.8}
+        /* ================= TESTIMONIALS / MODAL ================= */
+        .tcard{width:250px;height:150px;flex:none;margin:0 9px;display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:pointer;padding:.8rem}
+        @media(min-width:768px){.tcard{width:330px;height:190px;margin:0 14px}}
+        .tcard img{max-width:92%;max-height:92%;object-fit:contain;filter:grayscale(1);transition:filter .3s}
+        .tcard:hover img{filter:none}
+        #modal{position:fixed;inset:0;z-index:300;display:none;align-items:center;justify-content:center;padding:1rem;
+            background:rgba(0,0,0,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);opacity:0;transition:opacity .3s}
+        #modal.vis{opacity:1}
+        #modal .box{max-width:64rem;width:100%;max-height:90vh;display:flex;align-items:center;justify-content:center;
+            background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:6px;padding:.5rem}
+        #modal .box img{max-width:100%;max-height:86vh;object-fit:contain;width:auto;height:auto}
+        #mclose{position:absolute;top:1.2rem;right:1.2rem;color:#fff;padding:.5rem;z-index:2}
+        #mclose:hover{color:var(--gold)}
+        /* ================= CREATIVE / FACADES ================= */
+        .smm-head{display:flex;flex-direction:column;gap:1.6rem;align-items:flex-start;justify-content:space-between;margin-bottom:2.6rem}
+        @media(min-width:900px){.smm-head{flex-direction:row;align-items:flex-end}}
+        .seg{display:flex;border:1px solid var(--line);border-radius:4px;padding:3px;background:rgba(9,10,15,.55);width:100%}
+        @media(min-width:640px){.seg{width:auto}}
+        .seg button{flex:1;padding:.75rem 1.4rem;font-size:.55rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;border-radius:3px;color:rgba(255,255,255,.65);transition:.3s;white-space:nowrap}
+        .seg button.on{background:var(--gold);color:#000}
+        .feed{display:none}
+        .feed.on{display:block;animation:fadeUp .5s ease forwards}
+        @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+        .fh{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.1rem;padding:0 .2rem;text-align:left}
+        .fh h4{font-size:1.2rem;font-weight:800;text-transform:uppercase;font-style:italic;color:#fff}
+        .fh p{color:var(--gold);font-size:.55rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;margin-top:.25rem}
+        .slot{min-height:340px}
+        .slot.ifr{height:600px;overflow:hidden;background:#fff;border-radius:0 0 5px 5px}
+        .slot iframe{width:100%;height:100%;border:0;display:block}
+        @media(max-width:768px){.slot.ifr{height:500px}}
+        /* ================= INSIGHTS SHELL ================= */
+        .shell{max-width:64rem;margin:0 auto;overflow:hidden}
+        .tb{display:flex;align-items:center;gap:.5rem;padding:.9rem 1.3rem;border-bottom:1px solid var(--line);background:rgba(255,255,255,.03)}
+        .tb i{width:9px;height:9px;border-radius:50%;display:block}
+        .tb span{margin-left:.8rem;font-size:.5rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.4);font-style:italic;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+        .net-eb{color:var(--li)}
+        .net-sub{color:var(--mut);font-size:.68rem;max-width:42rem;margin:0 auto 3rem;text-transform:uppercase;letter-spacing:.14em;font-weight:600;line-height:2;opacity:.85}
+        .li-cta{display:inline-flex;align-items:center;gap:1rem;margin-top:3rem;padding:1.2rem 2.4rem;background:var(--li);color:#fff;border-radius:99px;
+            font-size:.62rem;font-weight:800;letter-spacing:.28em;text-transform:uppercase;transition:.3s;box-shadow:0 16px 40px -16px rgba(0,119,181,.65)}
+        .li-cta:hover{background:#fff;color:var(--li)}
+        /* ================= DISCIPLINE ================= */
+        .disc{display:grid;gap:3rem;align-items:center}
+        @media(min-width:1000px){.disc{grid-template-columns:1fr 1fr}}
+        .dgrid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+        .dgrid .c1{padding-top:3rem}
+        .dimg{aspect-ratio:3/4;overflow:hidden}
+        .dimg img{width:100%;height:100%;object-fit:cover;filter:grayscale(1);transition:filter 1s}
+        .dimg:hover img{filter:none}
+        .stat{background:var(--gold);color:#000;text-align:center;padding:1.5rem;border-radius:5px;margin-bottom:1rem}
+        .stat b{font-size:2.4rem;font-weight:800;display:block;line-height:1}
+        .stat b small{font-size:1.1rem}
+        .stat span{font-size:.5rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;opacity:.8}
+        .mantra{aspect-ratio:3/4;display:flex;align-items:center;justify-content:center;padding:1.4rem;text-align:center}
+        .mantra p{font-size:.58rem;font-weight:800;letter-spacing:.24em;text-transform:uppercase;line-height:2.4;color:#fff}
+        .disc .h-sec{font-style:italic;margin:1rem 0 1.4rem}
+        .disc .lead{margin:0 0 1.6rem}
+        .dstats{display:flex;gap:2.6rem;border-top:1px solid var(--line);padding-top:1.5rem;justify-content:center}
+        @media(min-width:768px){.dstats{justify-content:flex-start}}
+        .dstats b{display:block;font-size:1.2rem;color:#fff;text-transform:uppercase}
+        .dstats span{font-size:.5rem;color:var(--mut);font-weight:800;letter-spacing:.2em;text-transform:uppercase}
+        /* ================= ACADEMICS ================= */
+        .acad{display:grid;gap:3rem;align-items:start}
+        @media(min-width:1000px){.acad{grid-template-columns:1fr 1fr}}
+        .edu{padding:2rem;display:grid;gap:2rem;margin-top:1.4rem}
+        .edu .row{position:relative;padding-left:1.8rem;border-left:1px solid var(--gold);text-align:left}
+        .edu .row.pastr{border-left-color:rgba(255,255,255,.12)}
+        .edu .row i{position:absolute;left:-4px;top:.4rem;width:7px;height:7px;background:var(--gold);transform:rotate(45deg);box-shadow:0 0 10px var(--gold)}
+        .edu .row.pastr i{background:#4a4a55;box-shadow:none}
+        .edu b{font-size:1.15rem;color:#fff;display:block}
+        .edu .row.pastr b{color:rgba(255,255,255,.6)}
+        .edu .u{color:var(--gold);font-size:.55rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;margin:.3rem 0}
+        .edu .u.dimu{color:var(--mut)}
+        .edu small{color:var(--mut);font-size:.66rem;text-transform:uppercase;letter-spacing:.04em}
+        .langs{padding:2rem;display:grid;gap:1.4rem;margin-top:1.4rem}
+        .lrow{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(255,255,255,.1);padding-bottom:.7rem}
+        .lrow b{font-family:var(--serif);font-style:italic;font-size:1.2rem;color:#fff;font-weight:700}
+        .lrow span{color:var(--gold);font-size:.5rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase}
+        .lrow span.bx{border:1px solid rgba(212,175,55,.25);padding:.3rem .8rem;border-radius:99px}
+        /* ================= FOOTER ================= */
+        .foot-shell{border-top:2px solid var(--gold);box-shadow:0 -15px 60px rgba(212,175,55,.14);
+            background:linear-gradient(180deg,rgba(212,175,55,.05),transparent 30%),rgba(2,2,4,.88)}
+        .holo-txt{background:linear-gradient(100deg,var(--gold) 10%,var(--gold2) 38%,var(--cyan) 72%,var(--gold) 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
+        .foot-hero{padding:6.5rem 1.5rem 4.5rem;text-align:center}
+        .foot-hero h2{font-family:var(--serif);font-weight:700;font-size:clamp(2.6rem,7.5vw,6.2rem);line-height:1;color:#fff}
+        .qwrap{padding:2.6rem 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(255,255,255,.02)}
+        .qcard{display:flex;align-items:center;gap:1.2rem;min-width:300px;padding:1.6rem 2rem;margin:0 .9rem;border-radius:5px}
+        @media(min-width:768px){.qcard{min-width:430px}}
+        .qcard p{font-size:.58rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.7);line-height:1.9}
+        .qcard p span{color:var(--gold);margin-left:.4rem}
+        .qcard svg{color:var(--gold)}
+        footer{padding:5.5rem 0 3rem}
+        .fgrid{display:grid;gap:3.5rem;margin-bottom:4.5rem}
+        @media(min-width:900px){.fgrid{grid-template-columns:2fr 1fr 1fr}}
+        .fbrand img{height:3.6rem;width:auto;margin:0 auto 2rem;filter:brightness(1.25)}
+        .fbrand p{font-size:.72rem;color:var(--mut);font-style:italic;line-height:2.3;max-width:24rem;border-left:2px solid rgba(212,175,55,.4);padding:.4rem 0 .4rem 1.6rem;margin:0 auto;text-align:left}
+        @media(min-width:900px){.fbrand img{margin-left:0}.fbrand p{margin-left:0}}
+        .fh5{color:var(--gold);font-size:.56rem;font-weight:800;letter-spacing:.4em;text-transform:uppercase;margin-bottom:2rem}
+        .fnav{display:grid;gap:1.1rem;font-size:.56rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--mut)}
+        .fnav a:hover{color:var(--gold)}
+        .li-btn{display:flex;align-items:center;justify-content:center;gap:1rem;background:var(--li);color:#fff;padding:1.15rem 1.6rem;border-radius:5px;
+            font-size:.58rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;transition:.3s;box-shadow:0 12px 34px -14px rgba(0,119,181,.6)}
+        .li-btn:hover{background:#fff;color:var(--li)}
+        .fnote{color:#5b5b66;font-size:.54rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;line-height:2;margin-top:1.6rem}
+        .fbar{border-top:1px solid var(--line);padding-top:2.2rem;display:flex;flex-direction:column;gap:1.4rem;align-items:center;justify-content:space-between}
+        @media(min-width:768px){.fbar{flex-direction:row}}
+        .fbar>p{font-size:.55rem;font-weight:800;letter-spacing:.5em;text-transform:uppercase;color:#fff}
+        .fbar a{font-size:.55rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:#5b5b66}
+        .fbar a:hover{color:var(--gold)}
+        /* ================= FLOATING ACTIONS ================= */
+        .gbtn{position:fixed;bottom:1.6rem;right:1.4rem;z-index:100;display:flex;align-items:center;gap:.7rem;background:#fff;color:#000;
+            padding:.8rem 1.4rem;border-radius:99px;font-size:.55rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;
+            box-shadow:0 10px 30px rgba(0,0,0,.5);transition:background .3s,box-shadow .3s;animation:bob 2.6s ease-in-out infinite}
+        @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+        .gbtn:hover{background:var(--gold);box-shadow:0 15px 40px rgba(212,175,55,.3)}
+        #toTop{position:fixed;bottom:6.4rem;right:1.4rem;z-index:100;width:2.9rem;height:2.9rem;border:1px solid rgba(212,175,55,.5);
+            background:rgba(5,6,10,.75);color:var(--gold);display:flex;align-items:center;justify-content:center;border-radius:4px;
+            opacity:0;visibility:hidden;transform:scale(.6);transition:.4s}
+        #toTop.vis{opacity:1;visibility:visible;transform:none}
+        #toTop:hover{background:var(--gold);color:#000}
+        /* ================= REVEALS / MOBILE / A11Y ================= */
+        .rv{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s cubic-bezier(.16,1,.3,1)}
+        .rv.in{opacity:1;transform:none}
+        a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+        @media(max-width:768px){
+            .hud{display:none}
+            .card,#hdr,#modal{backdrop-filter:none;-webkit-backdrop-filter:none}
+            .card{background:rgba(10,11,16,.85)}
+            #hdr{background:rgba(5,6,10,.92)}
+        }
+        @media(prefers-reduced-motion:reduce){
+            html{scroll-behavior:auto}
+            *,*::before,*::after{animation:none!important;transition:none!important}
+            .rv{opacity:1;transform:none}
+        }
+        /* ================= V3: READABILITY + CYBER LAYER ================= */
+        section,.foot-shell{z-index:2}
+        .scrim{position:fixed;inset:0;z-index:1;pointer-events:none;
+            background:radial-gradient(115% 85% at 32% 42%,rgba(3,3,5,.7),rgba(3,3,5,.3) 52%,rgba(3,3,5,.08) 78%,transparent)}
+        .streams{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+        .streams i{position:absolute;top:-34%;width:1px;height:34%;opacity:.26;
+            background:linear-gradient(180deg,transparent,rgba(212,175,55,.55),transparent);
+            animation:fall var(--t,7.5s) linear var(--dl,0s) infinite}
+        @keyframes fall{to{transform:translateY(480vh)}}
+        .card{background-color:rgba(7,8,12,.84);border-color:rgba(255,255,255,.07);border-top:1px solid rgba(212,175,55,.26);
+            background-image:linear-gradient(105deg,transparent 42%,rgba(212,175,55,.06) 50%,transparent 58%);
+            background-size:260% 100%;background-position:150% 0;background-repeat:no-repeat;
+            transition:transform .45s cubic-bezier(.16,1,.3,1),border-color .45s,box-shadow .45s,background-position .8s ease}
+        .card:hover{border-top-color:var(--gold);background-position:-60% 0}
+        .mand .d,.val p,.hitem .d,.aw .bd>p,.net-sub{color:#b7bbc6}
+        .lead{color:#d6d7de}
+        .qcard p{color:rgba(255,255,255,.78)}
+        .strip span{color:rgba(255,255,255,.34)}
+        /* ---- Typography: filled + outline mix ---- */
+        h1{font-family:var(--sans);font-weight:800;text-transform:uppercase;letter-spacing:-.03em;line-height:.92;font-size:clamp(3rem,8.5vw,6.8rem)}
+        .serif-ac{font-family:var(--serif);font-style:italic;font-weight:700;text-transform:none;letter-spacing:0;color:var(--gold)}
+        h1 .serif-ac{font-size:.9em}
+        .ol{color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.3);transition:color .35s}
+        .ol:hover,.h-big:hover .ol,h1:hover .ol,.foot-hero h2:hover .ol{-webkit-text-stroke:1px var(--gold);color:rgba(212,175,55,.08)}
+        .h-big{font-family:var(--sans);font-style:normal;font-weight:800;text-transform:uppercase;letter-spacing:-.02em;line-height:.98;color:#fff;font-size:clamp(1.9rem,4vw,3.1rem)}
+        .h-big .serif-ac{font-size:.92em}
+        .foot-hero h2{font-family:var(--sans);font-weight:800;text-transform:uppercase;letter-spacing:-.03em;line-height:.95}
+        .badge{display:inline-flex;align-items:center;gap:.7rem;border:1px solid rgba(212,175,55,.3);border-radius:99px;padding:.45rem 1rem;background:rgba(212,175,55,.05);margin-bottom:1.7rem}
+        .btn-cyber{position:relative;display:inline-flex;align-items:center;justify-content:center;padding:1rem 2.1rem;color:#fff;
+            font-size:.62rem;font-weight:800;letter-spacing:.28em;text-transform:uppercase;border:1px solid rgba(255,255,255,.22);
+            overflow:hidden;transition:color .3s,border-color .3s;isolation:isolate}
+        .btn-cyber::before{content:"";position:absolute;inset:0;background:var(--gold);transform:scaleX(0);transform-origin:right;
+            transition:transform .4s cubic-bezier(.16,1,.3,1);z-index:-1}
+        .btn-cyber:hover{color:#000;border-color:var(--gold)}
+        .btn-cyber:hover::before{transform:scaleX(1);transform-origin:left}
+        /* ---- Glitch (hover-only, gold/cyan) ---- */
+        .gl-t{position:relative;display:inline-block}
+        .gl-t::before,.gl-t::after{content:attr(data-text);position:absolute;inset:0;opacity:0;pointer-events:none}
+        .gl-t:hover::before{opacity:.8;left:2px;text-shadow:-1px 0 var(--cyan);animation:glx 2.4s infinite linear alternate-reverse}
+        .gl-t:hover::after{opacity:.8;left:-2px;text-shadow:1px 0 var(--gold);animation:glx 1.9s infinite linear alternate-reverse}
+        @keyframes glx{0%{clip-path:inset(8% 0 62% 0)}25%{clip-path:inset(48% 0 22% 0)}50%{clip-path:inset(12% 0 70% 0)}75%{clip-path:inset(64% 0 8% 0)}100%{clip-path:inset(30% 0 44% 0)}}
+        /* ---- Hero boot sequence (transform-only: LCP-safe) ---- */
+        .boot>*{animation:bootUp .7s cubic-bezier(.16,1,.3,1) backwards}
+        .boot>*:nth-child(1){animation-delay:.05s}
+        .boot>*:nth-child(2){animation-delay:.16s}
+        .boot>*:nth-child(3){animation-delay:.28s}
+        .boot>*:nth-child(4){animation-delay:.4s}
+        .boot>*:nth-child(5){animation-delay:.5s}
+        @keyframes bootUp{from{transform:translateY(26px)}}
+        /* ---- Telemetry HUD ---- */
+        .telemetry{position:fixed;left:1.2rem;bottom:1.2rem;z-index:100;display:flex;gap:1.1rem;
+            font-family:var(--mono);font-size:.55rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.42);
+            background:rgba(4,5,8,.6);border:1px solid var(--line);padding:.5rem .85rem;border-radius:3px;
+            backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+        .telemetry b{color:var(--gold);font-weight:600}
+        @media(max-width:900px){.telemetry{display:none}}
+        .tb span{font-family:var(--mono);font-style:normal}
+        /* ---- Custom cursor: removed in V4. The native cursor is kept so
+               links, buttons and the testimonial modal read as clickable. ---- */
+        /* ---- Widget skeleton shimmer ---- */
+        .skel{min-height:340px;height:100%;border-radius:4px;
+            background:linear-gradient(90deg,#0b0c11 25%,#14151c 50%,#0b0c11 75%);
+            background-size:200% 100%;animation:shim 1.4s infinite}
+        @keyframes shim{0%{background-position:200% 0}100%{background-position:-200% 0}}
+
+        /* ================= SHARED DEPTH RIG FOR THE EXISTING OUTRO =================
+           The old three-scene entry was removed. These .pro-* layer primitives
+           remain because #outro uses them for its fog, light, traveler and dust. */
+        :root{--pro-black:#050505;--pro-g1:#141414;--pro-g2:#3A3A3A;
+              --pro-white:#F5F5F5;--pro-ease:cubic-bezier(.16,1,.3,1)}
+        html.gsap-on{scroll-behavior:auto}
+        body{overflow-x:clip}
+        @supports not (overflow:clip){body{overflow-x:hidden}}
+        .pro-plate{position:absolute;inset:0;overflow:hidden;isolation:isolate}
+        .pl{position:absolute;inset:0;transform:translate3d(0,0,0)}
+        .pw{position:absolute;inset:0}
+        .pl,.pw{pointer-events:none}
+        /* Layer 1 — BACKGROUND. Furthest plane, so it barely moves. */
+        .pro-bg{position:absolute;inset:-9%;background-size:cover;background-position:center;
+            will-change:transform}
+        .pl-bg{will-change:transform}
+        .pw-bg{will-change:transform,filter}          /* rack focus lives here */
+
+        /* Layer 2 — AERIAL PERSPECTIVE.
+           The strongest painterly depth cue there is: distance loses contrast
+           and takes on the colour of the air. A warm wash pinned to each
+           scene's own horizon line lifts the far blacks toward the sky while
+           the near ground keeps its full contrast, which is exactly what a
+           single flat plate can never do.
+
+           Every gradient plane below is inset:0 rather than oversized, because
+           these gradients are positioned in PERCENTAGES of their own box: grow
+           the box and --lx/--hzy silently stop pointing at the light and the
+           horizon. They are only ever nudged a few px by the camera, and
+           .pro-grade + .pro-vig black out the outer edge, so nothing shows. */
+        .pro-aerial{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;
+            background:
+                radial-gradient(66% 30% at var(--lx,50%) var(--hzy,30%),
+                    var(--haze,rgba(214,150,70,.38)), transparent 74%),
+                linear-gradient(180deg, transparent 0%,
+                    var(--haze2,rgba(198,150,92,.20)) var(--hzy,30%),
+                    transparent calc(var(--hzy,30%) + 26%))}
+
+        /* Layer 3 — VOLUMETRIC LIGHT. Beams fanned out of the scene's real
+           light source, plus the bloom around it. Both are screen-blended and
+           both sit on their own depth plane, so they slide against the plate
+           when the camera moves — light with a position in space. */
+        .pro-rays{position:absolute;inset:0;pointer-events:none;
+            mix-blend-mode:screen;opacity:.55}
+        .pro-rays i{position:absolute;left:var(--lx,50%);top:var(--ly,20%);
+            width:var(--rw,26px);height:180vh;transform-origin:50% 0;
+            transform:translateX(-50%) rotate(var(--ra,0deg));
+            background:linear-gradient(180deg,
+                rgba(255,228,168,.60),rgba(255,206,126,.20) 34%,rgba(255,190,100,.06) 62%,transparent 84%);
+            filter:blur(8px)}
+        /* JS lays out five beams; two are dropped here. Each one is a blurred
+           180vh column, so beams four and five cost a full extra layer apiece
+           for fan detail that the bloom underneath already implies. */
+        .pro-rays i:nth-child(n+4){display:none}
+        .pro-glow{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;
+            background:radial-gradient(circle at var(--lx,50%) var(--ly,20%),
+                rgba(255,222,158,.60),rgba(255,186,96,.20) 16%,transparent 42%)}
+
+        /* Layer 4 — FOG BANKS.
+           One puff asset, painted twice per plane at different scales and
+           anchors and mirrored on the near plane, so three planes never read as
+           three copies of the same cloud. Far fog is tight and sharp, near fog
+           is enormous and heavily defocused: that blur difference alone is a
+           depth-of-field cue the eye reads instantly. */
+        .pro-fogw{position:absolute;inset:0}
+        .pro-fog{position:absolute;inset:-30% -40%;background-repeat:no-repeat,no-repeat;
+            will-change:transform,opacity}
+        /* TWO banks, not three: one behind the subject and one in front of it.
+           That is the whole job — the sandwich is what puts the subject inside
+           the volume, and a third bank between them added ~4 megapixels of
+           per-frame blur for a difference nobody could point at.
+
+           Both boxes are also kept as small as the drift allows. A blur costs
+           O(area), and these were oversized to ~3x the viewport for a drift
+           that never needed more than ~20% of it. Overhang is now sized to the
+           actual amplitude in the ambient loop (amp = 4 + f*10 xPercent) plus
+           the scale-up, and not a percent more. */
+        /* Only ONE blur survives in the whole scene, and it is the one doing
+           real work: the near bank in front of the subject. Defocus on the
+           thing closest to the lens is the depth-of-field cue the eye actually
+           reads. The far bank sits BEHIND the subject, where sharpness is what
+           a real lens focused on the subject would give you anyway — so its
+           blur was costing ~2.4 megapixels a frame to be slightly wrong. */
+        .fog-far  .pro-fog{inset:-16% -20%;background-size:82% auto,124% auto;
+            background-position:14% 64%,86% 44%;opacity:.20;filter:none}
+        .fog-near .pro-fog{inset:-20% -24%;background-size:172% auto,210% auto;
+            background-position:24% 86%,92% 64%;opacity:.13;filter:blur(14px)}
+        .fog-far,.fog-near{mix-blend-mode:screen}
+
+        /* Layer 5 — CONTACT SHADOW. Grounds the subject to the plate it stands
+           on. Sits behind the subject, so it reads as the subject's own shadow
+           rather than a smudge over it. Off by default; scenes that need it
+           set --cbo. */
+        .pro-contact{position:absolute;left:0;right:0;bottom:var(--cby,0%);height:22%;
+            pointer-events:none;opacity:var(--cbo,0);
+            background:radial-gradient(46% 100% at var(--cbx,50%) 100%,rgba(0,0,0,.62),transparent 68%)}
+
+        /* Layer 6 — SUBJECT.
+           These plates ship with a real alpha channel (70-90% of every file is
+           fully transparent), so they are composited normally: an opaque cutout
+           standing IN FRONT of the plate. The V4 build screen-blended them
+           behind a radial matte-dissolve mask, which is the correct treatment
+           for a grey-matted cutout and the wrong one for this art — screen maps
+           black to transparent, so it erased the dark traveler entirely and
+           turned the gold monolith into a ghost. Removing it is what restores
+           the near plane. */
+        .pro-fgw{position:absolute;inset:0}
+        /* --fgs/--fgp frame the subject per scene. Dropped in 1:1 over the
+           plate the subject is roughly the height of the frame, which reads as
+           "standing at the lens" and buries the type. Sized down and pushed
+           right of centre, the same cutout reads as a figure a long way into a
+           very large landscape — and scale contrast against a distant horizon
+           IS depth. It also clears the left third for the copy. */
+        .pro-fg{position:absolute;inset:-9%;background-repeat:no-repeat;
+            background-size:var(--fgs,cover);background-position:var(--fgp,center);
+            will-change:transform,opacity}
+        /* Rim light: a soft warm bloom pinned to the subject, keyed to each
+           scene's light direction. Separates the silhouette from the plate the
+           way a practical backlight would. */
+        .pro-rim{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;
+            opacity:var(--rimo,.5);
+            background:radial-gradient(30% 26% at var(--rimx,50%) var(--rimy,52%),
+                rgba(255,214,150,.34),transparent 70%)}
+
+        /* Layer 7 — DUST MOTES. Built by JS into three depth bands. Each band
+           gets ONE blur on its wrapper rather than a filter per mote, so a
+           60-particle volume costs three composited surfaces, not sixty. */
+        .pro-motes{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen}
+        .pro-motes i{position:absolute;border-radius:50%;opacity:0;
+            background:radial-gradient(circle,rgba(255,240,205,.95),rgba(255,206,128,.34) 44%,transparent 70%);
+            animation:moteFly var(--t,26s) linear var(--dl,0s) infinite}
+        .mb-far{filter:none;opacity:.62}
+        /* Band blur is a full-viewport surface per band. The mid band's 1.6px
+           was below the threshold anyone could see, so it pays nothing for its
+           layer; only the near band keeps a defocus, and a smaller one. */
+        /* Band blur is a full-viewport surface. Bokeh on the near band reads as
+           depth — but so does a bigger, dimmer, slower particle, and that costs
+           nothing. The engine sizes them up to compensate. */
+        .mb-mid{filter:none;opacity:.78}
+        .mb-near{filter:none;opacity:.5}
+        @keyframes moteFly{
+            0%  {transform:translate3d(0,0,0) scale(1);opacity:0}
+            12% {opacity:var(--o,.7)}
+            88% {opacity:var(--o,.7)}
+            100%{transform:translate3d(var(--dx,0px),var(--dy,-110vh),0) scale(var(--s2,1));opacity:0}
+        }
+
+        /* Layer 8 — colour grade + vignette (per scene, so each scene can carry
+           its own temperature) */
+        .pro-grade{position:absolute;inset:0;pointer-events:none;
+            background:
+                radial-gradient(120% 92% at 50% 46%,transparent 32%,rgba(5,5,5,.5) 76%,rgba(5,5,5,.94) 100%),
+                linear-gradient(180deg,rgba(5,5,5,.6),transparent 24%,transparent 58%,rgba(5,5,5,.9))}
+        .pro-tint{position:absolute;inset:0;pointer-events:none;mix-blend-mode:soft-light;
+            background:var(--tint,transparent);opacity:.34}
+        /* Stage-level vignette: sits above the dust so the motes are graded too,
+           and rides its own depth plane so it breathes with the camera. */
+        .pro-vig{position:absolute;inset:-4%;pointer-events:none;
+            background:radial-gradient(116% 88% at 50% 50%,transparent 42%,rgba(5,5,5,.62) 82%,rgba(5,5,5,.95) 100%)}
+        /* Fog asset: two staggered copies in each existing outro fog plane. */
+        .pro-fog{background-image:url("https://kalashnandal.co.in/Bonus%20Layer.webp"),
+                                  url("https://kalashnandal.co.in/Bonus%20Layer.webp")}
+        .outro-copy .ln{display:block;overflow:hidden;padding-bottom:.08em}
+        .outro-copy .w{display:inline-block;will-change:transform,opacity}
+        .mag{will-change:transform}
+        .btn-cyber:hover{box-shadow:0 0 0 1px rgba(212,175,55,.32),0 14px 46px -14px rgba(212,175,55,.6)}
+        .li-cta:hover,.li-btn:hover{box-shadow:0 16px 46px -14px rgba(212,175,55,.45)}
+        /* Same performance profile the original outro uses. */
+        html.fx-lite .fog-near,html.fx-lite .pro-rays,html.fx-lite .pro-tint{display:none}
+        html.fx-lite .fog-far .pro-fog{filter:none;opacity:.3}
+        html.fx-lite .mb-near{display:none}
+        html.fx-lite .mb-mid{filter:none}
+        html.fx-lite :is(.pl,.pw,.pro-fog,.outro-copy .w,.out-body,.out-sig,.out-rule){will-change:auto}
+        html.fx-lite :is(.pw-bg,.pro-fg){will-change:transform}
+        @media(max-width:900px),(pointer:coarse){
+            html:not(.fx-lite) .fog-near,html:not(.fx-lite) .pro-rays{display:none}
+        }
+        @media(max-width:768px){
+            .pro-grade{background:
+                radial-gradient(120% 92% at 50% 46%,transparent 32%,rgba(5,5,5,.5) 76%,rgba(5,5,5,.94) 100%),
+                linear-gradient(180deg,rgba(5,5,5,.72),rgba(5,5,5,.26) 22%,rgba(5,5,5,.62) 52%,rgba(5,5,5,.92))}
+        }
+        /* =====================================================================
+           V4: CINEMATIC OUTRO — the last frame, after the footer
+           Runs on the retained shared depth rig (.pl / .pw / leaf, the
+           .fog-* planes, .pro-aerial, .pro-rays, .pro-motes), so the closing
+           frame is a volume you can move the camera through exactly like the
+           three opening scenes — not a still with a sun pasted on it.
+           ===================================================================== */
+        .outro{position:relative;height:100vh;height:100svh;overflow:hidden;background:var(--pro-black);
+            --lx:70%;--ly:44%;--hzy:45%;
+            --haze:rgba(245,192,92,.42);--haze2:rgba(206,162,88,.20);
+            --tint:linear-gradient(180deg,#7d5c1e,#1b1d28);
+            --cbx:50%;--cby:2%;--cbo:.7;--rimx:50%;--rimy:74%;--rimo:.6}
+        .outro .pro-plate{isolation:isolate}
+        /* 1 — Final Background */
+        .out-bg{position:absolute;inset:-8%;background-position:center;background-size:cover;
+            background-repeat:no-repeat;will-change:transform;
+            background-image:url("https://kalashnandal.co.in/Final%20Background.webp")}
+        /* 2 — Animated Sun */
+        .out-sun{position:absolute;inset:-12%;background-position:center;background-size:cover;
+            background-repeat:no-repeat;opacity:.55;will-change:transform,opacity;
+            background-image:url("https://kalashnandal.co.in/Animated%20Sun%20Layer.webp")}
+        .pl-sun{mix-blend-mode:screen}
+        /* 4 — Golden Dust. Double height + a background tiled exactly twice, so a
+               linear yPercent 0 -> -50 loop is seamless with no gap and no
+               background-position animation. */
+        .out-dust{position:absolute;left:-10%;right:-10%;top:0;height:200%;
+            background-image:url("https://kalashnandal.co.in/Golden%20Dust%20Layer.webp");
+            background-size:100% 50%;background-repeat:repeat;background-position:center top;
+            opacity:.3;will-change:transform}
+        .out-dust.b{opacity:.16;filter:blur(3px)}
+        .pl-dust{mix-blend-mode:screen}
+        /* 5 — Lone Traveler. Composited normally against the plate, like every
+               other subject in this build: the file has a real alpha channel. */
+        .out-traveler{inset:auto 0 -1% 0;height:60%;background-size:auto 100%;background-position:center bottom;
+            background-image:url("https://kalashnandal.co.in/Foreground%203%20%E2%80%94%20Lone%20Traveler%20(Transparent%20PNG).webp")}
+        .outro .pro-rim{inset:auto 0 0 0;height:60%}
+        /* Text scrim — the sun sits behind centred copy, so the type needs a
+           floor to read against. Grading only; not a content layer. */
+        .out-scrim{position:absolute;inset:0;pointer-events:none;
+            background:radial-gradient(56% 44% at 50% 46%,rgba(5,5,5,.74),rgba(5,5,5,.34) 56%,transparent 80%)}
+        /* 6 — Centred type */
+        .outro-copy{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;
+            align-items:center;justify-content:center;text-align:center;
+            padding:0 1.5rem;pointer-events:none}
+        .out-h{font-family:var(--sans);font-weight:800;text-transform:uppercase;letter-spacing:-.03em;
+            line-height:.94;font-size:clamp(2.9rem,9vw,7rem);color:var(--pro-white)}
+        .out-h em{font-family:var(--serif);font-style:italic;font-weight:700;text-transform:none;
+            letter-spacing:-.01em;color:var(--gold);font-size:.94em}
+        .out-rule{display:block;width:min(15rem,42vw);height:1px;margin:2.4rem auto;transform:scaleX(1);
+            background:linear-gradient(90deg,transparent,var(--gold),transparent);will-change:transform}
+        .out-body{font-size:.6rem;font-weight:800;letter-spacing:.42em;text-transform:uppercase;
+            color:rgba(245,245,245,.55);line-height:2.6;text-indent:.42em;will-change:transform,opacity}
+        .out-sig{margin-top:2.6rem;font-family:var(--serif);font-style:italic;font-weight:700;
+            font-size:clamp(.95rem,2vw,1.25rem);color:var(--gold);letter-spacing:.02em;
+            will-change:transform,opacity}
+        @media(max-width:768px){
+            .out-h{font-size:clamp(2.4rem,13vw,3.6rem)}
+            .out-body{font-size:.55rem;letter-spacing:.3em;line-height:2.4}
+            .out-traveler{height:48%}
+            .outro .pro-rim{height:48%}
+            .out-rule{margin:1.9rem auto}
+        }
+        /* Reduced motion keeps the composition and drops the motion. The outro
+           engine bails out on its own, but the dust motes are driven by a CSS
+           @keyframes rather than by GSAP, so they have to be stopped here — the
+           JS opt-out never reaches them. */
+        @media(prefers-reduced-motion:reduce){
+            .pro-motes i{animation:none;opacity:var(--o,.7)}
+        }
+
+        /* ================= SHORT FIRST-VISIT GREETING ================= */
+        html.entry-js:not(.entry-reveal-active),html.entry-js:not(.entry-reveal-active) body{overflow:hidden}
+        #entry{display:none;position:fixed;inset:0;z-index:500;overflow:hidden;
+            isolation:isolate;background:var(--void);color:var(--txt);
+            transition:opacity .3s ease,transform .3s ease}
+        html.entry-js #entry{display:block}
+        html.entry-js:not(.entry-reveal-active) #hdr,
+        html.entry-js:not(.entry-reveal-active) .telemetry,
+        html.entry-js:not(.entry-reveal-active) .gbtn,
+        html.entry-js:not(.entry-reveal-active) #toTop,
+        html.entry-js:not(.entry-reveal-active) #progress{opacity:0!important;pointer-events:none!important}
+        html.entry-reveal #home .boot > *{animation:none!important;opacity:0;transform:translate3d(0,12px,0);
+            transition:opacity .35s ease,transform .45s cubic-bezier(.16,1,.3,1)}
+        html.entry-reveal.entry-reveal-active #home .boot > *{opacity:1;transform:none}
+        html.entry-reveal-complete #home .boot > *{animation:none!important}
+        .entry-greeting{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+        .entry-script{width:clamp(230px,27vw,350px);height:auto;overflow:visible;
+            fill:none;stroke:var(--gold);stroke-width:8.5;stroke-linecap:round;stroke-linejoin:round}
+        .entry-script > path{stroke-dasharray:100;stroke-dashoffset:100;animation:entryDraw .62s ease-out forwards}
+        .entry-terminal{opacity:0;pointer-events:none;animation:entryTipFade .35s ease-out .53s both}
+        .entry-line{transform-box:fill-box;transform-origin:left center;transform:scaleX(.65)}
+        .entry-terminal circle,.entry-terminal rect{stroke:none}
+        @keyframes entryDraw{to{stroke-dashoffset:0}}
+        @keyframes entryTipFade{0%,100%{opacity:0}35%{opacity:.8}}
+        #entry.is-open{opacity:0;transform:translate3d(0,-2vh,0);pointer-events:none}
+        @media(max-width:600px){.entry-script{width:min(72vw,300px)}}
+        @media(prefers-reduced-motion:reduce){#entry{display:none!important}}
+    </style>
     <!-- Person schema (updated with current COO role at IDS) -->
     <script type="application/ld+json">
     {
@@ -70,8 +756,8 @@
       }
     }
     </script>
-    <link rel="stylesheet" href="/assets/hero-lanyard/hero-lanyard.css?v=4">
-    <script type="module" src="/assets/hero-lanyard/hero-lanyard.js?v=4"></script>
+    <link rel="stylesheet" href="/assets/hero-lanyard/hero-lanyard.css?v=3">
+    <script type="module" src="/assets/hero-lanyard/hero-lanyard.js?v=3"></script>
 </head>
 <body>
     <!-- Inline SVG sprite (replaces Lucide runtime — zero JS, zero request) -->
@@ -91,20 +777,78 @@
         <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></symbol>
         <symbol id="i-quote" viewBox="0 0 24 24"><path d="M10 11H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v6a4 4 0 0 1-4 4"/><path d="M20 11h-4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v6a4 4 0 0 1-4 4"/></symbol>
     </svg>
+    <!-- Instant CSS backdrop (visible before WebGL loads, and its permanent floor) -->
     <div class="bgfx" aria-hidden="true"></div>
+    <!-- GPU particle engine mounts here — loaded post-idle, never on the critical path -->
+    <canvas id="gl" aria-hidden="true"></canvas>
+    <div class="scrim" aria-hidden="true"></div>
+    <div class="streams" aria-hidden="true"><i style="left:16%"></i><i style="left:55%;--t:9.5s;--dl:2.4s"></i><i style="left:84%;--t:6.5s;--dl:1.1s"></i></div>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="hud" aria-hidden="true"><b></b><b></b><b></b><b></b></div>
     <div id="progress" aria-hidden="true"></div>
-    <a class="skip-link" href="#home">Skip to content</a>
+    <div class="telemetry" aria-hidden="true"><span>SCR <b id="tm-scr">000%</b></span><span>IST <b id="tm-time">--:--:--</b></span><span>SEC <b id="tm-sec">HOME</b></span></div>
     <!-- Find me on Google -->
-    <a href="https://www.google.com/search?q=kalash+nandal&udm=50" target="_blank" rel="noopener" class="gbtn" aria-label="Find Kalash Nandal on Google">
+    <a href="https://www.google.com/search?q=kalash+nandal&udm=50" target="_blank" rel="noopener" class="gbtn">
         <svg viewBox="0 0 24 24" width="16" height="16" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
         <span>Find me on Google</span>
     </a>
     <button id="toTop" aria-label="Scroll to top"><svg class="ic s24"><use href="#i-up"/></svg></button>
 
+    <!-- iPhone-style, hand-drawn hello. Decorative and absent from the SEO heading hierarchy. -->
+    <div id="entry" aria-hidden="true">
+        <div class="entry-greeting">
+                <!-- Apple-style Hello path adapted from Michal Tynior's MIT-licensed AppleHello SwiftUI recreation.
+         MIT License
+         
+         Copyright (c) 2023 Michal Tynior
+         
+         Permission is hereby granted, free of charge, to any person obtaining a copy
+         of this software and associated documentation files (the "Software"), to deal
+         in the Software without restriction, including without limitation the rights
+         to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+         copies of the Software, and to permit persons to whom the Software is
+         furnished to do so, subject to the following conditions:
+         
+         The above copyright notice and this permission notice shall be included in all
+         copies or substantial portions of the Software.
+         
+         THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+         IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+         FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+         AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+         LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+         OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+         SOFTWARE.
+    -->
+            <svg class="entry-script" viewBox="175 80 650 210" role="presentation" aria-hidden="true">
+                <defs>
+                    <linearGradient id="entry-tip-ray" x1="0" y1="0" x2="1" y2="0">
+                        <stop offset="0" stop-color="#F2D57E" stop-opacity=".82"/>
+                        <stop offset=".32" stop-color="#D4AF37" stop-opacity=".35"/>
+                        <stop offset="1" stop-color="#D4AF37" stop-opacity="0"/>
+                    </linearGradient>
+                    <radialGradient id="entry-tip-halo">
+                        <stop offset="0" stop-color="#F2D57E" stop-opacity=".7"/>
+                        <stop offset=".45" stop-color="#D4AF37" stop-opacity=".22"/>
+                        <stop offset="1" stop-color="#D4AF37" stop-opacity="0"/>
+                    </radialGradient>
+                </defs>
+                <path pathLength="100" d="M189.42 259.66 C274.18 206.68 238.09 237.58 274.18 206.68 C301.96 182.89 316.51 150.9 305.36 137.12 C264.79 87.01 240.62 269.63 246.51 269.66 C252.4 269.68 252.06 216.5 281.92 204.44 C311.78 192.38 322.3 208.44 323.67 215.94 C325.89 228.04 316.87 247.22 318.39 254.2 C324.73 283.42 427.87 254.73 435.99 221.59 C444.71 185.97 368.3 187.67 383.4 244.59 C388.95 265.51 423.46 270.9 441.8 267.77 C508.13 256.46 553.63 198.68 552 154.3 C549.88 96.81 478.56 154.92 495.71 243.46 C502.32 277.57 558.41 266.48 574.99 257.4 C605.64 240.63 659.66 192.24 649.78 145.26 C639.47 96.25 561.81 177 597.45 250.43 C609.34 274.93 645.02 266.64 654.8 262.87 C678.02 253.92 685.5 221.44 704.74 207.27 C729.06 189.36 767.38 202.74 768.96 224.04 C772.46 270.97 721.59 271 702.63 260.42 C686.27 251.29 682.44 224.09 704.48 207.27 C719.54 195.77 743.63 195.48 775.3 208.4 C788.25 213.68 799.35 212.73 808.07 204.25"/>
+                <!-- The glint is anchored at the final Bézier endpoint and follows its tangent. -->
+                <g class="entry-terminal" transform="translate(808.07 204.25) rotate(-44)">
+                    <circle class="entry-flare" r="14" fill="url(#entry-tip-halo)"/>
+                    <circle r="2.2" fill="#F2D57E"/>
+                    <rect class="entry-line" x="0" y="-1" width="120" height="2" fill="url(#entry-tip-ray)"/>
+                </g>
+            </svg>
+        </div>
+    </div>
+
+
     <!-- Header -->
     <header id="hdr">
-        <nav aria-label="Main navigation">
-            <a class="logo" href="#home" aria-label="Kalash Nandal home">KALASH<span>NANDAL</span></a>
+        <nav>
+            <div class="logo">KALASH<span>NANDAL</span></div>
             <div class="nav-d">
                 <a href="#home">Home</a>
                 <a href="#mandates">Mandates</a>
@@ -115,11 +859,11 @@
                 <a href="#insights">Insights</a>
                 <a href="#discipline">Discipline</a>
             </div>
-            <button class="mbtn" id="mbtn" aria-label="Open menu" aria-controls="mmenu" aria-expanded="false" hidden><svg class="ic s24"><use href="#i-menu"/></svg></button>
+            <button class="mbtn" id="mbtn" aria-label="Toggle menu"><svg class="ic s24"><use href="#i-menu"/></svg></button>
         </nav>
     </header>
     <!-- Mobile menu -->
-    <div id="mmenu" role="dialog" aria-modal="true" aria-label="Site navigation" hidden inert>
+    <div id="mmenu">
         <button id="mclose2" aria-label="Close menu"><svg class="ic s32"><use href="#i-x"/></svg></button>
         <a href="#home">Home</a>
         <a href="#mandates">Mandates</a>
@@ -130,9 +874,8 @@
         <a href="#insights">Insights</a>
         <a href="#discipline">Discipline</a>
     </div>
-    <main>
     <!-- ============ HERO ============ -->
-    <section id="home" class="hero" tabindex="-1">
+    <section id="home" class="hero">
         <div class="wrap hero-grid">
             <div class="tc-m boot">
                 <div class="badge"><span class="dot"></span><span class="eyebrow">Chief Operating Officer &bull; IDS</span></div>
@@ -183,12 +926,12 @@
             <div class="g4 rv" style="margin-bottom:4rem">
                 <!-- 1. iMark Digital Solutions — CURRENT (featured) -->
                 <div class="card mand feat">
-                    <div class="lg"><img src="/IDS-logo-removebg-preview.png" alt="iMark Digital Solutions" width="120" height="32" loading="lazy" decoding="async"></div>
+                    <div class="lg"><img src="https://kalashnandal.co.in/IDS-logo-removebg-preview.png" alt="iMark Digital Solutions" width="120" height="32" loading="lazy" decoding="async"></div>
                     <span class="pill au">At IDS since Feb 2025</span>
                     <h4>iMark Digital Solutions</h4>
                     <p class="role">Chief Operating Officer (COO)</p>
                     <p class="d">Leading operational strategy and cross-functional execution across growth, marketing and delivery — strengthening workflows, quality and client outcomes at IDS.</p>
-                    <a href="onboarding.html" target="_blank" rel="noopener" class="link-ic link-accent">Portal <svg class="ic s14"><use href="#i-ext"/></svg></a>
+                    <a href="onboarding.html" target="_blank" class="link-ic link-gold">Portal <svg class="ic s14"><use href="#i-ext"/></svg></a>
                 </div>
                 <!-- 2. Sales by Summit — CURRENT -->
                 <div class="card mand">
@@ -197,7 +940,7 @@
                     <h4>Sales by Summit</h4>
                     <p class="role">Director of Strategic Operations</p>
                     <p class="d">End-to-end commercial strategy and fulfillment for an exclusive US enterprise portfolio — demand generation, SEO/PPC/SMM delivery and agency-wide QA standards.</p>
-                    <a href="https://salesbysummit.com/" target="_blank" rel="noopener" class="link-ic link-accent">Official Site <svg class="ic s14"><use href="#i-ext"/></svg></a>
+                    <a href="https://salesbysummit.com/" target="_blank" rel="noopener" class="link-ic link-gold">Official Site <svg class="ic s14"><use href="#i-ext"/></svg></a>
                 </div>
                 <!-- 3. iMark Infotech — CURRENT -->
                 <div class="card mand">
@@ -206,7 +949,7 @@
                     <h4>iMark Infotech</h4>
                     <p class="role">Project Manager</p>
                     <p class="d">SEO client leadership across international accounts — aligning campaign strategy with client goals and translating technical SEO into clear business outcomes.</p>
-                    <a href="https://www.imarkinfotech.com/" target="_blank" rel="noopener" class="link-ic link-accent">Official Site <svg class="ic s14"><use href="#i-ext"/></svg></a>
+                    <a href="https://www.imarkinfotech.com/" target="_blank" rel="noopener" class="link-ic link-gold">Official Site <svg class="ic s14"><use href="#i-ext"/></svg></a>
                 </div>
                 <!-- 4. Back To Farms — completed mandate -->
                 <div class="card mand">
@@ -215,7 +958,7 @@
                     <h4>Back To Farms</h4>
                     <p class="role">Marketing Director</p>
                     <p class="d">Led end-to-end strategy, operations and product vision for a D2C agri-tech joint venture — a farm-to-table experience connecting rural farmers with urban households.</p>
-                    <a href="https://backtofarms.com" target="_blank" rel="noopener" class="link-ic link-accent">Official Site <svg class="ic s14"><use href="#i-ext"/></svg></a>
+                    <a href="https://backtofarms.com" target="_blank" rel="noopener" class="link-ic link-gold">Official Site <svg class="ic s14"><use href="#i-ext"/></svg></a>
                 </div>
             </div>
         </div>
@@ -287,7 +1030,7 @@
             </div>
             <div class="card tl-wrap rv">
                 <!-- Current: iMark Digital Solutions — COO -->
-                <div class="hitem cur" data-role="ids-coo">
+                <div class="hitem cur on" data-role="ids-coo">
                     <div class="node"></div>
                     <div class="meta">
                         <span class="d8">With IDS since Feb 2025</span>
@@ -382,7 +1125,7 @@
             </div>
             <div class="g2 rv">
                 <div class="card aw">
-                    <div class="im"><img src="/Rising%20Star-2024.webp" alt="Rising Star Award 2024" width="1280" height="720" loading="lazy" decoding="async"></div>
+                    <div class="im"><img src="https://kalashnandal.co.in/Rising%20Star-2024.webp" alt="Rising Star Award 2024" width="1280" height="720" loading="lazy" decoding="async"></div>
                     <div class="bd tc-m">
                         <div class="hd">
                             <div class="icbox" style="margin:0"><svg class="ic s24"><use href="#i-star"/></svg></div>
@@ -395,7 +1138,7 @@
                     </div>
                 </div>
                 <div class="card aw">
-                    <div class="im"><img src="/Consistent%20Performer%20-%202025.webp" alt="Consistent Performer Award 2025" width="1600" height="1067" loading="lazy" decoding="async"></div>
+                    <div class="im"><img src="https://kalashnandal.co.in/Consistent%20Performer%20-%202025.webp" alt="Consistent Performer Award 2025" width="1600" height="1067" loading="lazy" decoding="async"></div>
                     <div class="bd tc-m">
                         <div class="hd">
                             <div class="icbox" style="margin:0"><svg class="ic s24"><use href="#i-award"/></svg></div>
@@ -426,13 +1169,18 @@
         </div>
         <div class="mq rv">
             <div class="mq-track" style="--d:50s">
-                <a class="card tcard" aria-haspopup="dialog" href="/Review1.png" data-modal="/Review1.png"><img src="/Review1.png" alt="Client testimonial 1" width="320" height="180" loading="lazy" decoding="async"></a>
-                <a class="card tcard" aria-haspopup="dialog" href="/Review2.png" data-modal="/Review2.png"><img src="/Review2.png" alt="Client testimonial 2" width="320" height="180" loading="lazy" decoding="async"></a>
-                <a class="card tcard" aria-haspopup="dialog" href="/Review3.png" data-modal="/Review3.png"><img src="/Review3.png" alt="Client testimonial 3" width="320" height="180" loading="lazy" decoding="async"></a>
-                <a class="card tcard" aria-haspopup="dialog" href="/Review4.png" data-modal="/Review4.png"><img src="/Review4.png" alt="Client testimonial 4" width="320" height="180" loading="lazy" decoding="async"></a>
+                <div class="card tcard" data-modal="https://kalashnandal.co.in/Review1.png"><img src="https://kalashnandal.co.in/Review1.png" alt="Client testimonial 1" width="320" height="180" loading="lazy" decoding="async"></div>
+                <div class="card tcard" data-modal="https://kalashnandal.co.in/Review2.png"><img src="https://kalashnandal.co.in/Review2.png" alt="Client testimonial 2" width="320" height="180" loading="lazy" decoding="async"></div>
+                <div class="card tcard" data-modal="https://kalashnandal.co.in/Review3.png"><img src="https://kalashnandal.co.in/Review3.png" alt="Client testimonial 3" width="320" height="180" loading="lazy" decoding="async"></div>
+                <div class="card tcard" data-modal="https://kalashnandal.co.in/Review4.png"><img src="https://kalashnandal.co.in/Review4.png" alt="Client testimonial 4" width="320" height="180" loading="lazy" decoding="async"></div>
             </div>
         </div>
     </section>
+    <!-- Modal -->
+    <div id="modal" role="dialog" aria-modal="true" aria-label="Testimonial full view">
+        <button id="mclose" aria-label="Close"><svg class="ic s32"><use href="#i-x"/></svg></button>
+        <div class="box"><img src="" alt="Full resolution testimonial"></div>
+    </div>
     <!-- ============ CREATIVE DIRECTION ============ -->
     <section id="creative" class="sec cv" style="overflow:hidden">
         <div class="wrap">
@@ -445,13 +1193,13 @@
                         <p class="mut" style="font-size:.78rem">End-to-end management of high-engagement digital profiles.</p>
                     </div>
                 </div>
-                <div class="seg" role="tablist" aria-label="Social media projects">
-                    <button id="btn-soul" class="on" role="tab" aria-selected="true" aria-controls="feed-soul">Soul (Lifestyle)</button>
-                    <button id="btn-btf" role="tab" aria-selected="false" aria-controls="feed-btf" tabindex="-1">Back To Farms (Business)</button>
+                <div class="seg">
+                    <button id="btn-soul" class="on">Soul (Lifestyle)</button>
+                    <button id="btn-btf">Back To Farms (Business)</button>
                 </div>
             </div>
             <div class="rv">
-                <div id="feed-soul" class="feed on" role="tabpanel" aria-labelledby="btn-soul">
+                <div id="feed-soul" class="feed on">
                     <div class="fh">
                         <div>
                             <h4>Meet Soul</h4>
@@ -460,15 +1208,10 @@
                         <a href="https://www.instagram.com/soul_thesiberianhusky/" target="_blank" rel="noopener" class="link-ic">Visit <svg class="ic s16"><use href="#i-ig"/></svg></a>
                     </div>
                     <div class="card" style="padding:.9rem">
-                        <div class="slot profile-card" id="slot-soul">
-                            <p class="eyebrow">Lifestyle &amp; community</p>
-                            <h4>Meet Soul, the Siberian Husky.</h4>
-                            <p>A look at the storytelling, creative direction and community behind Soul’s digital presence.</p>
-                            <a class="btn-cyber" href="https://www.instagram.com/soul_thesiberianhusky/" target="_blank" rel="noopener">Explore Soul on Instagram <svg class="ic s16"><use href="#i-ext"/></svg></a>
-                        </div>
+                        <div class="slot" id="slot-soul"><div class="skel"></div></div>
                     </div>
                 </div>
-                <div id="feed-btf" class="feed" role="tabpanel" aria-labelledby="btn-btf" hidden>
+                <div id="feed-btf" class="feed">
                     <div class="fh">
                         <div>
                             <h4>Back To Farms Official</h4>
@@ -477,12 +1220,7 @@
                         <a href="https://www.instagram.com/backtofarms/" target="_blank" rel="noopener" class="link-ic">Visit <svg class="ic s16"><use href="#i-ig"/></svg></a>
                     </div>
                     <div class="card" style="padding:.9rem">
-                        <div class="slot profile-card" id="slot-btf">
-                            <p class="eyebrow">Brand &amp; business</p>
-                            <h4>From the farm to the feed.</h4>
-                            <p>Brand storytelling and social media management for Back To Farms, connecting people with a more grounded way of living.</p>
-                            <a class="btn-cyber" href="https://www.instagram.com/backtofarms/" target="_blank" rel="noopener">Explore Back To Farms <svg class="ic s16"><use href="#i-ext"/></svg></a>
-                        </div>
+                        <div class="slot" id="slot-btf"><div class="skel"></div></div>
                     </div>
                 </div>
             </div>
@@ -493,20 +1231,15 @@
         <div class="wrap ctr rv">
             <p class="eyebrow net-eb" style="margin-bottom:.5rem">07 &bull; Professional Network</p>
             <h3 class="h-big" style="margin-bottom:1rem">Network <span class="ol">Insights</span></h3>
-            <p class="net-sub">Decoding global digital shifts and sharing operational frameworks. Follow my ongoing dialogue with the architects of the digital economy.</p>
+            <p class="net-sub">Decoding global digital shifts and sharing operational frameworks. This stream captures my ongoing dialogue with the architects of the digital economy.</p>
             <div class="card shell">
                 <div class="tb">
                     <i style="background:rgba(239,68,68,.5)"></i>
                     <i style="background:rgba(234,179,8,.5)"></i>
                     <i style="background:rgba(34,197,94,.5)"></i>
-                    <span>Kalash Nandal · Perspectives on LinkedIn</span>
+                    <span>Connection_Established // Linkedin.Stream // Kalash_Nandal</span>
                 </div>
-                <div class="slot profile-card" id="slot-li">
-                            <p class="eyebrow">Ideas &amp; perspectives</p>
-                            <h4>Operations. Growth. What comes next.</h4>
-                            <p>Read my latest thinking on building teams, solving delivery challenges and turning strategy into measurable progress.</p>
-                            <a class="btn-cyber" href="https://linkedin.com/in/kalash-nandal" target="_blank" rel="noopener">Read my LinkedIn posts <svg class="ic s16"><use href="#i-ext"/></svg></a>
-                        </div>
+                <div class="slot ifr" id="slot-li"><div class="skel"></div></div>
             </div>
             <a href="https://linkedin.com/in/kalash-nandal" target="_blank" rel="noopener" class="li-cta">
                 Connect Directly on LinkedIn <svg class="ic s16"><use href="#i-ext"/></svg>
@@ -518,7 +1251,7 @@
         <div class="wrap disc rv">
             <div class="dgrid">
                 <div class="c1">
-                    <div class="card dimg"><img src="/IMG_8352.jpeg" alt="Physical transformation" width="600" height="800" loading="lazy" decoding="async"></div>
+                    <div class="card dimg"><img src="https://kalashnandal.co.in/IMG_8352.jpeg" alt="Physical transformation" width="600" height="800" loading="lazy" decoding="async"></div>
                 </div>
                 <div>
                     <div class="stat">
@@ -569,7 +1302,6 @@
         </div>
     </section>
     <!-- ============ FOOTER ============ -->
-    </main>
     <div class="foot-shell cv" id="site-foot">
         <div class="foot-hero rv">
             <h2>Engineer<br><span class="ol gl-t" data-text="Excellence">Excellence</span> <span class="serif-ac">at scale.</span></h2>
@@ -598,7 +1330,7 @@
             <div class="wrap">
                 <div class="fgrid tc-m">
                     <div class="fbrand">
-                        <img src="/favicon.webp" alt="K N" width="64" height="64" loading="lazy" decoding="async"
+                        <img src="https://kalashnandal.co.in/favicon.webp" alt="K N" width="64" height="64" loading="lazy" decoding="async"
                              onerror="this.src='https://ui-avatars.com/api/?name=K+N&background=D4AF37&color=fff'">
                         <p>Chief Operating Officer at iMark Digital Solutions (IDS). Bridging ambitious growth objectives with disciplined operations, effective teams and consistent client delivery.</p>
                     </div>
@@ -627,20 +1359,916 @@
             </div>
         </footer>
     </div>
-    <section id="outro" class="outro" aria-label="Closing note">
-        <div class="outro-copy">
-            <p class="eyebrow">Built with purpose</p>
-            <h2>Thank <em>You.</em></h2>
-            <span class="out-rule" aria-hidden="true"></span>
-            <p>Crafted with precision.<br>Driven by possibility.</p>
-            <p class="out-sig">— Kalash Nandal</p>
+    <!-- ============ V4: CINEMATIC OUTRO (after the footer, last section) ============
+         The footer above is byte-for-byte unchanged. This is purely a closing
+         frame: no links, no buttons, no CTA, no icons, no form. -->
+    <section id="outro" class="outro" aria-label="Closing frame">
+        <div class="pro-plate" aria-hidden="true">
+            <div class="pl pl-bg" data-d=".95"><div class="pw pw-bg"><div class="out-bg"></div></div></div>          <!-- 1 background -->
+            <div class="pl" data-d=".88"><div class="pw"><div class="pro-aerial"></div></div></div>                  <!-- 2 aerial haze -->
+            <div class="pl pl-sun" data-d=".82"><div class="pw"><div class="out-sun"></div></div></div>              <!-- 3 sun -->
+            <div class="pl fog-far" data-d=".70"><div class="pw"><div class="pro-fogw"><div class="pro-fog"></div></div></div></div>
+            <div class="pl" data-d=".64"><div class="pw"><div class="pro-rays"><i></i><i></i><i></i><i></i><i></i></div></div></div>
+            <div class="pl" data-d=".58"><div class="pw"><div class="pro-glow"></div></div></div>
+            <div class="pl pl-dust" data-d=".50"><div class="pw"><div class="out-dust"></div></div></div>            <!-- 4 dust -->
+            <div class="pl" data-d=".46"><div class="pw"><div class="pro-contact"></div></div></div>
+            <div class="pl" data-d=".44"><div class="pw pw-fg"><div class="pro-fgw"><div class="pro-fg out-traveler"></div></div></div></div>  <!-- 5 traveler -->
+            <div class="pl" data-d=".42"><div class="pw"><div class="pro-rim"></div></div></div>
+            <div class="pl pl-dust" data-d=".18"><div class="pw"><div class="out-dust b"></div></div></div>
+            <div class="pl fog-near" data-d=".08"><div class="pw"><div class="pro-fogw"><div class="pro-fog"></div></div></div></div>
+            <div class="pl" data-d=".14" style="z-index:2"><div class="pro-motes mb-mid"></div></div>
+            <div class="pl" data-d=".05" style="z-index:2"><div class="pro-motes mb-near"></div></div>
+            <div class="pro-tint"></div>
+            <div class="pro-grade"></div>
+            <div class="out-scrim"></div>
+        </div>
+        <div class="outro-copy">                                        <!-- 6 text -->
+            <h2 class="out-h"><span class="ln"><span class="w">Thank</span> <em class="w">You</em></span></h2>
+            <span class="out-rule"></span>
+            <p class="out-body">Crafted with precision.<br>Animated with intention.</p>
+            <p class="out-sig">&mdash; Kalash Nandal</p>
         </div>
     </section>
-    <!-- Modal -->
-    <div id="modal" role="dialog" aria-modal="true" aria-label="Testimonial full view" hidden inert>
-        <button id="mclose" aria-label="Close"><svg class="ic s32"><use href="#i-x"/></svg></button>
-        <div class="box"><img alt="Full resolution testimonial"></div>
-    </div>
-    <script defer src="/assets/site.js?v=4"></script>
+    <!-- ============ /CINEMATIC OUTRO ============ -->
+    <script>
+    (function(){
+        'use strict';
+        function $(s){return document.querySelector(s);}
+        function $$(s){return Array.prototype.slice.call(document.querySelectorAll(s));}
+        var RM = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        /* ---- Duplicate marquee tracks once (halves the HTML payload) ---- */
+        $$('.mq-track').forEach(function(t){ t.innerHTML += t.innerHTML; });
+        /* ---- Local time (IST) ---- */
+        var timeEl = $('#local-time');
+        if(timeEl){
+            var tmEl = $('#tm-time');
+            var fmtTime = function(){
+                var ts = new Date().toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true,timeZone:'Asia/Kolkata'});
+                timeEl.textContent = ts;
+                if(tmEl) tmEl.textContent = ts.replace(/ (AM|PM)$/,'');
+            };
+            fmtTime(); setInterval(fmtTime,1000);
+        }
+        /* ---- Scroll: progress bar, smart header, to-top, morph progress (rAF-throttled) ---- */
+        var bar=$('#progress'), topBtn=$('#toTop'), hdr=$('#hdr');
+        var tmScr=$('#tm-scr'), tmSec=$('#tm-sec');
+        var secNames=['HOME','MANDATES','TRAJECTORY','PROOF','TERMINAL'];
+        var lastY=window.scrollY, queued=false;
+        var anchorSel=['#home','#mandates','#history','#testimonials','#site-foot'], anchors=[0,0,0,0,0];
+        window.__morph = 0;
+        function calcA(){
+            anchors = anchorSel.map(function(s){ var e=$(s); return e ? e.offsetTop : 0; });
+            calcH();
+        }
+        /* Recomputed when dynamic embeds and section heights settle. */
+        window.__calcAnchors = calcA;
+        function segProgress(y){
+            var yy = y + window.innerHeight*0.4, p=0, i;
+            for(i=0;i<4;i++){
+                if(yy >= anchors[i+1]) p = i+1;
+                else if(yy >= anchors[i]){ p = i + (yy-anchors[i])/Math.max(1,anchors[i+1]-anchors[i]); break; }
+                else break;
+            }
+            return Math.min(4, Math.max(0, p));
+        }
+        /* document.scrollHeight is a forced synchronous layout, and this handler
+           runs on every scroll frame. Cached alongside the anchor offsets and
+           refreshed from the same places, so the progress bar costs a division
+           instead of a reflow. */
+        var docH = 0;
+        function calcH(){ docH = document.documentElement.scrollHeight - window.innerHeight; }
+        function onScroll(){
+            var y=window.scrollY;
+            var h=docH;
+            var progress = h > 0 ? Math.max(0, Math.min(1, y/h)) : 0;
+            if(bar) bar.style.transform = 'scaleX(' + progress + ')';
+            if(topBtn) topBtn.classList.toggle('vis', y>300);
+            if(hdr){
+                if(y<100) hdr.classList.remove('hide');
+                else if(y>lastY) hdr.classList.add('hide');
+                else hdr.classList.remove('hide');
+            }
+            lastY=y;
+            var mp = segProgress(y);
+            window.__morph = mp;
+            if (window.__drawConstellation) window.__drawConstellation();
+            var percent = String(Math.round(progress * 100)).padStart(3, '0') + '%';
+            var section = secNames[Math.min(4,Math.floor(mp+0.0001))];
+            if (tmScr && tmScr.textContent !== percent) tmScr.textContent = percent;
+            if (tmSec && tmSec.textContent !== section) tmSec.textContent = section;
+            queued=false;
+        }
+        calcA();
+        window.addEventListener('scroll', function(){ if(!queued){ queued=true; requestAnimationFrame(onScroll); } }, {passive:true});
+        window.addEventListener('resize', calcA, {passive:true});
+        window.addEventListener('load', calcA);
+        onScroll();
+        if(topBtn) topBtn.addEventListener('click', function(){ window.scrollTo({top:0, behavior: RM?'auto':'smooth'}); });
+        /* ---- Reveal on view + skill bars ---- */
+        var io = new IntersectionObserver(function(es){
+            var revealed = false;
+            es.forEach(function(e){
+                if (!e.isIntersecting) return;
+                e.target.classList.add('in');
+                e.target.querySelectorAll('.bar i').forEach(function(b){ b.style.width = b.getAttribute('data-w'); });
+                io.unobserve(e.target);
+                revealed = true;
+            });
+            if (revealed) calcA();
+        }, {threshold:.1, rootMargin:'0px 0px -4%'});
+        $$('.rv').forEach(function(el){ io.observe(el); });
+        /* ---- Trajectory focus ---- */
+        var items = $$('.hitem');
+        function setActive(it){ items.forEach(function(e){ e.classList.remove('on'); }); it.classList.add('on'); }
+        items.forEach(function(it){
+            it.addEventListener('mouseenter', function(){ setActive(it); });
+            it.addEventListener('click', function(){ setActive(it); it.scrollIntoView({behavior: RM?'auto':'smooth', block:'center'}); });
+        });
+        /* ---- SMM toggle ---- */
+        function smm(t){
+            ['soul','btf'].forEach(function(k){
+                var on = (k===t);
+                var b=$('#btn-'+k), f=$('#feed-'+k);
+                if(b) b.classList.toggle('on', on);
+                if(f) f.classList.toggle('on', on);
+            });
+            if(t==='btf') loadEmbed('btf');
+        }
+        if($('#btn-soul')) $('#btn-soul').addEventListener('click', function(){ smm('soul'); });
+        if($('#btn-btf')) $('#btn-btf').addEventListener('click', function(){ smm('btf'); });
+        /* ---- Third-party facades: widgets load ONLY on demand ---- */
+        var loadedScripts={};
+        function ldScript(src){
+            return loadedScripts[src] || (loadedScripts[src] = new Promise(function(res){
+                var s=document.createElement('script'); s.src=src; s.async=true; s.onload=res;
+                document.head.appendChild(s);
+            }));
+        }
+        window.__ldScript = ldScript;
+        var embedsDone = {};
+        function loadEmbed(t){
+            if(embedsDone[t]) return; embedsDone[t]=1;
+            var slot=$('#slot-'+t); if(!slot) return;
+            if(t==='soul'){
+                slot.innerHTML='<div class="elfsight-app-36658727-660d-4f18-bcb7-fe91a5af5298" data-elfsight-app-lazy></div>';
+                ldScript('https://elfsightcdn.com/platform.js');
+            }else if(t==='btf'){
+                slot.innerHTML='<div class="commonninja_component pid-8db56e3c-a168-41ee-8f17-0c9c2b80e54f"></div>';
+                ldScript('https://cdn.commoninja.com/sdk/latest/commonninja.js');
+            }else if(t==='li'){
+                slot.innerHTML='<iframe src="https://widgets.sociablekit.com/linkedin-profile-posts/iframe/25638319" title="LinkedIn posts by Kalash Nandal" loading="lazy"></iframe>';
+            }
+            calcA();
+        }
+        var embedObserver = new IntersectionObserver(function(entries){
+            entries.forEach(function(entry){
+                if (!entry.isIntersecting) return;
+                embedObserver.unobserve(entry.target);
+                loadEmbed(entry.target.id.slice('slot-'.length));
+            });
+        }, {rootMargin:'240px'});
+        ['soul','li'].forEach(function(key){
+            var slot = $('#slot-' + key);
+            if (slot) embedObserver.observe(slot);
+        });
+        /* ---- Testimonial modal (event delegation) ---- */
+        var modal=$('#modal'), mimg=modal ? modal.querySelector('.box img') : null;
+        function closeModal(){
+            if(!modal) return;
+            modal.classList.remove('vis');
+            setTimeout(function(){ modal.style.display='none'; if(mimg) mimg.src=''; }, 280);
+            document.body.style.overflow='';
+        }
+        document.addEventListener('click', function(e){
+            var t = e.target.closest ? e.target.closest('[data-modal]') : null;
+            if(t && modal){
+                mimg.src = t.getAttribute('data-modal');
+                modal.style.display='flex';
+                requestAnimationFrame(function(){ modal.classList.add('vis'); });
+                document.body.style.overflow='hidden';
+                return;
+            }
+            if(e.target===modal || (e.target.closest && e.target.closest('#mclose'))) closeModal();
+        });
+        document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeModal(); });
+        /* ---- Mobile menu ---- */
+        var mm=$('#mmenu');
+        if($('#mbtn')) $('#mbtn').addEventListener('click', function(){ mm.classList.add('open'); document.body.style.overflow='hidden'; });
+        function closeMenu(){ mm.classList.remove('open'); document.body.style.overflow=''; }
+        if($('#mclose2')) $('#mclose2').addEventListener('click', closeMenu);
+        $$('#mmenu a').forEach(function(a){ a.addEventListener('click', closeMenu); });
+        /* ---- Custom cursor: removed in V4 (native cursor restored). ---- */
+        /* ---- Microsoft Clarity: injected AFTER the page is interactive ---- */
+        var clarityDone=false;
+        function loadClarity(){
+            if(clarityDone) return; clarityDone=true;
+            (function(c,l,a,r,i,t,y){
+                c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+                t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+                y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+            })(window, document, "clarity", "script", "uv3vr499de");
+        }
+        setTimeout(loadClarity, 3500);
+        ['pointerdown','keydown'].forEach(function(ev){ window.addEventListener(ev, loadClarity, {once:true, passive:true}); });
+        /* The decorative backdrop starts after the hero and shares its Three.js module. */
+        function scheduleConstellation(){
+            if (RM) return;
+            setTimeout(function(){
+                var start = function(){
+                    import('/assets/hero-lanyard/three.module.min.js').then(function(three){
+                        if (window.__initGL) window.__initGL(three);
+                    }).catch(function(){ /* The CSS backdrop covers unavailable WebGL. */ });
+                };
+                if (window.requestIdleCallback) requestIdleCallback(start, {timeout:1200});
+                else start();
+            }, 1400);
+        }
+        if (document.documentElement.classList.contains('entry-js')) {
+            window.addEventListener('entry:done', scheduleConstellation, {once:true});
+        } else {
+            scheduleConstellation();
+        }
+    })();
+    </script>
+    <script>
+    /* =====================================================================
+       V5 — DEPTH RIG
+       The one piece of shared machinery under both the prologue and the outro.
+
+       Every parallax plane in the page is a `.pl[data-d]` box. data-d is the
+       plane's depth: 0 sits against the lens, 1 sits at infinity. From that one
+       number the rig derives a parallax factor f = 1 - d and moves the plane by
+       f x amplitude. Nothing else in the build hand-tunes a parallax offset —
+       the scroll dolly in the prologue engine reads the SAME f off the SAME
+       attribute, which is why the pointer camera and the scroll camera agree
+       with each other instead of sliding apart.
+
+       Two input sources, whichever the device has:
+         · pointer  — where the cursor sits in the viewport (fine pointers)
+         · scroll   — scroll velocity, decayed (touch, where there is no cursor)
+       Both land in the same [-1,1] pair, so the rest of the rig is identical.
+
+       Writes go straight to style.transform on the .pl box in one rAF loop, not
+       through GSAP. That keeps the whole camera off GSAP's property ledger, so
+       the dolly (which owns .pw) and the ambient loops (which own the leaf) can
+       never collide with it. The loop parks itself when nothing is moving.
+       ===================================================================== */
+    window.__DEPTH = (function(){
+        'use strict';
+        var RM = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var FINE = window.matchMedia('(pointer:fine)').matches;
+        var groups = [];                 /* {planes:[{el,f}], live:bool} */
+        var tx = 0, ty = 0;              /* target, [-1,1]               */
+        var cx = 0, cy = 0;              /* current, eased               */
+        /* px travelled by a plane at f = 1, i.e. the full sweep of the nearest
+           possible plane. Scaled to the viewport so the effect keeps its
+           proportion on a laptop and on a 34" monitor, and capped so it never
+           becomes a lurch. */
+        var AMPX = Math.min(46, Math.max(22, window.innerWidth  * 0.030));
+        var AMPY = Math.min(28, Math.max(14, window.innerHeight * 0.026));
+        var running = false, bound = false;
+        var sv = 0, lastY = window.scrollY;   /* scroll velocity, for touch */
+
+        /* Follow rate. Low enough that the camera has visible mass — it arrives
+           a beat after the cursor rather than being glued to it, which is what
+           makes it read as a camera and not as a hover effect. */
+        function ease(){ return 0.10; }
+
+        window.addEventListener('resize', function(){
+            AMPX = Math.min(46, Math.max(22, window.innerWidth  * 0.030));
+            AMPY = Math.min(28, Math.max(14, window.innerHeight * 0.026));
+        }, {passive:true});
+
+        function frame(){
+            var dx = tx - cx, dy = ty - cy;
+            cx += dx * ease();
+            cy += dy * ease();
+            sv *= 0.92;
+            if(!FINE) ty = Math.max(-1, Math.min(1, sv));
+
+            var i, j, g, p, n = 0;
+            for(i = 0; i < groups.length; i++){
+                g = groups[i];
+                if(!g.live) continue;
+                for(j = 0; j < g.planes.length; j++){
+                    p = g.planes[j];
+                    p.el.style.transform =
+                        'translate3d(' + (cx * AMPX * p.f).toFixed(2) + 'px,' +
+                                         (cy * AMPY * p.f).toFixed(2) + 'px,0)';
+                    n++;
+                }
+            }
+            /* Park the loop once the camera has settled and there is no live
+               plane left to move — an idle prologue should cost nothing. */
+            if(n === 0 || (Math.abs(dx) < 0.0006 && Math.abs(dy) < 0.0006 && Math.abs(sv) < 0.0006)){
+                running = false;
+                return;
+            }
+            requestAnimationFrame(frame);
+        }
+        function wake(){
+            if(running || RM) return;
+            running = true;
+            requestAnimationFrame(frame);
+        }
+        /* The camera is a POINTER affordance and nothing else.
+           An earlier build drove it from scroll velocity on touch devices, so
+           that every scroll event woke a rAF loop writing transforms to ~37
+           planes — competing with ScrollTrigger's scrub for the main thread at
+           the exact moment smoothness matters most, to produce an effect
+           nobody on a phone can attribute to their own input anyway. Without a
+           cursor there is no camera. The scroll dolly still moves every plane
+           by its own depth, so the parallax is not lost. */
+        function bind(){
+            if(bound || !FINE) return; bound = true;
+            window.addEventListener('pointermove', function(e){
+                tx = (e.clientX / window.innerWidth)  * 2 - 1;
+                ty = (e.clientY / window.innerHeight) * 2 - 1;
+                wake();
+            }, {passive:true});
+            /* Pointer out of the window = recentre, so the frame never
+               stays parked at an extreme after the cursor leaves. */
+            window.addEventListener('pointerout', function(e){
+                if(e.relatedTarget) return;
+                tx = ty = 0; wake();
+            }, {passive:true});
+        }
+
+        return {
+            /* Register every .pl[data-d] under `root` as one switchable group.
+               Returns a handle so a section can stop being driven while it is
+               off screen. */
+            add: function(root){
+                var planes = [];
+                /* No cursor, no camera — skip the whole registration on touch
+                   so nothing is even walked, let alone written. */
+                if(!FINE || RM) return { live:function(){}, factor:function(){ return 0; } };
+                Array.prototype.forEach.call(root.querySelectorAll('.pl[data-d]'), function(el){
+                    var d = parseFloat(el.getAttribute('data-d'));
+                    if(isNaN(d)) return;
+                    /* Planes the performance profile switched off must not be
+                       written to every frame. */
+                    if(getComputedStyle(el).display === 'none') return;
+                    planes.push({ el: el, f: 1 - Math.max(0, Math.min(1, d)) });
+                });
+                var g = { planes: planes, live: true };
+                groups.push(g);
+                bind(); wake();
+                function scan(){
+                    g.planes = [];
+                    Array.prototype.forEach.call(root.querySelectorAll('.pl[data-d]'), function(el){
+                        var d = parseFloat(el.getAttribute('data-d'));
+                        if(isNaN(d) || getComputedStyle(el).display === 'none') return;
+                        g.planes.push({ el: el, f: 1 - Math.max(0, Math.min(1, d)) });
+                    });
+                    planes = g.planes;
+                }
+                return {
+                    live: function(v){ g.live = !!v; if(v) wake(); },
+                    /* Re-read which planes still exist, for when the quality
+                       tier changes after boot and some of them go display:none. */
+                    rescan: function(){ scan(); wake(); },
+                    /* f for a plane, so callers can key other motion (the scroll
+                       dolly, ambient amplitudes) off the same depth number. */
+                    factor: function(el){
+                        for(var i=0;i<planes.length;i++) if(planes[i].el === el) return planes[i].f;
+                        var d = parseFloat(el && el.getAttribute && el.getAttribute('data-d'));
+                        return isNaN(d) ? 0 : 1 - d;
+                    }
+                };
+            },
+            /* Depth factor straight off an element or a raw depth. */
+            f: function(d){ return 1 - Math.max(0, Math.min(1, d)); },
+            reduced: RM,
+
+            /* ---- Dust motes -------------------------------------------------
+               Built here rather than shipped as markup: 50-odd <i> elements of
+               pure decoration have no business in the HTML payload, and the
+               randomised depth spread is the entire point of them.
+               Each band gets ONE blur, on its wrapper, so a 50-particle volume
+               costs three composited surfaces instead of fifty. */
+            motes: function(host, n, opt){
+                if(RM || !host) return;
+                /* Bands switched off by the performance profile get no
+                   particles built at all — no elements, no infinite CSS
+                   animations, no compositor layers. */
+                if(getComputedStyle(host).display === 'none') return;
+                opt = opt || {};
+                var frag = document.createDocumentFragment();
+                var minS = opt.min || 1.4, maxS = opt.max || 3.2;
+                for(var i = 0; i < n; i++){
+                    var m  = document.createElement('i');
+                    var sz = minS + Math.random() * (maxS - minS);
+                    var st = m.style;
+                    st.width  = sz.toFixed(2) + 'px';
+                    st.height = sz.toFixed(2) + 'px';
+                    st.left   = (Math.random() * 104 - 2).toFixed(2) + '%';
+                    /* Start below the frame and drift up through it. The spread
+                       past 100% is what stops every mote entering at once. */
+                    st.top    = (100 + Math.random() * 42).toFixed(2) + '%';
+                    st.setProperty('--dx', (Math.random() * 84 - 42).toFixed(1) + 'px');
+                    st.setProperty('--dy', (-142 - Math.random() * 46).toFixed(0) + 'vh');
+                    st.setProperty('--s2', (0.6 + Math.random() * 0.9).toFixed(2));
+                    st.setProperty('--o',  ((opt.o || 0.7) * (0.45 + Math.random() * 0.55)).toFixed(2));
+                    st.setProperty('--t',  ((opt.t || 30) + Math.random() * (opt.tv || 24)).toFixed(1) + 's');
+                    st.setProperty('--dl', (-Math.random() * 60).toFixed(1) + 's');
+                    frag.appendChild(m);
+                }
+                host.appendChild(frag);
+            },
+
+            /* ---- God rays ---------------------------------------------------
+               Fans the five <i> beams out of the scene's light source. Kept in
+               JS so the spread is one line to retune rather than five CSS rules
+               repeated per scene. */
+            rays: function(root){
+                Array.prototype.forEach.call(root.querySelectorAll('.pro-rays'), function(box){
+                    if(getComputedStyle(box).display === 'none') return;
+                    Array.prototype.forEach.call(box.children, function(b, k, all){
+                        var n = all.length;
+                        var t = n > 1 ? (k / (n - 1)) * 2 - 1 : 0;   /* -1 .. 1 */
+                        b.style.setProperty('--ra', (t * 26 + (Math.random() * 5 - 2.5)).toFixed(1) + 'deg');
+                        b.style.setProperty('--rw', (16 + Math.abs(1 - Math.abs(t)) * 42).toFixed(0) + 'px');
+                        b.style.opacity = (0.45 + (1 - Math.abs(t)) * 0.55).toFixed(2);
+                    });
+                });
+            }
+        };
+    })();
+    </script>
+    <script>
+    /* The greeting has a fixed, short duration and can be dismissed immediately. */
+    (function(){
+        var root = document.documentElement;
+        var entry = document.getElementById('entry');
+        if (!entry || !root.classList.contains('entry-js')) return;
+
+        var revealTimer = setTimeout(reveal, 650);
+        var cleanupTimer;
+        function cleanup(){
+            if (!entry.isConnected) return;
+            clearTimeout(revealTimer);
+            clearTimeout(cleanupTimer);
+            window.removeEventListener('keydown', reveal);
+            root.classList.add('entry-reveal-complete');
+            root.classList.remove('entry-js', 'entry-reveal', 'entry-reveal-active');
+            entry.remove();
+            window.dispatchEvent(new Event('entry:done'));
+        }
+        function reveal(){
+            if (!entry.isConnected || entry.classList.contains('is-open')) return;
+            clearTimeout(revealTimer);
+            root.classList.add('entry-reveal-active');
+            entry.classList.add('is-open');
+            cleanupTimer = setTimeout(cleanup, 350);
+        }
+
+        entry.addEventListener('pointerdown', reveal, {once:true});
+        window.addEventListener('keydown', reveal, {once:true});
+        window.addEventListener('pagehide', cleanup, {once:true});
+    })();
+    </script>
+    <script>
+    /* ================= EXISTING SITE MOTION =================
+       Anchor navigation, magnetic buttons and headline parallax. */
+    (function(){
+        'use strict';
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        (function wait(tries){
+            if (window.gsap && window.ScrollTrigger && window.ScrollToPlugin) return init();
+            if (tries < 80) setTimeout(function(){ wait(tries + 1); }, 50);
+        })(0);
+
+        function init(){
+            gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
+            document.documentElement.classList.add('gsap-on');
+            var fine = matchMedia('(pointer:fine)').matches;
+            var mobile = matchMedia('(max-width:768px)').matches;
+
+            document.addEventListener('click',function(e){
+                var a = e.target && e.target.closest && e.target.closest('a[href^="#"]');
+                if (!a) return;
+                var id = a.getAttribute('href');
+                var target = id && id.length > 1 ? document.querySelector(id) : null;
+                if (!target) return;
+                e.preventDefault();
+                gsap.to(window,{duration:1.2,ease:'power3.inOut',overwrite:true,
+                    scrollTo:{y:target,offsetY:id==='#home'?0:88,autoKill:true}});
+            },true);
+            if (fine) {
+                gsap.utils.toArray('.btn-cyber,.btn,.li-btn,.li-cta,.seg button').forEach(function(b){
+                    b.classList.add('mag');
+                    var x=gsap.quickTo(b,'x',{duration:.55,ease:'power3'});
+                    var y=gsap.quickTo(b,'y',{duration:.55,ease:'power3'});
+                    var scale=gsap.quickTo(b,'scale',{duration:.45,ease:'power3'});
+                    b.addEventListener('pointermove',function(e){
+                        var r=b.getBoundingClientRect();
+                        x((e.clientX-r.left-r.width/2)*.26);
+                        y((e.clientY-r.top-r.height/2)*.32);
+                        scale(1.045);
+                    });
+                    b.addEventListener('pointerleave',function(){x(0);y(0);scale(1);});
+                });
+            }
+            if (!mobile) {
+                gsap.to('.holo',{yPercent:-9,ease:'none',
+                    scrollTrigger:{trigger:'#home',start:'top top',end:'bottom top',scrub:.8}});
+                gsap.utils.toArray('.h-big,.foot-hero h2').forEach(function(h){
+                    gsap.fromTo(h,{yPercent:14},{yPercent:-6,ease:'none',
+                        scrollTrigger:{trigger:h,start:'top bottom',end:'bottom top',scrub:1}});
+                });
+            }
+            var resizeTimer;
+            function refresh(){
+                ScrollTrigger.refresh();
+                if (window.__calcAnchors) window.__calcAnchors();
+            }
+            if ('ResizeObserver' in window) {
+                new ResizeObserver(function(){
+                    clearTimeout(resizeTimer);
+                    resizeTimer=setTimeout(refresh,200);
+                }).observe(document.body);
+            }
+            window.addEventListener('load',function(){setTimeout(refresh,300);});
+            window.addEventListener('entry:done',refresh,{once:true});
+            setTimeout(refresh,400);
+        }
+    })();
+    </script>
+    <script>
+    /* =====================================================================
+       V4 — CINEMATIC OUTRO ENGINE
+       Independent of the prologue module: if the prologue is killed (reduced
+       motion, GSAP unreachable) this still degrades to the static composition
+       the CSS already paints. Only transform / opacity are animated.
+       The ambient loops are plain repeat:-1 tweens, never bound to scroll
+       progress, so the frame keeps living once you are parked at the bottom.
+       ===================================================================== */
+    (function(){
+        'use strict';
+        var sec = document.getElementById('outro');
+        if(!sec) return;
+        if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+        (function wait(t){
+            if(window.gsap && window.ScrollTrigger) return init();
+            if(t > 90) return;                       /* ~4.5s, then leave it static */
+            setTimeout(function(){ wait(t+1); }, 50);
+        })(0);
+
+        function init(){
+            var DEPTH = window.__DEPTH;
+            var LOWFX = window.matchMedia('(max-width:900px),(pointer:coarse)').matches;
+            /* Same test the prologue uses: a plane the CSS performance profile
+               switched off must not be tweened or registered. */
+            function shown(el){
+                return !!el && getComputedStyle(el).display !== 'none' &&
+                       (!el.closest('.pl') || getComputedStyle(el.closest('.pl')).display !== 'none');
+            }
+            var sun   = sec.querySelector('.out-sun');
+            var fogs  = sec.querySelectorAll('.pro-fog');
+            var dust  = sec.querySelectorAll('.out-dust');
+            var fg    = sec.querySelector('.out-traveler');
+            var glow  = sec.querySelector('.pro-glow');
+            var rays  = sec.querySelector('.pro-rays');
+            var rim   = sec.querySelector('.pro-rim');
+            var words = sec.querySelectorAll('.outro-copy .w');
+            var rule  = sec.querySelector('.out-rule');
+            var body  = sec.querySelector('.out-body');
+            var sig   = sec.querySelector('.out-sig');
+            var amb   = [];                          /* every perpetual tween */
+
+            /* --- The closing frame runs the same depth rig as the prologue, so
+                   the camera keeps moving through a volume right to the last
+                   frame instead of landing on a flat plate. --- */
+            var cam = null;
+            if(DEPTH){
+                DEPTH.rays(sec);
+                DEPTH.motes(sec.querySelector('.mb-mid'),  LOWFX ? 8 : 16, {min:2.0, max:3.6, o:0.70, t:34, tv:20});
+                DEPTH.motes(sec.querySelector('.mb-near'), 10, {min:7.0, max:14.0, o:0.42, t:26, tv:16});
+                cam = DEPTH.add(sec);
+                cam.live(false);                     /* woken by the visibility trigger below */
+            }
+            /* Depth factor of the plane a leaf sits on, so the outro's ambient
+               amplitudes are keyed off depth exactly like the prologue's. */
+            function fOf(el){
+                var host = el && el.closest ? el.closest('.pl[data-d]') : null;
+                return host ? (1 - parseFloat(host.getAttribute('data-d'))) : 0.5;
+            }
+            var dollies = Array.prototype.filter.call(sec.querySelectorAll('.pl[data-d] > .pw'), function(pw){
+                return getComputedStyle(pw.parentNode).display !== 'none';
+            }).map(function(pw){
+                return { el: pw, f: 1 - parseFloat(pw.parentNode.getAttribute('data-d')) };
+            });
+
+            /* --- Fog: three banks, each drifting at its own depth. --- */
+            Array.prototype.forEach.call(fogs, function(f,k){
+                if(!shown(f)) return;
+                var ff = fOf(f), amp = 4 + ff * 10;
+                var base = parseFloat(getComputedStyle(f).opacity) || 0.24;
+                gsap.set(f, {xPercent:-amp});
+                amb.push(gsap.to(f, {xPercent: amp,               duration: 62 - ff*26, ease:'sine.inOut', repeat:-1, yoyo:true}));
+                amb.push(gsap.to(f, {yPercent: -3 - ff*5,         duration: 44 - ff*14, ease:'sine.inOut', repeat:-1, yoyo:true}));
+                amb.push(gsap.to(f, {scale: 1.10 + ff*0.22,       duration: 34 + k*9,   ease:'sine.inOut', repeat:-1, yoyo:true}));
+                amb.push(gsap.to(f, {opacity: base * 1.32,        duration: 13 + k*5,   ease:'sine.inOut', repeat:-1, yoyo:true}));
+            });
+
+            /* --- Layer 5: traveler. Identical breathing pair to the prologue. --- */
+            amb.push(gsap.to(fg,  {yPercent:-1.8,  duration:6.5, ease:'sine.inOut', repeat:-1, yoyo:true}));
+            amb.push(gsap.to(fg,  {scale:1.028,    duration:9.5, ease:'sine.inOut', repeat:-1, yoyo:true}));
+
+            /* --- Layer 2: sun. Slow pulse on two different periods so the
+                   brightness and the size never peak together. --- */
+            amb.push(gsap.to(sun, {scale:1.055,    duration:7.6, ease:'sine.inOut', repeat:-1, yoyo:true}));
+            amb.push(gsap.to(sun, {opacity:0.72,   duration:4.9, ease:'sine.inOut', repeat:-1, yoyo:true}));
+
+            /* --- Volumetric light, on the outro's own sun position. --- */
+            var ocs = getComputedStyle(sec);
+            var org = (ocs.getPropertyValue('--lx') || '50%').trim() + ' ' +
+                      (ocs.getPropertyValue('--ly') || '40%').trim();
+            if(shown(glow)){
+                gsap.set(glow, {transformOrigin: org});
+                amb.push(gsap.to(glow, {opacity:0.62, duration:5.4, ease:'sine.inOut', repeat:-1, yoyo:true}));
+                amb.push(gsap.to(glow, {scale:1.09,   duration:8.1, ease:'sine.inOut', repeat:-1, yoyo:true}));
+            }
+            if(shown(rays)){
+                gsap.set(rays, {transformOrigin: org});
+                amb.push(gsap.to(rays, {opacity:0.30, duration:9.5, ease:'sine.inOut', repeat:-1, yoyo:true}));
+                amb.push(gsap.to(rays, {rotation:1.6, duration:23,  ease:'sine.inOut', repeat:-1, yoyo:true}));
+                amb.push(gsap.to(rays, {scaleX:1.06,  duration:16,  ease:'sine.inOut', repeat:-1, yoyo:true}));
+            }
+            if(shown(rim)) amb.push(gsap.to(rim, {opacity:'*=0.62', duration:7.2, ease:'sine.inOut', repeat:-1, yoyo:true}));
+
+            /* --- Layer 4: dust rising forever. The element is 200% tall with the
+                   texture tiled exactly twice, so yPercent 0 -> -50 on a linear
+                   loop is perfectly seamless. A slower, blurred, scaled second
+                   pass drifting the other way breaks up the repetition. --- */
+            Array.prototype.forEach.call(dust, function(d,k){
+                gsap.set(d, {yPercent:0, xPercent: k ? 2 : -2, scale: k ? 1.35 : 1});
+                amb.push(gsap.fromTo(d, {yPercent:0}, {yPercent:-50, duration: k ? 56 : 34, ease:'none', repeat:-1}));
+                amb.push(gsap.to(d,     {xPercent: k ? -2 : 2,       duration: k ? 19 : 13, ease:'sine.inOut', repeat:-1, yoyo:true}));
+            });
+
+            /* --- Entrance: the whole stack settles out of a push-in as the
+                   section rises, each plane by its own depth factor. Same dolly
+                   the prologue runs between scenes, so the film closes in the
+                   grammar it opened with. --- */
+            var enter = gsap.timeline({
+                scrollTrigger:{ trigger:sec, start:'top bottom', end:'top top', scrub:1, invalidateOnRefresh:true }
+            });
+            dollies.forEach(function(d){
+                enter.fromTo(d.el, {yPercent: 9 * d.f, scale: 1 + 0.22 * d.f},
+                                   {yPercent: 0, scale: 1, ease:'none', duration:1}, 0);
+            });
+
+            /* --- Type. from()/fromTo() render their start state immediately, so
+                   the copy is hidden the moment this runs and only ever appears
+                   through the reveal. --- */
+            var reveal = gsap.timeline({paused:true})
+                .from(words, {autoAlpha:0, yPercent:118, duration:1.15, ease:'power3.out', stagger:0.09})
+                .fromTo(rule, {scaleX:0}, {scaleX:1, duration:1.1, ease:'power3.out'}, '-=0.6')
+                .from(body,  {autoAlpha:0, yPercent:42, duration:0.95, ease:'power3.out'}, '-=0.75')
+                .from(sig,   {autoAlpha:0, yPercent:42, duration:0.95, ease:'power3.out'}, '-=0.7');
+
+            function play(){ reveal.play(); }
+            ScrollTrigger.create({
+                trigger: sec, start:'top 78%', end:'bottom top', once:true,
+                onEnter: play, onEnterBack: play,
+                onRefresh: function(self){ if(self.progress > 0) play(); }
+            });
+
+            /* --- Idle the perpetual tweens AND the depth camera while the
+                   section is off screen. They default to playing, so the
+                   failure mode is "always animating" rather than "frozen at the
+                   bottom". --- */
+            function idle(active){
+                amb.forEach(function(t){ active ? t.play() : t.pause(); });
+                if(cam) cam.live(active);
+            }
+            /* Start idled. onToggle only fires on a CHANGE of state, and the
+               outro is the last section on the page — so on a fresh load every
+               one of these loops would run, unwatched, from boot until the
+               visitor first scrolled into view. onRefresh syncs the real state
+               once measurements exist. */
+            idle(false);
+            ScrollTrigger.create({
+                trigger: sec, start:'top bottom', end:'bottom top',
+                onToggle:  function(self){ idle(self.isActive); },
+                onRefresh: function(self){ idle(self.isActive); }
+            });
+        }
+    })();
+    </script>
+    <script>
+    /* Draw the constellation on demand as visitors move down the page. */
+    window.__initGL = function(THREE){
+        var cv = document.getElementById('gl');
+        if (!cv) return;
+        var compact = matchMedia('(max-width:900px),(pointer:coarse)');
+        var N = compact.matches ? 3200 : 7800;
+        var renderer = new THREE.WebGLRenderer({canvas:cv, alpha:true, antialias:false, powerPreference:'low-power'});
+        renderer.setClearColor(0x000000, 0);
+        var scene = new THREE.Scene();
+        var cam = new THREE.PerspectiveCamera(60, window.innerWidth/window.innerHeight, 0.1, 300);
+        cam.position.set(0,0,42);
+        /* ---- Bake the five formations ---- */
+        var p0=new Float32Array(N*3), p1=new Float32Array(N*3), p2=new Float32Array(N*3),
+            p3=new Float32Array(N*3), p4=new Float32Array(N*3),
+            col=new Float32Array(N*3), misc=new Float32Array(N*2);
+        var side=Math.ceil(Math.sqrt(N));
+        var i,j,t,a,r,x,z,u,v,k,cr,br,sr;
+        for(i=0;i<N;i++){
+            j=i*3;
+            /* 0 — GALAXY: 3-arm spiral disc */
+            r=Math.pow(Math.random(),.6)*24;
+            a=(i%3)*2.0944 + r*.28 + (Math.random()-.5)*.9;
+            p0[j  ]=Math.cos(a)*r+(Math.random()-.5)*1.4;
+            p0[j+1]=(Math.random()-.5)*Math.exp(-r*.085)*8;
+            p0[j+2]=Math.sin(a)*r+(Math.random()-.5)*1.4;
+            /* 1 — DATA GRID: undulating plane */
+            x=((i%side)/side-.5)*62; z=(Math.floor(i/side)/side-.5)*42;
+            p1[j  ]=x;
+            p1[j+1]=Math.sin(x*.25)*Math.cos(z*.25)*2+(Math.random()-.5)*.7;
+            p1[j+2]=z;
+            /* 2 — DNA HELIX: two strands + rungs (the trajectory) */
+            t=i/N; a=t*Math.PI*12+(i%2)*Math.PI;
+            if(i%9===0){ k=Math.random()*2-1; x=Math.cos(a)*8.5*k; z=Math.sin(a)*8.5*k; }
+            else{ x=Math.cos(a)*8.5; z=Math.sin(a)*8.5; }
+            p2[j  ]=x+(Math.random()-.5)*.8;
+            p2[j+1]=(t-.5)*42+(Math.random()-.5)*.8;
+            p2[j+2]=z+(Math.random()-.5)*.8;
+            /* 3 — HALO: torus ring */
+            u=Math.random()*6.2832; v=Math.random()*6.2832;
+            p3[j  ]=(15+4.5*Math.cos(v))*Math.cos(u);
+            p3[j+1]=4.5*Math.sin(v)*1.1+(Math.random()-.5)*.6;
+            p3[j+2]=(15+4.5*Math.cos(v))*Math.sin(u);
+            /* 4 — VORTEX: converging spiral tunnel toward camera */
+            t=Math.random(); a=t*44+(i%37); r=4.5+Math.pow(1-t,1.6)*21;
+            p4[j  ]=Math.cos(a)*r+(Math.random()-.5)*1.2;
+            p4[j+1]=Math.sin(a)*r+(Math.random()-.5)*1.2;
+            p4[j+2]=-30+t*54;
+            /* color: 68% gold, 22% warm white, 10% cyan */
+            cr=Math.random();
+            if(cr<.68){ col[j]=.83; col[j+1]=.69; col[j+2]=.24; }
+            else if(cr<.9){ col[j]=1; col[j+1]=.95; col[j+2]=.85; }
+            else{ col[j]=.45; col[j+1]=.85; col[j+2]=1; }
+            br=0.8+Math.random()*.5; col[j]*=br; col[j+1]*=br; col[j+2]*=br;
+/* misc: seed + size (3% oversized glow motes) */
+            misc[i*2]=Math.random()*100;
+            sr=Math.random();
+            misc[i*2+1]= sr<.03 ? 3.4+Math.random()*2.4 : .8+Math.random()*1.7;
+        }
+        var g=new THREE.BufferGeometry();
+        g.setAttribute('position', new THREE.BufferAttribute(p0,3));
+        g.setAttribute('aP1', new THREE.BufferAttribute(p1,3));
+        g.setAttribute('aP2', new THREE.BufferAttribute(p2,3));
+        g.setAttribute('aP3', new THREE.BufferAttribute(p3,3));
+        g.setAttribute('aP4', new THREE.BufferAttribute(p4,3));
+        g.setAttribute('aColor', new THREE.BufferAttribute(col,3));
+        g.setAttribute('aMisc', new THREE.BufferAttribute(misc,2));
+        var U={
+            uTime:{value:0}, uProg:{value:0},
+            uPR:{value:1},
+            uOpacity:{value:1}
+        };
+        var VS = [
+        'attribute vec3 aP1;','attribute vec3 aP2;','attribute vec3 aP3;','attribute vec3 aP4;',
+        'attribute vec3 aColor;','attribute vec2 aMisc;',
+        'uniform float uTime;','uniform float uProg;','uniform float uPR;',
+        'varying vec3 vC;',
+        /* Ashima 3D simplex noise */
+        'vec3 mod289(vec3 x){return x - floor(x * (1.0/289.0)) * 289.0;}',
+        'vec4 mod289(vec4 x){return x - floor(x * (1.0/289.0)) * 289.0;}',
+        'vec4 permute(vec4 x){return mod289(((x*34.0)+1.0)*x);}',
+        'vec4 taylorInvSqrt(vec4 r){return 1.79284291400159 - 0.85373472095314 * r;}',
+        'float snoise(vec3 v){',
+        '  const vec2 C = vec2(1.0/6.0, 1.0/3.0);',
+        '  const vec4 D = vec4(0.0, 0.5, 1.0, 2.0);',
+        '  vec3 i = floor(v + dot(v, C.yyy));',
+        '  vec3 x0 = v - i + dot(i, C.xxx);',
+        '  vec3 gg = step(x0.yzx, x0.xyz);',
+        '  vec3 l = 1.0 - gg;',
+        '  vec3 i1 = min(gg.xyz, l.zxy);',
+        '  vec3 i2 = max(gg.xyz, l.zxy);',
+        '  vec3 x1 = x0 - i1 + C.xxx;',
+        '  vec3 x2 = x0 - i2 + C.yyy;',
+        '  vec3 x3 = x0 - D.yyy;',
+        '  i = mod289(i);',
+        '  vec4 p = permute(permute(permute(i.z + vec4(0.0, i1.z, i2.z, 1.0)) + i.y + vec4(0.0, i1.y, i2.y, 1.0)) + i.x + vec4(0.0, i1.x, i2.x, 1.0));',
+        '  float n_ = 0.142857142857;',
+        '  vec3 ns = n_ * D.wyz - D.xzx;',
+        '  vec4 jj = p - 49.0 * floor(p * ns.z * ns.z);',
+        '  vec4 x_ = floor(jj * ns.z);',
+        '  vec4 y_ = floor(jj - 7.0 * x_);',
+        '  vec4 xx = x_ * ns.x + ns.yyyy;',
+        '  vec4 yy = y_ * ns.x + ns.yyyy;',
+        '  vec4 h = 1.0 - abs(xx) - abs(yy);',
+        '  vec4 b0 = vec4(xx.xy, yy.xy);',
+        '  vec4 b1 = vec4(xx.zw, yy.zw);',
+        '  vec4 s0 = floor(b0)*2.0 + 1.0;',
+        '  vec4 s1 = floor(b1)*2.0 + 1.0;',
+        '  vec4 sh = -step(h, vec4(0.0));',
+        '  vec4 a0 = b0.xzyw + s0.xzyw*sh.xxyy;',
+        '  vec4 a1 = b1.xzyw + s1.xzyw*sh.zzww;',
+        '  vec3 g0 = vec3(a0.xy, h.x);',
+        '  vec3 g1 = vec3(a0.zw, h.y);',
+        '  vec3 g2 = vec3(a1.xy, h.z);',
+        '  vec3 g3 = vec3(a1.zw, h.w);',
+        '  vec4 norm = taylorInvSqrt(vec4(dot(g0,g0), dot(g1,g1), dot(g2,g2), dot(g3,g3)));',
+        '  g0 *= norm.x; g1 *= norm.y; g2 *= norm.z; g3 *= norm.w;',
+        '  vec4 m = max(0.6 - vec4(dot(x0,x0), dot(x1,x1), dot(x2,x2), dot(x3,x3)), 0.0);',
+        '  m = m * m;',
+        '  return 42.0 * dot(m*m, vec4(dot(g0,x0), dot(g1,x1), dot(g2,x2), dot(g3,x3)));',
+        '}',
+        'void main(){',
+        '  float p = uProg;',
+        '  vec3 pos = position;',
+        '  pos = mix(pos, aP1, smoothstep(0.0, 1.0, p));',
+        '  pos = mix(pos, aP2, smoothstep(1.0, 2.0, p));',
+        '  pos = mix(pos, aP3, smoothstep(2.0, 3.0, p));',
+        '  pos = mix(pos, aP4, smoothstep(3.0, 4.0, p));',
+        '  float sd = aMisc.x;',
+        '  float n = snoise(pos*0.06 + vec3(uTime*0.1) + vec3(sd));',
+        '  pos += normalize(pos + 0.001) * n * 1.1;',
+        '  pos.y += sin(uTime*0.5 + sd) * 0.3;',
+        '  vec4 mv = modelViewMatrix * vec4(pos, 1.0);',
+        '  gl_Position = projectionMatrix * mv;',
+        '  float tw = 0.8 + 0.35*sin(uTime*2.0 + sd*3.7);',
+        '  gl_PointSize = clamp(aMisc.y * uPR * tw * (118.0 / -mv.z), 1.0, 14.0);',
+        '  vC = aColor;',
+        '}'
+        ].join('\n');
+        var FS = [
+        'precision mediump float;',
+        'varying vec3 vC;',
+        'uniform float uOpacity;',
+        'void main(){',
+        '  vec2 c = gl_PointCoord - 0.5;',
+        '  float d = length(c);',
+        '  float a = smoothstep(0.5, 0.02, d); a *= a;',
+        '  a += smoothstep(0.14, 0.0, d) * 0.48;',
+        '  gl_FragColor = vec4(vC, min(a, 1.0) * uOpacity * 0.5);',
+        '}'
+        ].join('\n');
+        var mat = new THREE.ShaderMaterial({
+            uniforms:U, vertexShader:VS, fragmentShader:FS,
+            transparent:true, depthWrite:false, depthTest:false,
+            blending:THREE.AdditiveBlending
+        });
+        var pts = new THREE.Points(g, mat);
+        pts.frustumCulled = false;
+        scene.add(pts);
+        var lastDraw = 0;
+        var lastProgress = -1;
+        var pending = 0;
+        var sizeChanged = true;
+
+        function draw(){
+            if (document.hidden) return;
+            var progress = compact.matches ? 0 : window.__morph || 0;
+            if (progress === lastProgress && !sizeChanged) return;
+            lastProgress = progress;
+            lastDraw = performance.now();
+            sizeChanged = false;
+            U.uTime.value = 3 + progress * 1.6;
+            U.uProg.value = progress;
+            pts.rotation.y = 0.16 + progress * 0.24;
+            pts.rotation.x = -0.12 + progress * 0.05;
+            cam.position.z = 42 - progress * 1.75;
+            renderer.render(scene, cam);
+        }
+        function queueDraw(){
+            if (pending || document.hidden || compact.matches) return;
+            var delay = Math.max(0, 1000 / 24 - (performance.now() - lastDraw));
+            pending = setTimeout(function(){
+                pending = 0;
+                draw();
+            }, delay);
+        }
+        function resize(){
+            var width = window.innerWidth;
+            var height = window.innerHeight;
+            cam.aspect = width / height;
+            cam.updateProjectionMatrix();
+            var ratio = Math.min(window.devicePixelRatio || 1, 1, Math.sqrt(900000 / (width * height)));
+            U.uPR.value = ratio;
+            renderer.setPixelRatio(ratio);
+            renderer.setSize(width, height, false);
+            sizeChanged = true;
+            draw();
+        }
+        var resizeTimer;
+        window.addEventListener('resize', function(){
+            clearTimeout(resizeTimer);
+            resizeTimer = setTimeout(resize, 120);
+        }, {passive:true});
+        document.addEventListener('visibilitychange', function(){
+            if (!document.hidden) draw();
+        });
+        window.__drawConstellation = queueDraw;
+        resize();
+        cv.classList.add('on');
+    };
+    </script>
 </body>
 </html>
